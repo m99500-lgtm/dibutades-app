@@ -1,198 +1,224 @@
-[README.md](https://github.com/user-attachments/files/35566067/README.md)
-# 디부타데스 (Pi Dibutades)
+# Dibutades (디부타데스)
 
-> "느낌 오면 낙서하면 돼~" / "Feel something? Just scribble it." 🍀
+**English** | [한국어](README.ko.md)
 
-사람이 직접 쓴 한 줄을 소중히 모으는 Pi Network 커뮤니티 앱입니다.
-낙서를 남기고, 오늘의 투표에 참여하고, 함께 은하를 그리고, 짧은 보드게임을 즐기는 작은 광장입니다.
+> "Feel something? Just scribble it." 🍀
 
-- **공개 주소:** https://dibutades8708.pinet.com (Pi Browser에서 열면 로그인·참여 가능)
-- **배포 주소:** https://dibutades-app.vercel.app (Pi Developer Portal에 등록된 Mainnet URL)
-- **만든 사람:** 로저 007로저 (X @minkyeungsoon31)
+A Pi Network community app that gathers lines people write with their own hands.
+It is a small square where you can leave a scribble, join today's vote, paint a shared galaxy, and play short board games.
+
+- **Public address:** https://dibutades8708.pinet.com (open in Pi Browser to log in and take part)
+- **Deployment:** https://dibutades-app.vercel.app (the Mainnet URL registered in the Pi Developer Portal)
+- **Made by:** Roger · 007로저 (X @minkyeungsoon31)
 
 ---
 
-## 1. 화면 구성
+## 1. Languages
 
-맨 위에 고정된 탭 4개로 이동합니다: **쓰기 · 낙서벽 · 갤러리 · 007 게임**
+English is the base language. The app shows itself in the visitor's own language, chosen from the browser's language setting.
 
-| 탭 | 하는 일 |
+| | Languages (12) |
 |---|---|
-| ✏️ 쓰기 (Write) | 오늘의 투표, 오늘의 007 퀴즈, 짧은 낙서 쓰기, 오늘의 소식이 이어집니다. |
-| 🧱 낙서벽 (Wall) | 모두의 낙서를 조용히 둘러봅니다. 하트·엄지척·기도·기쁨·슬픔 중 하나로 반응을 남길 수 있습니다. |
-| 🖼️ 갤러리 (Gallery) | 로흐(로저)의 디지털 아트 연작, 함께 그리는 **파이오니어들의 은하**, 완성된 은하 작품들이 걸려 있습니다. |
-| 🎮 007 게임 (007 Game) | 짧은 보드게임 3종의 소개 카드와 입장 버튼이 있습니다. (예전 007 경보 글은 서버에 그대로 보관) |
+| Supported | English · 한국어 · 日本語 · 简体中文 · Tiếng Việt · Bahasa Indonesia · Filipino · हिन्दी · Español · Hausa · Deutsch · Русский |
 
-**헤더**: 디부타데스 로고 + soSOso 애니메이션 + 라이트/다크 전환(🌙), 그 아래 외계 시각 연작 띠(누르면 갤러리로)
-
-**처음 방문 팝업**: 처음 들어온 사람에게만 앱 소개와 "Pi 로그인은 안전합니다" 안내를 한 번 보여 줍니다. 맨 아래 "디부타데스 소개" 링크로 언제든 다시 열 수 있습니다.
-
----
-
-## 2. 쓰기 화면
-
-### 오늘의 투표
-- 요일마다 주제가 바뀌는 질문 묶음(7개 주제 × 9개 투표)에서 하루 하나가 나옵니다. 파이데이(3.14)·2π데이(6.28) 같은 특별한 날에는 특별 투표가 나옵니다.
-- 보기마다 "✏️ 다른 생각"이 자동으로 붙고, 누르면 아래 쓰기 칸에 `#오늘의투표`가 채워져 직접 한마디를 남길 수 있습니다.
-- 투표하면 결과 막대가 보이고, **막대를 누르면 나라별 투표 수**가 펼쳐집니다. (나라 단위 합계만 저장, 개인 위치는 저장하지 않음)
-- **관리자 특별 투표**: 관리자 계정으로 로그인하면 "오늘의 투표 바꾸기" 버튼이 보입니다. 한국어로 질문과 보기를 쓰면 영어 칸이 자동 번역되고, 두 번 확인한 뒤 그날의 투표가 바뀝니다. 다른 유저에게는 이 버튼이 보이지 않습니다.
-
-### 오늘의 007 퀴즈
-- "이건 사기일까?" 하루 한 문제 (로그인 없이 누구나). 60개 문제가 날짜에 맞춰 차례로 돌아갑니다.
-
-### 낙서 쓰기
-- Pi 로그인 필요. 붙여넣기·끌어다 놓기는 막혀 있어 직접 쓴 글만 올라갑니다.
-- 연속 작성일(스트릭)이 표시되고, 7일 연속마다 무료 홍보권 1장을 받습니다.
-- 버튼과 안내 문구는 한국어·영어가 함께 표시됩니다.
-
-### 오늘의 소식
-- 4개 탭 버튼만 보이고, 누를 때 내용이 펼쳐집니다 (같은 탭을 다시 누르면 닫힘). 화면이 길어지지 않게 하기 위함입니다.
-  - **Pi 소식 · 코인 소식**: 최근 며칠 안의 뉴스만, 한국어 → 영어 순서로 표시 (15분마다 갱신)
-  - **역사 속 오늘**: 한국어 위키백과 기준, 한국어와 영어 번역을 함께 표시 (하루 한 번 저장)
-  - **오늘 뭐 먹지?**: 세계 지도 위에 나라별 한 끼를 올립니다 (한 사람 하루 3번, 3일간 보관)
-
-### 맨 아래
-- **오늘 띠**: 오늘 낙서 수 · 방문 수 · π 가격
-- **링크**: 디부타데스 소개 · 당신의 Pi 앱 홍보하기
-- 저작권 표시: © 2026 007로저 · 디부타데스
+- Anyone can switch at any time with **🌐 Language** at the bottom of the main screen. The choice is remembered on that device.
+- Buttons, labels and guides follow the chosen language. Dates, times and country names are shown in local style.
+- The art texts in the Gallery are written in English for every non-Korean visitor.
+- **Scribbles are never translated.** Each one stays in the language its writer used, because the hand that wrote it is the point.
+- All translations live in one file, `public/i18n.js`.
 
 ---
 
-## 3. 007 게임 (보드게임 3종)
+## 2. Screens
 
-007 게임 탭에서 카드의 **입장** 버튼을 누르면 각 게임 화면으로 갑니다. 게임 화면 위의 **← 007 게임** 버튼으로 돌아옵니다 (`/#games`). 게임 안의 글은 전 세계 파이오니어를 위해 영어로 되어 있습니다. 모든 게임에서 007 요원 캐릭터가 칸을 따라 걸어갑니다.
+Four tabs fixed at the top: **Vote · Wall · Gallery · Games**
 
-| 게임 | 파일 | 방식 | 난이도 |
+| Tab | What it does |
+|---|---|
+| ✏️ Vote | Today's vote, the daily 007 quiz, writing a short scribble, and today's news. |
+| 🧱 Wall | Browse everyone's scribbles quietly. React with one of heart, thumbs up, prayer, joy or sadness. |
+| 🖼️ Gallery | Roch's (Roger's) digital art series, the shared **Pioneers' Galaxy**, and finished galaxy works. |
+| 🎮 Games | Intro cards and entry buttons for three short board games. |
+
+**Header:** the Dibutades logo, a soSOso animation, a light/dark switch (🌙), and below it a strip of the "Alien Vision" series (tap to open the Gallery).
+
+**First-visit pop-up:** shown once to new visitors, introducing the app and explaining that Pi login is safe. It can be reopened any time from the "About Dibutades" link at the bottom.
+
+---
+
+## 3. Vote screen
+
+### Today's vote
+- One question a day from themed sets that change by weekday (7 themes × 9 votes). Special days such as Pi Day (3.14) and 2π Day (6.28) get a special vote.
+- Every vote has an automatic "✏️ Other thought" option. Tapping it fills `#TodaysVote` into the writing box so you can leave your own line.
+- After voting, the result bars appear. **Tap a bar to see votes by country.** (Only country totals are kept, never a person's location.)
+- **Past results:** "◀ Earlier / Later ▶" buttons page through previous votes, and "📋 Copy" copies a result as text.
+- **Admin special vote:** when logged in with the admin account, a "Change today's vote" button appears. Write the question and options in Korean, the English field is translated automatically, and after a double check the day's vote changes. Other users never see this button.
+
+### Daily 007 quiz
+- "Is this a scam?" One question a day, no login needed. 60 questions rotate by date.
+
+### Writing a scribble
+- Pi login required. Pasting and drag-and-drop are blocked, so only hand-typed lines go up.
+- A writing streak is shown. Every 7-day streak gives one free promotion ticket.
+
+### Today's news
+- Only four tab buttons are visible; content opens when tapped (tap again to close), so the screen stays short.
+  - **Pi news · Coin news:** recent news only (refreshed every 15 minutes)
+  - **On this day in history:** from Korean Wikipedia with an English translation (saved once a day)
+  - **What should I eat today?:** post one meal per country on a world map (3 per person per day, kept for 3 days)
+
+### Bottom
+- **Today strip:** today's scribbles · visits · π price
+- **Links:** About Dibutades · Promote your Pi app · 🌐 Language
+- Copyright: © 2026 007로저 · Dibutades
+
+---
+
+## 4. Games (three board games)
+
+Tap **Enter** on a card in the Games tab to open a game. The **← Back to games** button at the top of each game returns to the tab (`/#games`). A 007 agent character walks along the squares in every game.
+
+| Game | File | How it plays | Level |
 |---|---|---|---|
-| 📜 파이 연대기 보드 (Pi Chronicle Board) | `game-chronicle.html` | 7×7 소용돌이 길(40칸)을 주사위 2개·5번의 기회로 걸어 파이의 역사를 지납니다. 39번 칸에 닿으면 가운데 **비밀의 방**이 열리고, 9개 파일 중 5개를 열어 사기·안전 판별 빙고를 합니다. 한 줄 완성마다 배지 1개. | ★☆☆ |
-| 📅 랜덤 데이 루프 (Random Day Loop) | `game-loop.html` | 연말 SNS 트렌드 "A Random Day In…"을 담은 원형판. 주사위 2개를 굴려 **하나 또는 둘을 골라** 움직이고, 달 칸에서 타이밍을 맞춰 사진을 찍어 2026 회고 앨범에 스탬프를 모읍니다. 스탬프 3개마다 배지 1개. | ★★☆ |
-| ⏳ 314 챌린지 (314 Challenge) | `game-314.html` | 모래시계 판(윗줄·아랫줄·두 대각선)을 8자로 한 바퀴 돌아, 멈춘 칸 숫자의 합을 **정확히 314**로 맞춥니다. 1~314 원형 룰렛(끝자리만큼 이동), 가운데 칸 숫자 3개 중 선택, ± 찬스카드 8장. 새 판마다 "신중하게 두면 70% 이상 314 가능"한지 스스로 검사합니다. 성공하면 배지 1개. | ★★★ |
+| 📜 Pi Chronicle Board | `game-chronicle.html` | Walk a 7×7 spiral path (40 squares) through Pi's history with two dice and five chances. Reach square 39 and the **Secret Room** opens in the centre: open 5 of 9 files and play scam-or-safe bingo. One badge per completed line. | ★☆☆ |
+| 📅 Random Day Loop | `game-loop.html` | A round board based on the year-end trend "A Random Day In…". Roll two dice and **choose one or both** to move. On moon squares, time your shot to take a photo and collect stamps in your year-recap album. One badge per 3 stamps. | ★★☆ |
+| ⏳ 314 Challenge | `game-314.html` | Walk an hourglass board (top row, bottom row, two diagonals) once as a figure 8, and make the sum of the numbers you stop on **exactly 314**. A 1–314 round wheel (move by its last digit), a centre square that offers a choice of 3 numbers, and 8 ± chance cards. Each new board checks itself so that careful play can reach 314 at least 70% of the time. One badge on success. | ★★★ |
 
-**배지 원칙**
-- 007 배지는 앱 안에서만 쓰는 기념품입니다. 돈 가치가 없고, 사고팔거나 교환할 수 없습니다. 토큰·코인 보상은 두지 않습니다.
-- 지금은 각자의 기기(브라우저 저장소)에만 저장되고, 게임마다 하루 5개까지 받을 수 있습니다. 서버에는 게임 기록이 저장되지 않습니다.
+- **Share:** after a game, "📤 Share result" shares a short result line with the app address.
+- **Play counter:** each game card shows today's and total plays. These are anonymous totals only (number of plays and wins per game); no name, account or device is recorded.
 
----
-
-## 4. 파이오니어들의 은하 (함께 그리는 작품)
-
-- 직접 그리는 버튼은 없습니다. Pi Browser에서 로그인한 파이오니어가 앱 안의 **어떤 버튼이든 누르면**, 우주 어딘가에 무작위 획(호·나선·물결·고리)이 하나씩 자동으로 그려집니다.
-- 한 사람당 15초 간격, 하루 40획까지. 한 작품에 최대 6,000획이며, 넘치면 가장 오래된 자동 획부터 사라집니다.
-- 작품은 **제1호, 제2호…** 처럼 호수로 이어집니다. 관리자가 "완성하기"를 누르면 제목을 붙여 갤러리의 "완성된 은하"에 걸리고, 다음 호가 새로 시작됩니다.
-- 완성작은 `cosmos.html?ed=번호` 주소로 볼 수 있습니다.
+**Badge rules**
+- 007 badges are keepsakes used only inside the app. They have no money value and cannot be bought, sold or traded. There are no token or coin rewards.
+- Badges are saved only on each person's own device (browser storage), up to 5 per game per day.
 
 ---
 
-## 5. 앱 홍보 (개발자용)
+## 5. Pioneers' Galaxy (a shared artwork)
 
-Pi 생태계 앱 개발자가 자기 앱을 디부타데스에 소개할 수 있습니다.
+- There is no draw button. When a Pioneer logged in through Pi Browser taps **any button** in the app, one random stroke (arc, spiral, wave or ring) is drawn somewhere in space.
+- One stroke per 15 seconds per person, up to 40 a day. Up to 6,000 strokes per work; when full, the oldest automatic strokes fade away first.
+- Works are numbered **No. 1, No. 2…** When the admin taps "Complete", the work gets a title, is hung in the Gallery's "Finished galaxies", and the next number begins.
+- A finished work can be viewed at `cosmos.html?ed=<number>`.
 
-| 요금제 | 노출 기간 |
+---
+
+## 6. App promotion (for developers)
+
+Pi ecosystem developers can introduce their own app on Dibutades.
+
+| Plan | Shown for |
 |---|---|
-| 0.5 Pi | 7일 |
-| 1.5 Pi | 30일 |
-| 무료 홍보권 | 1일 (7일 연속 낙서할 때마다 1장) |
+| 0.5 Pi | 7 days |
+| 1.5 Pi | 30 days |
+| Free ticket | 1 day (one for every 7-day scribble streak) |
 
-- 결제는 Pi 공식 결제(U2A)로만 처리됩니다.
-- 홍보 링크는 `pi://` 또는 `*.pinet.com` 주소만 허용됩니다 (화면 + 서버 이중 검사).
+- Payments go only through official Pi payments (U2A).
+- Promotion links must be `pi://` or `*.pinet.com` addresses (checked on both screen and server).
 
 ---
 
-## 6. 코어팀 정책을 지키도록 만든 부분
+## 7. Built to follow Core Team policy
 
-| 정책 | 이 앱에서의 반영 |
+| Policy | How this app follows it |
 |---|---|
-| 외부 사이트로의 리다이렉트 제한 | 홍보 링크는 Pi 생태계 주소만 허용 |
-| 불필요한 개인정보 수집 금지 | 이메일·전화번호·정확한 위치 수집 안 함. Pi 사용자명과 본인이 쓴 글만 저장. 투표는 나라 단위 합계만 저장 |
-| 앱이 완전히 작동해야 함 | 모든 탭과 게임이 실제로 동작 |
-| 투자 권유·과장 홍보 없음 | 보상이나 수익을 약속하는 기능·문구를 두지 않음. 게임 배지는 돈 가치 없는 기념품 |
+| Limits on redirecting to outside sites | Promotion links allow only Pi ecosystem addresses |
+| No unnecessary personal data | No email, phone number or exact location. Only the Pi username and what the person wrote. Votes keep country totals only; game plays keep anonymous totals only |
+| The app must fully work | Every tab and game actually works |
+| No investment luring or hype | No feature or wording that promises rewards or profit. Game badges are keepsakes with no money value |
 
-> 정책은 바뀔 수 있으니, 심사 신청 전에는 Pi Developer Portal의 최신 안내를 다시 확인하세요.
+> Policies can change. Check the latest guidance in the Pi Developer Portal before applying for review.
 
-**로그인 안내**: Pi 로그인은 Pi Browser 안에서만 자동으로 시도합니다. X·네이버 같은 앱 안 브라우저로 들어오면, 파이오니어에게는 "Pi Browser에서 열기"(주소 복사 버튼), 파이오니어가 아닌 분께는 둘러보기 안내가 먼저 나옵니다.
+**Login:** Pi login is tried automatically only inside Pi Browser (the mobile app and the PC version). Once logged in, you stay logged in when you go back or move between pages. Visitors arriving through in-app browsers such as X see "Open in Pi Browser" (with a copy-address button) if they are Pioneers, or a browsing guide if they are not.
 
 ---
 
-## 7. 파일 구조
+## 8. File structure
 
 ```
-server.js        Express 백엔드 본체 (낙서·반응·방문·홍보·결제·오늘의 투표)
-cosmos.js        파이오니어들의 은하 (자동 획, 호수별 완성·보관)
-news.js          오늘의 소식 · 역사 속 오늘 · 오늘 뭐 먹지? · 오늘의 007 퀴즈 · (예전) 007 경보
-api/index.js     Vercel 서버리스 진입점 (server.js를 감쌈)
-vercel.json      모든 요청을 /api/index로 보내고, 캐시를 끄는 설정
+server.js        Express backend (scribbles, reactions, visits, promotion, payments, today's vote, game counter)
+cosmos.js        Pioneers' Galaxy (automatic strokes, numbered works and archive)
+news.js          Today's news · On this day · What to eat · Daily 007 quiz · (old) 007 alerts
+api/index.js     Vercel serverless entry (wraps server.js)
+vercel.json      Sends every request to /api/index and turns off caching
 package.json     express, @vercel/blob
+README.md        This file (English)
+README.ko.md     Korean version
 
 public/
-  index.html          메인 화면 (쓰기·낙서벽·007 게임 탭·오늘의 소식)
-  game-chronicle.html 파이 연대기 보드
-  game-loop.html      랜덤 데이 루프
-  game-314.html       314 챌린지
-  gallery.html        갤러리
-  cosmos.html         파이오니어들의 은하
-  gallery/*.jpg       갤러리 작품 이미지
-  privacy.html        개인정보 처리방침
-  terms.html          이용약관
-  validation-key.txt  Pi Developer Portal 도메인 확인용
+  index.html          Main screen (Vote · Wall · Games tabs · today's news)
+  i18n.js             Translations for 12 languages and the language switch
+  game-chronicle.html Pi Chronicle Board
+  game-loop.html      Random Day Loop
+  game-314.html       314 Challenge
+  gallery.html        Gallery
+  cosmos.html         Pioneers' Galaxy
+  gallery/*.jpg       Gallery artwork images
+  privacy.html        Privacy policy
+  terms.html          Terms of use
+  validation-key.txt  Pi Developer Portal domain check
 ```
 
 ---
 
-## 8. 데이터 저장 (Vercel Blob, Private)
+## 9. Data storage (Vercel Blob, private)
 
-| 파일 | 내용 |
+| File | Contents |
 |---|---|
-| `dibutades-data.json` | 낙서, 반응, 홍보, 스트릭, 무료 홍보권 |
-| `dibutades-visits.json` | 날짜별 방문 수 |
-| `dibutades-poll.json` | 오늘의 투표 결과 (보기별 수, 나라별 합계) |
-| `dibutades-poll-override.json` | 관리자가 정한 특별 투표 |
-| `dibutades-quiz.json` | 오늘의 007 퀴즈 답 통계 |
-| `dibutades-history.json` | 역사 속 오늘 (하루 한 번 저장) |
-| `dibutades-meals.json` | 오늘 뭐 먹지? 한 끼 기록 |
-| `dibutades-cosmos.json` | 지금 그려지는 은하 |
-| `dibutades-cosmos-ed-N.json` | 완성된 은하 제N호 |
-| `dibutades-cosmos-editions.json` | 완성된 은하 목록 |
-| `dibutades-scam.json` | 예전 007 경보 글 (보관) |
+| `dibutades-data.json` | Scribbles, reactions, promotions, streaks, free tickets |
+| `dibutades-visits.json` | Visits per day |
+| `dibutades-poll.json` | Today's vote results (count per option, country totals) |
+| `dibutades-poll-override.json` | Special vote set by the admin |
+| `dibutades-quiz.json` | Daily 007 quiz answer totals |
+| `dibutades-history.json` | On this day in history (saved once a day) |
+| `dibutades-meals.json` | What to eat today posts |
+| `dibutades-cosmos.json` | The galaxy being drawn now |
+| `dibutades-cosmos-ed-N.json` | Finished galaxy No. N |
+| `dibutades-cosmos-editions.json` | List of finished galaxies |
+| `dibutades-games.json` | Anonymous play and win totals per game, per day |
+| `dibutades-scam.json` | Old 007 alert posts (archived) |
 
-**저장 횟수 아끼기**: Vercel Hobby 요금제의 Blob 쓰기 한도(월 2,000회)를 넘지 않도록, 방문 수·투표·퀴즈·은하 자동 획은 바로 저장하지 않고 서버 메모리에 모았다가 **5분마다 또는 30건마다 한 번에** 저장합니다. 저장 직전에 최신 파일을 다시 읽어 합치므로 기록이 사라지지 않습니다.
+**Saving fewer times:** to stay under the Vercel Hobby plan's Blob write limit (2,000 a month), visits, votes, quiz answers, galaxy strokes and game plays are gathered in server memory and saved together **every 5 minutes or every 30 items**. The latest file is read again just before saving and merged, so nothing is lost.
 
-알려진 한계: 파일 하나를 통째로 읽고-고쳐서-다시 쓰는 방식이라, 아주 짧은 순간에 두 사람이 동시에 저장하면 한쪽이 덮일 수 있습니다. 사람이 많아지면 실제 데이터베이스로 옮기는 걸 고려하세요.
+Known limit: each file is read, changed and written back whole, so if two saves happen at nearly the same instant one may overwrite the other. If traffic grows, consider moving to a real database.
 
 ---
 
-## 9. 환경변수 (Vercel → Settings → Environment Variables)
+## 10. Environment variables (Vercel → Settings → Environment Variables)
 
-| 이름 | 용도 |
+| Name | Purpose |
 |---|---|
-| `PI_API_KEY` | Pi 서버 API 키 (결제 승인·완료, 로그인 확인) |
-| `BLOB_READ_WRITE_TOKEN` | Blob 저장소 연결 시 자동 생성 |
-| `COSMOS_ADMIN` | (선택) 은하 완성·특별 투표 관리자 Pi 사용자명. 비우면 기본 관리자 사용 |
+| `PI_API_KEY` | Pi server API key (payment approval and completion, login check) |
+| `BLOB_READ_WRITE_TOKEN` | Created automatically when Blob storage is connected |
+| `COSMOS_ADMIN` | (Optional) Pi username of the admin for galaxy completion and special votes. Uses the default admin if empty |
 
 ---
 
-## 10. 배포
+## 11. Deployment
 
-GitHub 저장소 `m99500-lgtm/dibutades-app`의 `main` 브랜치에 파일을 올리면 Vercel이 자동으로 다시 배포합니다.
+Upload files to the `main` branch of the GitHub repository `m99500-lgtm/dibutades-app` and Vercel redeploys automatically.
 
-- 루트 폴더: `server.js`, `news.js`, `cosmos.js`, `README.md`
-- `public/` 폴더: 화면 파일(`index.html`, `game-*.html`, `gallery.html` 등)
-- 웹에서 올릴 때 파일 이름 뒤에 `(1)`, `(9)` 같은 숫자가 붙지 않았는지 꼭 확인하세요. 이름이 달라지면 화면에 반영되지 않습니다.
+- Root folder: `server.js`, `news.js`, `cosmos.js`, `README.md`, `README.ko.md`
+- `public/` folder: screen files (`index.html`, `i18n.js`, `game-*.html`, `gallery.html` and so on)
+- When uploading through the web, check that no number such as `(1)` or `(9)` was added to the file name. A changed name will not show up in the app.
 
-로컬에서 실행해 보려면:
+To run locally:
 ```
 npm install
-PI_API_KEY=발급받은키 npm start
+PI_API_KEY=your_key npm start
 ```
-그다음 http://localhost:3000 에 접속합니다. 로그인·결제는 Pi Browser 안에서만 동작합니다.
+Then open http://localhost:3000. Login and payments work only inside Pi Browser.
 
 ---
 
-## 11. 알려진 이슈
+## 12. Known issues
 
-- 일부 앱 안 브라우저에서 라이트/다크 전환 버튼이 동작하지 않는 경우가 있음 (PC 브라우저는 정상)
-- 휴대폰 아래쪽 시스템 버튼과 겹치는 문제 때문에 탭을 화면 위쪽으로 옮김
-- 게임 배지는 기기에만 저장되어, 브라우저 기록을 지우거나 기기를 바꾸면 처음부터 다시 시작됨
+- In some in-app browsers the light/dark switch may not work (PC browsers are fine)
+- The tabs were moved to the top of the screen because they overlapped the phone's system buttons at the bottom
+- Game badges are stored only on the device, so clearing browser data or changing devices starts them over
+- Today's vote questions, the quiz and the news are still shown in English (Korean for Korean visitors); more languages are planned
+- The game pages themselves are in English for now
 
 ---
 
-© 2026 007로저 · 디부타데스. All rights reserved.
+© 2026 007로저 · Dibutades. All rights reserved.
