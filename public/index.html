@@ -1437,8 +1437,10 @@
   .pp-bar .pp-p{ position:relative; font-weight:700; font-variant-numeric:tabular-nums; color:var(--spray-y); }
   .pp-foot{ margin-top:8px; font-size:11px; color:var(--chalk-dim); line-height:1.5; }
   .pp-row{ display:flex; gap:8px; margin-top:10px; }
-  .pp-btn{ flex:1; min-height:40px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--chalk);
-    font-family:inherit; font-size:12.5px; cursor:pointer; }
+  .pp-btn{ flex:1; min-width:0; min-height:40px; padding:0 4px; border-radius:10px; border:1px solid var(--line); background:transparent; color:var(--chalk);
+    font-family:inherit; font-size:12.5px; line-height:1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; }
+  #ppCopy{ flex:1.25; }
   .pp-btn:focus-visible{ outline:2px solid var(--spray-y); outline-offset:2px; }
   .pp-btn[disabled]{ opacity:.4; cursor:default; }
   .pp-done{ min-height:16px; margin-top:6px; font-size:11px; color:#16a34a; text-align:center; }
