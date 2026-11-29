@@ -1,4 +1,4 @@
-[README (2).md](https://github.com/user-attachments/files/35264345/README.2.md)
+[README.md](https://github.com/user-attachments/files/35566067/README.md)
 # 디부타데스 (Pi Dibutades)
 
 > "느낌 오면 낙서하면 돼~" / "Feel something? Just scribble it." 🍀
