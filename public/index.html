@@ -1077,26 +1077,9 @@
      계절 분위기: 화면은 그대로, 배경 빛 색 + 글씨 뒤로 지나가는 장식만 바뀜
      (봄 꽃잎 · 여름 반딧불이 · 가을 낙엽 · 겨울 눈) — 한국 날짜 기준 자동
      ===================================================================== */
-  #seasonFx{ position:fixed; top:0; left:0; width:100vw; height:100vh; z-index:0; pointer-events:none; }
   /* 일부 안드로이드 웹뷰에서 고정 캔버스가 하단 탭바를 가리지 않도록 탭바를 별도 층으로 띄움 */
   nav{ z-index:1000; -webkit-transform:translateZ(0); transform:translateZ(0); will-change:transform; }
   @media (min-width:960px){ nav{ -webkit-transform:none; transform:none; will-change:auto; } }
-  body.season-spring::before{ background:#ff9ec4; }
-  body.season-spring::after { background:#8fe3b0; }
-  body.season-summer::before{ background:#3fd0e0; }
-  body.season-summer::after { background:#c8f06a; }
-  body.season-autumn::before{ background:#ff9a3c; }
-  body.season-autumn::after { background:#e3543c; }
-  body.season-winter::before{ background:#9fd4ff; }
-  body.season-winter::after { background:#c4b5ff; }
-  body.season-spring .meet-box{ box-shadow: inset 0 0 10px rgba(255,255,255,0.18), 0 0 12px rgba(255,158,196,0.35); }
-  body.season-summer .meet-box{ box-shadow: inset 0 0 10px rgba(255,255,255,0.18), 0 0 12px rgba(63,208,224,0.35); }
-  body.season-autumn .meet-box{ box-shadow: inset 0 0 10px rgba(255,255,255,0.18), 0 0 12px rgba(255,154,60,0.35); }
-  body.season-winter .meet-box{ box-shadow: inset 0 0 10px rgba(255,255,255,0.18), 0 0 12px rgba(159,212,255,0.4); }
-  body.season-spring .write-card{ border-top:2px solid rgba(255,158,196,0.55); }
-  body.season-summer .write-card{ border-top:2px solid rgba(63,208,224,0.55); }
-  body.season-autumn .write-card{ border-top:2px solid rgba(255,154,60,0.6); }
-  body.season-winter .write-card{ border-top:2px solid rgba(159,212,255,0.6); }
 
   /* 탭바: 휴대폰 하단 버튼 줄에 가리지 않도록 폰에서도 위쪽에 고정 (스크롤해도 맨 위에 붙어 있음) */
   @media (max-width:959px){
@@ -1444,10 +1427,47 @@
   .pp-btn:focus-visible{ outline:2px solid var(--spray-y); outline-offset:2px; }
   .pp-btn[disabled]{ opacity:.4; cursor:default; }
   .pp-done{ min-height:16px; margin-top:6px; font-size:11px; color:#16a34a; text-align:center; }
+
+  /* =====================================================================
+     2026-12 디자인 통일: 계절 장식 삭제 · 바탕 하나 + 강조색(노랑) 하나 · 탭은 갤러리와 같은 평평한 모양
+     ===================================================================== */
+  :root{ --wall:#16151c; --wall-2:#16151c; --card-flat:#211f2a; }
+  body.light-theme{ --wall:#f6f3ec; --wall-2:#f6f3ec; --card-flat:#ffffff; }
+  body{ background: radial-gradient(ellipse at 50% -20%, rgba(255,201,60,0.07), transparent 55%), var(--wall) !important; }
+  body::before, body::after{ display:none !important; animation:none !important; }
+
+  /* 위쪽 탭: 색 버튼 4개 → 같은 모양, 고른 탭만 노랑 */
+  nav button, nav .nav-link, nav button[data-tab]{
+    background:transparent !important; background-image:none !important;
+    border:none !important; border-bottom:none !important; border-radius:10px !important;
+    box-shadow:none !important; text-shadow:none !important; animation:none !important;
+    color:var(--chalk-dim) !important; font-weight:500 !important;
+  }
+  nav button.active, nav button[data-tab].active{
+    background:rgba(255,201,60,0.12) !important; color:var(--spray-y) !important; font-weight:700 !important;
+  }
+  body.light-theme nav button.active{ background:rgba(184,134,11,0.12) !important; }
+  nav button:active, nav .nav-link:active{ transform:none !important; }
+
+  /* 오늘의 소식 버튼: 4색 → 같은 카드, 고른 것만 노랑 테두리 */
+  .news-tab, .news-tab[data-topic]{
+    background:var(--card-flat) !important; border:1px solid var(--line) !important;
+    border-bottom:1px solid var(--line) !important; box-shadow:none !important;
+  }
+  .news-tab.active, .news-tab.active[data-topic]{
+    background:rgba(255,201,60,0.12) !important; border-color:var(--spray-y) !important;
+  }
+  .news-tab .nt-name{ color:var(--chalk) !important; }
+  .news-tab.active .nt-name, body:not(.light-theme) .news-tab.active .nt-name{ color:var(--spray-y) !important; }
+  .news-tab:active{ transform:none !important; }
+
+  body:not(.light-theme) nav button.active, body:not(.light-theme) nav button[data-tab].active{ color:var(--spray-y) !important; }
+  /* 입력칸: 무지개 테두리 → 얇은 선, 누르면 노랑 */
+  #writeMsg, .meal-input input{ background:var(--card-flat) !important; border:1px solid var(--line) !important; }
+  #writeMsg:focus, .meal-input input:focus{ border-color:var(--spray-y) !important; outline:none !important; }
 </style>
 </head>
 <body>
-<canvas id="seasonFx" aria-hidden="true"></canvas>
 
 <!-- Welcome popup for first-time visitors (reopen with "About Dibutades" at the bottom) -->
 <div id="welcome" class="wc-wrap" hidden role="dialog" aria-modal="true" aria-labelledby="wcTitle">
@@ -2968,90 +2988,6 @@ function formatTime(ts){
   const d = new Date(ts);
   return fmtDateTime(ts);
 }
-
-// ---------- 계절 분위기 (한국 날짜 기준 자동, 주소 끝에 ?season=spring|summer|autumn|winter 로 미리보기) ----------
-(function(){
-  const kstMonth = Number(new Intl.DateTimeFormat('en-US', { timeZone:'Asia/Seoul', month:'numeric' }).format(new Date()));
-  const auto = [3,4,5].includes(kstMonth) ? 'spring' : [6,7,8].includes(kstMonth) ? 'summer' : [9,10,11].includes(kstMonth) ? 'autumn' : 'winter';
-  let season = auto;
-  try{
-    const q = new URLSearchParams(location.search).get('season');
-    if(q === 'off'){ const c = document.getElementById('seasonFx'); if(c) c.remove(); return; } // ?season=off : 계절 효과 끄기
-    if(['spring','summer','autumn','winter'].includes(q)) season = q;
-  }catch(e){}
-  document.body.classList.add('season-' + season);
-
-  const cv = document.getElementById('seasonFx');
-  if(!cv || reduceMotion) return; // '동작 줄이기' 설정이면 색만 바뀌고 장식은 없음
-  const ctx = cv.getContext('2d');
-  let W = 0, H = 0, raf = 0, last = 0;
-  const COUNT = { spring:16, summer:14, autumn:20, winter:28 }[season];
-  const PAL = {
-    spring: ['#ffc1d6','#ffb0c8','#ffd6e4','#f7a1bd'],
-    summer: ['#d8ff7a','#f4ff9e','#b8ff6a'],
-    autumn: ['#ff9a3c','#e3543c','#ffc93c','#c8642a'],
-    winter: ['#ffffff','#e8f3ff','#d6e8ff']
-  }[season];
-  function resize(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function make(randomY){
-    return {
-      x: Math.random() * W, y: randomY ? Math.random() * H : -20 - Math.random() * 60,
-      s: season === 'winter' ? 1 + Math.random() * 2.2 : 5 + Math.random() * 5,
-      vy: season === 'summer' ? (Math.random() - 0.5) * 8 : (season === 'winter' ? 18 : 22) + Math.random() * 22,
-      vx: season === 'summer' ? (Math.random() - 0.5) * 10 : (Math.random() - 0.3) * 12,
-      a: Math.random() * Math.PI * 2, va: (Math.random() - 0.5) * 1.6,
-      ph: Math.random() * Math.PI * 2, c: PAL[Math.random() * PAL.length | 0]
-    };
-  }
-  const items = [];
-  function lightAlpha(){ return document.body.classList.contains('light-theme') ? 0.55 : 0.8; }
-  function drawPetal(p){ ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
-    ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore(); }
-  function drawLeaf(p){ ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.fillStyle = p.c;
-    ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.quadraticCurveTo(p.s * 0.9, 0, 0, p.s); ctx.quadraticCurveTo(-p.s * 0.9, 0, 0, -p.s); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 0.6; ctx.beginPath(); ctx.moveTo(0, -p.s); ctx.lineTo(0, p.s * 1.25); ctx.stroke(); ctx.restore(); }
-  function drawFirefly(p, t){ const blink = 0.35 + 0.65 * Math.max(0, Math.sin(t * 1.6 + p.ph));
-    const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 9); g.addColorStop(0, p.c); g.addColorStop(1, 'rgba(200,255,120,0)');
-    ctx.globalAlpha *= blink; ctx.fillStyle = g; ctx.fillRect(p.x - 9, p.y - 9, 18, 18); }
-  function drawSnow(p){ ctx.fillStyle = document.body.classList.contains('light-theme') ? '#a9c3dd' : p.c;
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.s, 0, Math.PI * 2); ctx.fill(); }
-  let t = 0;
-  function frame(now){
-    raf = 0;
-    if(document.hidden) return;
-    // 낙서를 쓰는 동안(만남 애니메이션이 멈춰 있을 때)은 장식도 쉼
-    if(typeof meetFrozen !== 'undefined' && meetFrozen){ setTimeout(()=>{ if(!raf) raf = requestAnimationFrame(frame); }, 400); last = 0; return; }
-    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now; t += dt;
-    ctx.clearRect(0, 0, W, H);
-    for(const p of items){
-      p.a += p.va * dt;
-      if(season === 'summer'){
-        p.x += (p.vx + Math.sin(t * 0.7 + p.ph) * 6) * dt; p.y += (p.vy + Math.cos(t * 0.5 + p.ph) * 6) * dt;
-        if(p.x < -10) p.x = W + 10; if(p.x > W + 10) p.x = -10; if(p.y < -10) p.y = H + 10; if(p.y > H + 10) p.y = -10;
-      }else{
-        p.x += (p.vx + Math.sin(t + p.ph) * (season === 'winter' ? 6 : 14)) * dt; p.y += p.vy * dt;
-        if(p.y > H + 20 || p.x < -30 || p.x > W + 30) Object.assign(p, make(false));
-      }
-      ctx.globalAlpha = lightAlpha();
-      if(season === 'spring') drawPetal(p);
-      else if(season === 'autumn') drawLeaf(p);
-      else if(season === 'summer') drawFirefly(p, t);
-      else drawSnow(p);
-    }
-    ctx.globalAlpha = 1;
-    raf = requestAnimationFrame(frame);
-  }
-  resize();
-  for(let i = 0; i < COUNT; i++) items.push(make(true));
-  raf = requestAnimationFrame(frame);
-  window.addEventListener('resize', resize);
-  document.addEventListener('visibilitychange', ()=>{ if(!document.hidden && !raf){ last = 0; raf = requestAnimationFrame(frame); } });
-})();
 
 // ---------- 하단 탭이 휴대폰 하단 버튼 줄에 가리지 않게 (안전 영역 보조 계산) ----------
 (function(){
