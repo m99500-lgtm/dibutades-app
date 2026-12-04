@@ -108,7 +108,8 @@
 <body>
 
 <div class="wrap">
-  <a class="appback" href="/#games">← 007 게임 · Back to games</a>
+  <a class="appback" id="appBack" href="/#games">← Back to games</a>
+  <script>(function(){try{var l=localStorage.getItem('dbtLang')||(navigator.language||'').slice(0,2);if(l==='ko'){document.getElementById('appBack').textContent='← 007 게임으로';}}catch(e){}})();</script>
   <header>
     <h1>📅 RANDOM DAY LOOP</h1>
     <p>The year-end trend: one random day from every month. Walk the year in a circle with <b>8 rolls</b>. Each roll gives two dice: move by <b>one die or both</b>. Land on a month and snap its photo in time to add a stamp to your <b>year recap</b>. Every 3 stamps = 1 007 Badge.</p>
