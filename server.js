@@ -546,6 +546,32 @@ function containsBannedWord(message){
   });
 }
 
+// 낙서 안전장치: 패스프레이즈·지갑 키·연락처·외부 링크를 막음 (서버·화면 같은 규칙)
+function sensitiveKind(text){
+  const s = String(text || '');
+  // Pi 지갑 주소(G…)나 비밀키(S…): 56자
+  if(/(?<![A-Z2-7])[GS][A-Z2-7]{55}(?![A-Z2-7])/.test(s.replace(/\s+/g, ''))) return 'wallet';
+  // 패스프레이즈 의심: 영어 소문자 단어 12개 이상이 연달아 나옴 (흔한 문장 단어가 거의 없을 때)
+  const COMMON = { the:1,and:1,you:1,are:1,was:1,but:1,not:1,this:1,that:1,with:1,have:1,from:1,they:1,what:1,when:1,your:1,will:1,for:1,our:1,his:1,her:1,its:1,has:1,had:1,were:1,been:1,very:1,just:1,like:1,today:1 };
+  const words = s.split(/[^A-Za-z]+/).filter(Boolean);
+  let run = 0, common = 0;
+  for(const w of words){
+    if(/^[a-z]{3,8}$/.test(w)){ run++; if(COMMON[w]) common++; if(run >= 12 && common <= 1) return 'seed'; }
+    else { run = 0; common = 0; }
+  }
+  // 이메일
+  if(/[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(s)) return 'contact';
+  // 전화번호: +나 0으로 시작하고 숫자가 9~15개
+  const m = s.match(/\+?\d[\d\s.\-()]{7,20}\d/g) || [];
+  for(const x of m){ const d = x.replace(/\D/g, ''); if(d.length >= 9 && d.length <= 15 && /^[+0]/.test(x.trim())) return 'contact'; }
+  // 링크: Pi 생태계 주소만 허용
+  const links = s.match(/(?:https?:\/\/|www\.)[^\s]+/gi) || [];
+  for(const l of links){ if(!/^(?:https?:\/\/)?(?:www\.)?(?:[\w-]+\.)*(?:pinet\.com|minepi\.com)(?:[\/?#]|$)/i.test(l)) return 'link'; }
+  return null;
+}
+
+global.sensitiveKind = sensitiveKind; // news.js(한 끼)에서도 같은 규칙 사용
+
 // 같은 글자/이모지를 과도하게 반복하는 스팸성 게시물 감지 (예: "ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ")
 function looksLikeSpam(message){
   if(/(.)\1{9,}/.test(message)) return true; // 같은 문자가 10번 이상 연속
@@ -713,6 +739,7 @@ app.post('/api/graffiti', async (req, res) => {
   if(looksLikeSpam(message)){
     return res.status(400).json({ error: 'spam_detected', message: '도배성 게시물로 감지되었어요.' });
   }
+  { const kind = sensitiveKind(message); if(kind) return res.status(400).json({ error: 'sensitive_' + kind }); }
   // 로그인한 Pi 계정만 낙서 가능 — 작성자 이름은 Pi 서버가 확인해준 값만 사용 (사칭 차단)
   const author = await verifyUser(accessToken);
   if(!author) return res.status(401).json(LOGIN_EXPIRED);
