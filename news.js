@@ -402,6 +402,7 @@ function mountMeal(app){
     if(!MEAL_TIMES.includes(w)) return res.status(400).json({ error: 'bad_time', message: '아침·점심·저녁·간식 중에 골라 주세요.' });
     if(!x || x.length > 40) return res.status(400).json({ error: 'bad_text', message: '한 끼를 40자 안으로 적어 주세요.' });
     if(/https?:\/\/|www\./i.test(x)) return res.status(400).json({ error: 'no_link', message: '링크는 넣을 수 없어요.' });
+    if(typeof global.sensitiveKind === 'function' && global.sensitiveKind(x)) return res.status(400).json({ error: 'sensitive', message: '연락처·지갑 정보는 넣을 수 없어요.' });
     try{
       const m = await mealLoad();
       const day = kstDay(Date.now());
