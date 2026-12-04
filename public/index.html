@@ -1475,6 +1475,9 @@
   .wc-card{ max-width:520px; border-radius:18px 18px 12px 12px; padding:18px 16px 14px !important; }
   .wc-lead{ font-size:13px !important; }
   .wc-safe{ margin-top:12px !important; }
+
+  .poll-invite{ margin:2px 0 10px; padding:9px 12px; border-radius:10px; background:rgba(255,201,60,0.12); color:var(--spray-y); font-size:13.5px; font-weight:700; line-height:1.4; }
+  body.light-theme .poll-invite{ background:rgba(184,134,11,0.10); }
 </style>
 </head>
 <body>
@@ -1593,6 +1596,7 @@
           <div class="today-q poll" id="poll" aria-live="polite">
             <div class="tag" id="todayQTag" data-i18n="poll_tag">Today's vote</div>
             <div class="qtext" id="todayQText" data-i18n="loading">Loading…</div>
+            <div class="poll-invite" id="pollInvite" hidden></div>
             <div class="poll-opts" id="pollOpts"></div>
             <div class="poll-foot" id="pollFoot"></div>
             <!-- Admin only (checked again on the server) -->
@@ -2076,6 +2080,7 @@ function renderPoll(){
   const vBadge = verified ? ` <span class="poll-verified">${t('poll_verified', { n: verified })}</span>` : '';
   const loginTip = !currentUser ? `<span class="poll-login-tip">${t('poll_login_tip')}</span>` : '';
   const soFar = t('poll_so_far', { n: total, v: vBadge });
+  { const inv = document.getElementById('pollInvite'); if(inv){ inv.textContent = t('poll_invite'); inv.hidden = !!voted; } }
   document.getElementById('pollFoot').innerHTML = voted
     ? `${soFar} · ${t('poll_tap_bar')} · ${d.options[d.myChoice] && d.options[d.myChoice].other ? t('poll_next_other') : t('poll_next_reason')}`
     : `${total ? soFar + ' · ' : ''}${t('poll_pre')}${loginTip}`;
@@ -2742,7 +2747,7 @@ function renderWallItems(){
       <button class="reaction-btn" data-type="${r.key}">${r.emoji} <span class="reaction-count">${reactions[r.key] || 0}</span></button>
     `).join('');
     card.innerHTML = `
-      <div class="meta"><span>@${escapeHtml(item.author||t('anon'))}</span><span>${formatTime(item.createdAt)} · <span class="vw">${t('views', { n: item.views||0 })}</span></span></div>
+      <div class="meta"><span>@${escapeHtml(item.author||t('anon'))}</span><span>${formatTime(item.createdAt)}<span class="vw">${item.views ? ' · ' + t('views', { n: item.views }) : ''}</span></span></div>
       <div class="msg">${escapeHtml(item.message)}</div>
       <div class="reaction-row">${reactionButtonsHtml}</div>
       ${pollIsAdmin && item.id ? '<button type="button" class="g-del" aria-label="Delete">🗑 Delete</button>' : ''}
@@ -2957,7 +2962,7 @@ async function bumpView(id, cardEl){
     const data = await res.json();
     if(data && typeof data.views === 'number'){
       const vw = cardEl.querySelector('.meta .vw');
-      if(vw) vw.textContent = t('views', { n: data.views });
+      if(vw) vw.textContent = data.views ? ' · ' + t('views', { n: data.views }) : '';
     }
     loadTopBoard();
   }catch(e){ /* 조용히 무시 */ }
@@ -3177,7 +3182,7 @@ function renderMeal(body){
       `<div class="meal-dish">${escapeHtml(pickText(k.dish, k.dishEn))}</div>` +
       `<div class="meal-items">${escapeHtml(t('meal_when', { w: String(k.when || '').split(' · ').map(mealTimeName).join(' · ') }))}${LANG === 'ko' && k.items ? ' · ' + escapeHtml(k.items) : ''}</div></div></div>` +
     `<p class="meal-desc">${escapeHtml(pickText(k.desc, k.descEn))}</p>` +
-    `<div class="news-sub" style="display:flex;align-items:flex-end;gap:8px"><span style="flex:1">${t('meal_map_sub')}</span><span class="meal-count">${t('meal_count', { c: d.countries || 0, n: d.total || 0 })}</span></div>` +
+    `<div class="news-sub" style="display:flex;align-items:flex-end;gap:8px"><span style="flex:1">${t('meal_map_sub')}</span><span class="meal-count">${(d.total || 0) ? t('meal_count', { c: d.countries || 0, n: d.total || 0 }) : t('meal_first')}</span></div>` +
     `<div class="meal-map"><svg viewBox="0 0 358 180" role="img" aria-label="${escapeHtml(t('meal_map_aria'))}">${mealLandSvg()}${dots}</svg></div><div class="meal-note" style="margin-top:4px">${t('meal_dot')}</div>` +
     `<div class="news-sub">${t('meal_ask')}</div>` +
     `<div class="meal-form"><div class="meal-row"><label class="sr-only" for="mealCountry">${t('meal_country')}</label><select id="mealCountry">${opts}</select>${chips}</div>` +
