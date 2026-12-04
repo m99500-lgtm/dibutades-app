@@ -1465,6 +1465,16 @@
   /* 입력칸: 무지개 테두리 → 얇은 선, 누르면 노랑 */
   #writeMsg, .meal-input input{ background:var(--card-flat) !important; border:1px solid var(--line) !important; }
   #writeMsg:focus, .meal-input input:focus{ border-color:var(--spray-y) !important; outline:none !important; }
+
+  /* 2026-12 다듬기: 관리자 낙서 삭제 버튼 · 사용자 이름 칸 · 짧은 환영 창 */
+  .g-del{ margin-top:8px; height:34px; padding:0 12px; border-radius:10px; border:1px solid rgba(239,68,68,0.5); background:transparent; color:#f87171; font-family:inherit; font-size:12.5px; cursor:pointer; }
+  #userChip{ max-width:150px !important; font-size:12px; }
+  @media (max-width:380px){ #userChip{ max-width:118px !important; font-size:11px; } header p{ font-size:10.5px; } }
+  .wc-list, #welcome .wc-safe li:nth-child(n+3){ display:none !important; }
+  .wc-wrap{ align-items:flex-end !important; }
+  .wc-card{ max-width:520px; border-radius:18px 18px 12px 12px; padding:18px 16px 14px !important; }
+  .wc-lead{ font-size:13px !important; }
+  .wc-safe{ margin-top:12px !important; }
 </style>
 </head>
 <body>
@@ -2174,7 +2184,7 @@ async function checkPollAdmin(){
   try{
     const r = await fetch(API_BASE + '/api/poll/admin/me', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ accessToken: currentUser.accessToken }) });
     const d = await r.json().catch(() => ({}));
-    pollIsAdmin = !!d.admin; box.hidden = !pollIsAdmin; syncPollAdmin();
+    pollIsAdmin = !!d.admin; box.hidden = !pollIsAdmin; syncPollAdmin(); if(pollIsAdmin && typeof renderWallItems === 'function' && wallItemsCache.length) renderWallItems();
   }catch(e){ box.hidden = true; }
 }
 function syncPollAdmin(){
@@ -2735,7 +2745,20 @@ function renderWallItems(){
       <div class="meta"><span>@${escapeHtml(item.author||t('anon'))}</span><span>${formatTime(item.createdAt)} · <span class="vw">${t('views', { n: item.views||0 })}</span></span></div>
       <div class="msg">${escapeHtml(item.message)}</div>
       <div class="reaction-row">${reactionButtonsHtml}</div>
+      ${pollIsAdmin && item.id ? '<button type="button" class="g-del" aria-label="Delete">🗑 Delete</button>' : ''}
     `;
+    const delBtn = card.querySelector('.g-del');
+    if(delBtn) delBtn.addEventListener('click', async (e)=>{
+      e.stopPropagation();
+      if(delBtn.dataset.armed !== '1'){ delBtn.dataset.armed = '1'; delBtn.textContent = '🗑 Tap again to delete'; return; }
+      delBtn.disabled = true;
+      try{
+        const r = await fetch(API_BASE + '/api/graffiti/' + encodeURIComponent(item.id) + '/delete', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ accessToken: currentUser && currentUser.accessToken }) });
+        if(!r.ok) throw new Error(r.status);
+        wallItemsCache = wallItemsCache.filter(x => x.id !== item.id);
+        renderWallItems();
+      }catch(err){ delBtn.disabled = false; delBtn.textContent = '🗑 Failed · try again'; delBtn.dataset.armed = ''; }
+    });
     if(item.id){
       card.addEventListener('click', ()=> bumpView(item.id, card), { once:true });
       const reactionRow = card.querySelector('.reaction-row');
