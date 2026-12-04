@@ -110,7 +110,8 @@
 <body>
 
 <div class="wrap">
-  <a class="appback" href="/#games">← 007 게임 · Back to games</a>
+  <a class="appback" id="appBack" href="/#games">← Back to games</a>
+  <script>(function(){try{var l=localStorage.getItem('dbtLang')||(navigator.language||'').slice(0,2);if(l==='ko'){document.getElementById('appBack').textContent='← 007 게임으로';}}catch(e){}})();</script>
   <header>
     <h1>⏳ <span>314</span> CHALLENGE</h1>
     <p>Walk the hourglass in a figure-8 and come back home with a sum of <b>exactly 314</b>. Spin the 1–314 wheel and walk its <b>last digit</b> (0 = 10). Squares you stop on are added. Each time you pass the glowing middle, pick 1 of 3 numbers. Chance cards in the sand can be <b>added or subtracted</b>, once each: the top 4 before your first middle pick, the bottom 4 after it, even at home.</p>
