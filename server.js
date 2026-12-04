@@ -780,6 +780,22 @@ app.post('/api/graffiti/:id/react', async (req, res) => {
   }
 });
 
+// ---------- 관리자 전용: 낙서 지우기 (시험 글·문제 글 정리용) ----------
+app.post('/api/graffiti/:id/delete', async (req, res) => {
+  if(!(await isPollAdmin((req.body || {}).accessToken))) return res.status(403).json({ error: 'forbidden' });
+  try{
+    const data = await loadData();
+    const before = data.graffiti.length;
+    data.graffiti = data.graffiti.filter(g => g.id !== req.params.id);
+    if(data.graffiti.length === before) return res.status(404).json({ error: 'not found' });
+    await saveData(data);
+    res.json({ ok: true });
+  }catch(e){
+    console.error(e);
+    res.status(500).json({ error: e.message });
+  }
+});
+
 // ---------- 낙서 조회수 올리기 (사용자가 낙서를 실제로 눌러서 볼 때 호출) ----------
 // 같은 사람(로그인 계정 또는 비로그인 방문자)의 반복 클릭은 한 번만 셉니다.
 app.post('/api/graffiti/:id/view', async (req, res) => {
