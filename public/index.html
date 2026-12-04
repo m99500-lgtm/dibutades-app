@@ -1478,6 +1478,15 @@
 
   .poll-invite{ margin:2px 0 10px; padding:9px 12px; border-radius:10px; background:rgba(255,201,60,0.12); color:var(--spray-y); font-size:13.5px; font-weight:700; line-height:1.4; }
   body.light-theme .poll-invite{ background:rgba(184,134,11,0.10); }
+
+  /* 2026-12 다듬기 2: 투표 먼저 · 노랑은 하나만 · 게임 카드 가볍게 */
+  .write-area.collapsed{ display:none; }
+  .write-open{ display:block; width:100%; margin-top:12px; padding:10px 12px; border-radius:12px; border:1px dashed var(--line); background:transparent; color:var(--chalk-dim); font-family:inherit; font-size:13px; text-align:left; cursor:pointer; }
+  .write-open[hidden]{ display:none; }
+  .scam-title{ color:var(--spray-y) !important; }
+  .game-go{ background:transparent !important; color:var(--spray-y) !important; border:1px solid var(--spray-y) !important; box-shadow:none !important; }
+  body.light-theme .game-go{ color:#a16207 !important; border-color:#a16207 !important; }
+  .game-desc{ display:-webkit-box !important; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
 </style>
 </head>
 <body>
@@ -1620,6 +1629,8 @@
               </div>
             </div>
           </div>
+          <button type="button" class="write-open" id="writeOpen" data-i18n="write_open">✏️ Just leave a line</button>
+          <div class="write-area collapsed" id="writeArea">
           <p class="write-sub" data-i18n="write_sub">✏️ Add a line (optional)</p>
           <label for="writeMsg" class="sr-only" data-i18n="write_label">Your line</label>
           <textarea id="writeMsg" maxlength="200" data-i18n-ph="write_ph" placeholder="Share a thought, or why you voted"></textarea>
@@ -1629,6 +1640,7 @@
           </div>
           <div class="status" id="writeStatus"></div>
           <p class="hint" id="whoamiText" data-i18n="whoami_out"></p>
+          </div>
         </div>
 
         <!-- Past vote results -->
@@ -2081,13 +2093,22 @@ function renderPoll(){
   const loginTip = !currentUser ? `<span class="poll-login-tip">${t('poll_login_tip')}</span>` : '';
   const soFar = t('poll_so_far', { n: total, v: vBadge });
   { const inv = document.getElementById('pollInvite'); if(inv){ inv.textContent = t('poll_invite'); inv.hidden = !!voted; } }
+  if(voted) openWriteArea(false);
   document.getElementById('pollFoot').innerHTML = voted
     ? `${soFar} · ${t('poll_tap_bar')} · ${d.options[d.myChoice] && d.options[d.myChoice].other ? t('poll_next_other') : t('poll_next_reason')}`
     : `${total ? soFar + ' · ' : ''}${t('poll_pre')}${loginTip}`;
   document.querySelectorAll('#pollOpts .poll-opt').forEach(b => b.addEventListener('click', () => votePoll(Number(b.dataset.i))));
   if(typeof syncPollAdmin === 'function') syncPollAdmin();
 }
+function openWriteArea(focus){
+  const a = document.getElementById('writeArea'), b = document.getElementById('writeOpen');
+  if(a) a.classList.remove('collapsed');
+  if(b) b.hidden = true;
+  if(focus){ const ta = document.getElementById('writeMsg'); if(ta) ta.focus(); }
+}
+document.addEventListener('click', (e)=>{ if(e.target && e.target.id === 'writeOpen') openWriteArea(true); });
 function focusWriteForPoll(){
+  openWriteArea(false);
   const ta = document.getElementById('writeMsg'); if(!ta) return;
   const tag = t('poll_hashtag');
   if(!ta.value.trim()) ta.value = tag;
