@@ -108,7 +108,8 @@
 <body>
 
 <div class="wrap">
-  <a class="appback" href="/#games">← 007 게임 · Back to games</a>
+  <a class="appback" id="appBack" href="/#games">← Back to games</a>
+  <script>(function(){try{var l=localStorage.getItem('dbtLang')||(navigator.language||'').slice(0,2);if(l==='ko'){document.getElementById('appBack').textContent='← 007 게임으로';}}catch(e){}})();</script>
   <header>
     <h1>📜 PI CHRONICLE BOARD</h1>
     <p>Spiral through Pi's history with two dice. You have <b>5 rolls</b>. Reach square 39 to unseal the <b>Secret Room</b> in the centre, open <b>5 of its 9 sealed files</b>, and win 007 Badges for every full line. Tap any square to read it.</p>
