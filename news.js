@@ -59,6 +59,28 @@ function tag(xml, name){
   return m ? decode(m[1]) : '';
 }
 
+// 옛 기사 거르기: 언론사가 기사를 다시 손보면 Google 뉴스 날짜가 '방금'으로 바뀌어
+// 지난 기사가 새 소식처럼 올라옴. 제목이 "11월 ○○ 앞두고"처럼 이미 지난 달의 일을
+// '앞으로 있을 일'로 말하면 옛 기사로 보고 뺌.
+const EN_MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+function monthIsPast(m){
+  const now = new Date(Date.now() + 9 * 3600 * 1000).getUTCMonth() + 1; // 한국시간 기준 이번 달
+  const diff = (now - m + 12) % 12;      // 몇 달 전인지
+  return diff >= 1 && diff <= 6;         // 1~6달 전이면 '지난 달'
+}
+function isStaleEvent(title){
+  const s = String(title);
+  const ko = s.match(/(\d{1,2})\s*월[^.!?]{0,40}?(앞두고|앞둔|앞서|예정|개최\s*예정|열릴|다가오는|D-\d)/);
+  if(ko && monthIsPast(Number(ko[1]))) return true;
+  const en = s.toLowerCase().match(/(ahead of|before|upcoming|countdown to|set for)[^.!?]{0,40}?\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/)
+          || s.toLowerCase().match(/\b(january|february|march|april|may|june|july|august|september|october|november|december)\b[^.!?]{0,30}?(summit|event|launch|deadline)\s+(approaches|nears|ahead)/);
+  if(en){
+    const name = en.find(x => EN_MONTHS.includes(x));
+    if(name && monthIsPast(EN_MONTHS.indexOf(name) + 1)) return true;
+  }
+  return false;
+}
+
 // Google 뉴스 RSS 검색 → [{title, source, link, t}]
 async function googleNews(query, maxAgeDays, limit, lang){
   const loc = lang === 'en' ? '&hl=en-US&gl=US&ceid=US:en' : '&hl=ko&gl=KR&ceid=KR:ko';
@@ -75,6 +97,7 @@ async function googleNews(query, maxAgeDays, limit, lang){
   const seen = new Set();
   return items
     .filter(it => it.title && it.link && it.t >= cutoff)
+    .filter(it => !isStaleEvent(it.title))
     .sort((a, b) => b.t - a.t)
     .filter(it => { const k = it.title.slice(0, 24); if(seen.has(k)) return false; seen.add(k); return true; })
     .slice(0, limit);
