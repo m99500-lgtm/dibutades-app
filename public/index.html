@@ -3089,11 +3089,11 @@ function formatTime(ts){
     if(topic === 'pi'){
       // 가격은 화면 맨 아래 숫자 줄에서만 보여 줌
       body.innerHTML =
-        `<div class="news-sub">${t('news_pi_sub')}</div>` + newsList(LANG === 'ko' ? (d.news || []).concat(d.newsEn || []) : d.newsEn, t('news_pi_empty'));
+        `<div class="news-sub">${t('news_pi_sub')}</div>` + newsList(LANG === 'ko' ? (d.news || []).concat(d.newsEn || []).sort((a, b) => (b.t || 0) - (a.t || 0)) : d.newsEn, t('news_pi_empty'));
     }else if(topic === 'crypto'){
       // 가격 순위는 빼고 소식만
       body.innerHTML =
-        `<div class="news-sub">${t('news_crypto_sub')}</div>` + newsList(LANG === 'ko' ? (d.news || []).concat(d.newsEn || []) : d.newsEn, t('news_crypto_empty'));
+        `<div class="news-sub">${t('news_crypto_sub')}</div>` + newsList(LANG === 'ko' ? (d.news || []).concat(d.newsEn || []).sort((a, b) => (b.t || 0) - (a.t || 0)) : d.newsEn, t('news_crypto_empty'));
     }else{
       const histList = (list, emptyMsg) => {
         const li = (list || []).map(e => {
