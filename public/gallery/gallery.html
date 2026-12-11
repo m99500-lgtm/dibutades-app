@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roch Gallery · Dibutades</title>
+<script src="/i18n.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@300;400;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: a dark observatory corridor; each work hangs alone in the void, a catalogue plate beside it, read top to bottom as one cycle */
+:root{
+  --void:#07080F;
+  --void-2:#0D0F1A;
+  --star:#E6E9F2;
+  --dust:#8A90A8;
+  --trace:#262A3D;
+  --ember:#F2B632;
+  --display:"Gowun Batang","Nanum Myeongjo",Georgia,serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--void);color:var(--star);font-family:var(--body);font-weight:300;font-size:16px;line-height:1.75;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(16px,4vw,40px);padding-block:0 96px}
+header{padding-block:36px 56px;display:grid;gap:20px;border-bottom:1px solid var(--trace)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dust);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(44px,9vw,104px);line-height:1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1 span{display:block;font-weight:400;font-size:.32em;color:var(--dust);letter-spacing:.04em;margin-top:18px}
+.lede{max-width:34em;color:#C3C8DA;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;font-family:var(--mono);font-size:12.5px;color:var(--dust)}
+.meta b{color:var(--star);font-weight:400}
+.cycle{display:flex;flex-wrap:wrap;gap:6px 14px;font-family:var(--display);font-size:17px;color:var(--dust);margin-top:6px}
+.cycle a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.cycle a:hover,.cycle a:focus-visible{color:var(--star);border-color:var(--ember);outline:none}
+.cycle i{font-style:normal;color:var(--trace)}
+.work{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-block:64px;border-bottom:1px solid var(--trace);scroll-margin-top:72px}
+/* 미술관 액자: 어두운 매트 + 금빛 선 + 바깥 얇은 선 + 작품 색의 은은한 빛 */
+.frame{--glow:rgba(242,182,50,.45);margin:0;padding:12px;background:var(--void-2);border:1px solid rgba(242,182,50,.8);cursor:zoom-in;
+  box-shadow:inset 0 0 0 1px rgba(242,182,50,.16),0 0 0 4px var(--void),0 0 0 5px rgba(242,182,50,.3),0 0 32px 2px var(--glow);
+  transition:border-color .3s,box-shadow .3s}
+.frame:hover,.frame:focus-within{border-color:var(--ember);box-shadow:inset 0 0 0 1px rgba(242,182,50,.3),0 0 0 4px var(--void),0 0 0 5px rgba(242,182,50,.55),0 0 46px 6px var(--glow)}
+.frame img{display:block;width:100%;height:auto;aspect-ratio:380/240;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+.plate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;align-items:baseline}
+.no{font-family:var(--mono);font-size:13px;color:var(--ember);grid-row:span 2}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.5vw,40px);line-height:1.2;margin:0;text-wrap:balance}
+h2 small{font-family:var(--body);font-weight:300;font-size:.45em;color:var(--dust);margin-left:10px;letter-spacing:.06em}
+.spec{font-family:var(--mono);font-size:12px;color:var(--dust);margin:0}
+.note{grid-column:2;max-width:36em;margin:10px 0 0;color:#C3C8DA}
+@media (min-width:880px){
+  .work{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);align-items:end;gap:40px}
+  .work:nth-of-type(even){grid-template-columns:minmax(0,1fr) minmax(0,2.2fr)}
+  .work:nth-of-type(even) .frame{order:2}
+  .plate{grid-template-columns:minmax(0,1fr)}
+  .no{grid-row:auto}
+  .note{grid-column:1}
+}
+footer{padding-block:56px 0;display:grid;gap:14px;color:var(--dust);font-size:14px}
+footer .sig{font-family:var(--display);font-size:28px;color:var(--star)}
+.back{display:inline-block;margin-top:24px;font-family:var(--mono);font-size:13px;color:var(--dust);text-decoration:none}.back:hover,.back:focus-visible{color:var(--star)}
+.series{scroll-margin-top:72px;display:grid;gap:14px;padding-block:72px 8px;border-bottom:1px solid var(--trace)}
+.stitle{font-family:var(--display);font-weight:700;font-size:clamp(36px,7vw,64px);line-height:1.05;margin:0}
+.series-nav{display:flex;flex-wrap:wrap;gap:10px}
+.series-nav a{font-family:var(--body);font-size:14px;color:var(--star);text-decoration:none;border:1px solid var(--trace);padding:8px 14px;border-radius:999px}
+.series-nav a:hover,.series-nav a:focus-visible{border-color:var(--ember);outline:none}
+.live{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--star);border:1px solid rgba(242,182,50,.55);border-radius:14px;padding:14px 16px;background:rgba(242,182,50,.05);box-shadow:0 0 28px rgba(242,182,50,.08)}
+.live span{display:grid;gap:4px;min-width:0}
+.live b{font-family:var(--display);font-size:19px;font-weight:700}
+.live small{font-size:13.5px;color:var(--dust);line-height:1.6}
+.live i{font-style:normal;color:var(--ember);margin-left:auto}
+.eds{margin-top:14px}
+.eds-title{font-family:var(--display);font-size:16px;font-weight:700;margin-bottom:8px}
+.eds-title small{font-family:var(--body);font-size:11.5px;font-weight:400;color:var(--dust);margin-left:8px}
+.eds-list{display:grid;gap:8px}
+.ed{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--star);border:1px solid var(--trace);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.02)}
+.ed:hover,.ed:focus-visible{border-color:rgba(242,182,50,.55);outline:none}
+.ed .no{font-family:var(--mono);font-size:12px;color:var(--ember);white-space:nowrap}
+.ed span{display:grid;gap:2px;min-width:0}
+.ed b{font-size:15px;font-weight:500}
+.ed small{font-size:12px;color:var(--dust)}
+.ed i{font-style:normal;color:var(--ember);margin-left:auto}
+.live .dot{width:10px;height:10px;flex:none;border-radius:50%;background:var(--ember);box-shadow:0 0 12px var(--ember)}
+@media (prefers-reduced-motion:no-preference){.live .dot{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}}
+.credit{font-family:var(--mono);font-size:12px;color:var(--dust);margin-top:4px}
+.lb{position:fixed;inset:0;background:rgba(4,5,10,.96);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10;cursor:zoom-out}
+.lb img{max-height:100%;width:auto;max-width:100%}
+.lb[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){.frame img{transition:filter .4s}.frame:hover img{filter:brightness(1.12)}}
+.appnav{position:-webkit-sticky;position:sticky;top:0;z-index:20;background:rgba(7,8,15,.94);border-bottom:1px solid var(--trace);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.appnav .in{max-width:1120px;margin:0 auto;padding:6px clamp(10px,4vw,40px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.appnav a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:10px;color:#C3C8DA;text-decoration:none;
+  font-family:var(--body);font-size:13px;font-weight:400}
+.appnav a:hover,.appnav a:focus-visible{color:var(--star);background:rgba(255,255,255,.05);outline:none}
+.appnav a[aria-current="page"]{color:var(--ember);font-weight:500;background:rgba(242,182,50,.12)}
+.appnav svg{width:18px;height:18px;flex:none}
+.appnav a{white-space:nowrap}
+@media (max-width:520px){
+  .appnav .in{gap:4px;padding:6px 8px}
+  .appnav a{flex-direction:column;gap:3px;min-height:52px;font-size:12px;padding:0 2px;letter-spacing:-.2px}
+  .appnav svg{width:18px;height:18px}
+}
+/* ---------- 정리 (2026-11-25): 목차 카드 · 연작별 보기 · 설명 접기 ---------- */
+.live.top{margin-top:4px}
+.index{display:grid;gap:12px;margin-top:18px}
+.idx-title{font-family:var(--display);font-size:24px;margin:0}
+.idx-title small,.idx-sub small{font-family:var(--body);font-weight:300;font-size:12px;color:var(--dust);margin-left:10px}
+.idx-sub{font-family:var(--display);font-size:17px;margin:14px 0 0;color:#C3C8DA}
+.scards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.scards.small{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.scard{display:grid;gap:8px;text-decoration:none;color:var(--star);border:1px solid var(--trace);border-radius:12px;padding:8px;background:rgba(255,255,255,.02)}
+.scard:hover,.scard:focus-visible{border-color:rgba(242,182,50,.7);outline:none}
+.scard img{display:block;width:100%;height:auto;aspect-ratio:380/240;object-fit:cover;border-radius:6px;background:var(--void-2)}
+.scard span{display:grid;gap:1px;padding:0 4px 4px}
+.scard em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--ember)}
+.scard b{font-family:var(--display);font-size:16px;line-height:1.3}
+.scard small{font-size:11.5px;color:var(--dust)}
+.scards.small .scard b{font-size:14px}
+body.mode-index .series,body.mode-index .work{display:none}
+body.mode-series header{padding-block:24px 28px}
+body.mode-series header .lede,body.mode-series header .live,body.mode-series header .eds,body.mode-series .index{display:none}
+.series.off,.work.off{display:none}
+.sbar{display:flex;gap:10px;flex-wrap:wrap;padding-block:28px 0}
+.sbar a{flex:1;min-width:140px;min-height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--trace);border-radius:999px;
+  color:var(--star);text-decoration:none;font-size:14px}
+.sbar a:hover,.sbar a:focus-visible{border-color:var(--ember);outline:none}
+.sbar[hidden]{display:none}
+.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.more{background:none;border:none;color:var(--ember);font-family:var(--body);font-size:13px;padding:6px 0;min-height:32px;cursor:pointer}
+.more:focus-visible{outline:1px solid var(--ember)}
+.plate .more{grid-column:2;justify-self:start}
+@media (min-width:880px){.plate .more{grid-column:1}}
+.series > .more{justify-self:start}
+</style>
+
+</head>
+<body>
+<nav class="appnav" aria-label="디부타데스 메뉴" data-t-aria="gal_nav_aria"><div class="in">
+  <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><x-t data-t="tab_vote" data-tv='{}'>투표</x-t></a>
+  <a href="/?tab=wall"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v6M15 10v5M9 15v5"/></svg><x-t data-t="tab_wall" data-tv='{}'>낙서벽</x-t></a>
+  <a href="/gallery.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><x-t data-t="tab_gallery" data-tv='{}'>갤러리</x-t></a>
+  <a href="/?tab=scam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1"/><circle cx="18.5" cy="13.5" r="1"/></svg><x-t data-t="tab_game" data-tv='{}'>007 게임</x-t></a>
+</div></nav>
+<div class="wrap">
+  <header>
+    <div class="eyebrow"><x-t data-t="gal_eyebrow" data-tv='{"date": "2026. 10. 07"}'>상설 전시 · 온라인 · 2026. 10. 07 개관</x-t></div>
+    <h1><x-t data-t="gal_title" data-tv='{}'>로흐 갤러리</x-t><span><x-t data-t="gal_sub" data-tv='{"s": 12, "w": 57}'>Roch · 연작 열둘 · 작품 쉰일곱 점</x-t></span></h1>
+    <p class="lede"><x-t data-g="8">글을 쓰던 사람이 화가가 되어 이어 가는 연작들을 차례로 겁니다. 방향과 이름은 로흐가 정하고, 선과 입자는 AI가 코드로 그립니다.</x-t></p>
+    <a class="live top" href="/cosmos.html"><span class="dot"></span><span><b><x-t data-t="gal_live_b" data-tv='{}'>함께 그리는 작품 · 파이오니어들의 은하</x-t></b><small><x-t data-t="gal_live_s" data-tv='{}'>파이오니어가 디부타데스에서 무엇을 하든, 그 손길이 별 획이 되어 은하 어딘가에 저절로 그려지는 살아 있는 작품입니다.</x-t></small></span><i>→</i></a>
+    <div class="eds" id="eds" hidden>
+      <div class="eds-title"><x-t data-t="gal_eds" data-tv='{}'>완성된 은하</x-t><small>Finished galaxies</small></div>
+      <div class="eds-list" id="edsList"></div>
+    </div>
+    <section class="index" id="index" aria-labelledby="idxTitle">
+      <h2 class="idx-title" id="idxTitle"><x-t data-t="gal_idx" data-tv='{}'>연작</x-t><small><x-t data-t="gal_idx_hint" data-tv='{}'>Series · 눌러서 들어가 보세요</x-t></small></h2>
+      <div class="scards"><a class="scard" href="#s1"><img src="gallery/c/sel-roch.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "I"}'>연작 I</x-t></em><b><x-t data-g="15">외계 시각</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "5"}'>5점</x-t></small></span></a><a class="scard" href="#s6"><img src="gallery/c/fin1.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "VI"}'>연작 VI</x-t></em><b><x-t data-g="18">새로운 금융의 풍경</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "7"}'>7점</x-t></small></span></a><a class="scard" href="#s7"><img src="gallery/c/heat1.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "VII"}'>연작 VII</x-t></em><b><x-t data-g="21">다섯 번의 열</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "6"}'>6점</x-t></small></span></a><a class="scard" href="#s8"><img src="gallery/c/humanline.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "VIII"}'>연작 VIII</x-t></em><b><x-t data-g="24">사람의 자리</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "5"}'>5점</x-t></small></span></a><a class="scard" href="#s9"><img src="gallery/c/summit1.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "IX"}'>연작 IX</x-t></em><b><x-t data-g="27">함께 오르는 길</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "3"}'>3점</x-t></small></span></a><a class="scard" href="#s11"><img src="gallery/c/world1.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "X"}'>연작 X</x-t></em><b><x-t data-g="30">로흐의 세계</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "5"}'>5점</x-t></small></span></a><a class="scard" href="#s12"><img src="gallery/c/star2.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "XI"}'>연작 XI</x-t></em><b><x-t data-g="331">바깥에서 본 별</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "6"}'>6점</x-t></small></span></a><a class="scard" href="#s13"><img src="gallery/c/hanji1.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "XII"}'>연작 XII</x-t></em><b><x-t data-g="332">한지에 핀 꽃</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "5"}'>5점</x-t></small></span></a><a class="scard" href="#s10"><img src="gallery/c/pi.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_single" data-tv='{}'>단품</x-t></em><b><x-t data-g="33">홀로 선 그림들</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "10"}'>10점</x-t></small></span></a></div>
+      <h3 class="idx-sub"><x-t data-t="gal_wip" data-tv='{}'>진행 중인 연작</x-t><small><x-t data-t="gal_wip_hint" data-tv='{}'>Works in progress · 작품이 늘면 따로 걸어요</x-t></small></h3>
+      <div class="scards small"><a class="scard" href="#s2"><img src="gallery/c/genome1.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "II"}'>연작 II</x-t></em><b><x-t data-g="38">낙서의 유전자</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "1"}'>1점</x-t></small></span></a><a class="scard" href="#s3"><img src="gallery/c/tremor1.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "III"}'>연작 III</x-t></em><b><x-t data-g="41">소리의 모양</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "1"}'>1점</x-t></small></span></a><a class="scard" href="#s4"><img src="gallery/c/strata1.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "IV"}'>연작 IV</x-t></em><b><x-t data-g="44">기억의 지층</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "1"}'>1점</x-t></small></span></a><a class="scard" href="#s5"><img src="gallery/c/threshold1.jpg" alt="" loading="lazy" decoding="async" width="480" height="303"><span><em><x-t data-t="gal_series" data-tv='{"n": "V"}'>연작 V</x-t></em><b><x-t data-g="47">경계에 선 것들</x-t></b><small><x-t data-t="gal_works" data-tv='{"n": "2"}'>2점</x-t></small></span></a></div>
+    </section>
+  </header>
+
+  <div class="series" id="s1"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "I", "d": "2026. 10. 07"}'>연작 I · 2026. 10. 07</x-t></div><h2 class="stitle"><x-t data-g="50">외계 시각</x-t></h2><p class="lede"><x-t data-g="51">사람의 눈은 윤곽선으로 사물을 읽습니다. 이 연작은 그 습관을 버리고, 보이지 않는 질량이 공간을 휘게 할 때 남는 흔적만을 기록했습니다. 선은 그려진 것이 아니라 휘어진 것이고, 형태는 입자가 얼마나 빽빽하게 모였는지로만 드러납니다.</x-t></p>
+    <div class="meta"><span><x-t data-t="gal_artist" data-tv='{}'>작가</x-t> <b><x-t data-g="53">로흐</x-t></b></span><span><x-t data-t="gal_medium" data-tv='{}'>매체</x-t> <b><x-t data-g="55">생성 코드 · 디지털 프린트</x-t></b></span><span><x-t data-t="gal_original" data-tv='{}'>원본</x-t> <b>3040 × 1920 px</b></span><span><x-t data-t="gal_made" data-tv='{}'>제작</x-t> <b><x-t data-g="58">2026년 10월 7일 저녁</x-t></b></span><span><x-t data-t="gal_collab" data-tv='{}'>협업</x-t> <b><x-t data-g="60">로흐의 방향 · Claude(AI)의 코드</x-t></b></span></div>
+    <nav class="cycle" aria-label="작품 목록" data-t-aria="gal_cycle_aria"><a href="#w1"><x-t data-g="62">만남</x-t></a><i>→</i><a href="#w2"><x-t data-g="63">혼돈</x-t></a><i>→</i><a href="#w3"><x-t data-g="64">폭발</x-t></a><i>→</i><a href="#w4"><x-t data-g="65">침묵</x-t></a><i>→</i><a href="#w5"><x-t data-g="66">새로운 탄생</x-t></a><i>↺</i></nav></div>
+
+  <section class="work" id="w1">
+    <figure class="frame" style="--glow:rgba(90,180,255,.5)"><img src="gallery/w/sel-roch.jpg" data-full="gallery/sel-roch.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="왼쪽의 얼음빛 청색 입자 고리와 오른쪽의 불빛 입자가 휘어진 공간선 위에서 맞닿는 작품" data-g-alt="67"></figure>
+    <div class="plate"><span class="no">No. 1</span><h2><x-t data-g="68">셀-로흐</x-t><small>Sel-roch</small></h2><p class="spec"><x-t data-g="69">질량 2 · 밀어냄 1 · 끌어당김 1</x-t></p>
+      <p class="note"><x-t data-g="70">차가운 질량과 뜨거운 질량이 처음 만나는 순간. 두 힘이 같은 선을 동시에 휘게 하는 자리에서 청색과 주황이 섞여 보랏빛이 됩니다. 이 작품에서 작가의 이름이 나왔습니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="w2">
+    <figure class="frame" style="--glow:rgba(79,227,165,.5)"><img src="gallery/w/honton.jpg" data-full="gallery/honton.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="에메랄드, 보라, 금빛 세 질량이 서로 다른 방향으로 공간을 비틀어 선들이 엉킨 작품" data-g-alt="71"></figure>
+    <div class="plate"><span class="no">No. 2</span><h2><x-t data-g="72">혼돈</x-t><small>Chaos</small></h2><p class="spec"><x-t data-g="73">질량 3 · 밀어냄 2 · 끌어당김 1</x-t></p>
+      <p class="note"><x-t data-g="74">셋이 되자 균형이 무너집니다. 에메랄드와 금빛은 밀어내고 보라는 홀로 끌어당겨, 어느 선도 한쪽으로 편히 흐르지 못합니다. 그 사이를 갈 곳 잃은 입자들이 나선을 그리며 맴돕니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="w3">
+    <figure class="frame" style="--glow:rgba(255,154,60,.5)"><img src="gallery/w/burst.jpg" data-full="gallery/burst.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="하얗게 달아오른 중심에서 열세 갈래 입자 줄기가 뿜어지고 바깥에 주황 충격파 고리가 있는 작품" data-g-alt="75"></figure>
+    <div class="plate"><span class="no">No. 3</span><h2><x-t data-g="76">폭발</x-t><small>Burst</small></h2><p class="spec"><x-t data-g="77">질량 1 · 분출 13갈래 · 충격파 1</x-t></p>
+      <p class="note"><x-t data-g="78">한계를 넘은 질량이 터집니다. 흰 핵에서 노랑, 주황, 진홍으로 식어 가는 입자의 띠. 배경의 공간선마저 찢겨 군데군데 끊겼습니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="w4">
+    <figure class="frame" style="--glow:rgba(159,176,208,.5)"><img src="gallery/w/silence.jpg" data-full="gallery/silence.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="거의 곧게 펴진 희미한 선들 한가운데 작은 흰 점 하나와 흩어진 회청색 먼지만 남은 작품" data-g-alt="79"></figure>
+    <div class="plate"><span class="no">No. 4</span><h2><x-t data-g="80">침묵</x-t><small>Silence</small></h2><p class="spec"><x-t data-g="81">질량 1 · 잔여 여진 · 남은 불씨</x-t></p>
+      <p class="note"><x-t data-g="82">폭발이 지나간 뒤. 찢겼던 선은 거의 다 펴졌고 중심에는 작은 흰 점 하나만 남았습니다. 식은 먼지 사이로 아직 꺼지지 않은 검붉은 불씨가 드문드문 보입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="w5">
+    <figure class="frame" style="--glow:rgba(255,233,199,.5)"><img src="gallery/w/rebirth.jpg" data-full="gallery/rebirth.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="흰 핵을 중심으로 앞선 작품들의 색이 모두 섞인 두 갈래 나선 팔이 감겨 드는 작품" data-g-alt="83"></figure>
+    <div class="plate"><span class="no">No. 5</span><h2><x-t data-g="84">새로운 탄생</x-t><small>Rebirth</small></h2><p class="spec"><x-t data-g="85">질량 1 · 끌어당김 · 나선 팔 2</x-t></p>
+      <p class="note"><x-t data-g="86">침묵 속의 흰 점이 다시 깨어납니다. 이번에는 밀어내지도 터지지도 않고 모든 것을 부드럽게 끌어당깁니다. 나선 팔에는 앞선 네 작품의 색이 모두 들어 있습니다. 사라진 것들이 새 세계의 재료가 되어, 이야기는 다시 만남으로 돌아갑니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s2"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "II", "d": "2026. 10. 09 ~"}'>연작 II · 2026. 10. 09 ~</x-t></div><h2 class="stitle"><x-t data-g="88">낙서의 유전자</x-t></h2>
+    <p class="lede"><x-t data-g="89">디부타데스에 남겨진 낙서 한 줄이 한 가닥의 생명이 됩니다. 한글을 자음과 모음으로 쪼개 첫 자음은 마디 간격, 모음은 꺾이는 각도와 크기, 받침은 잔가지가 됩니다. 띄어쓰기는 숨을 고르고, ~ 는 물결치고, ^^ 는 빛의 뿔로 솟습니다. 모양은 그리는 사람이 아니라 글자가 정합니다. 같은 문장은 언제 그려도 같은 모양으로 자랍니다.</x-t></p>
+  </div>
+
+  <section class="work" id="g1">
+    <figure class="frame" style="--glow:rgba(181,123,255,.5)"><img src="gallery/w/genome1.jpg" data-full="gallery/genome1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="흰 중심에서 여섯 색의 가지가 뻗어 나가는 작품. 각 가지는 낙서 한 줄의 글자가 마디와 잔가지로 자란 모양이다" data-g-alt="90"></figure>
+    <div class="plate"><span class="no">II-1</span><h2><x-t data-g="91">첫 염기서열</x-t><small>Genome I</small></h2><p class="spec"><x-t data-g="92">낙서 6줄 · 마디 80개 · 2026. 10. 09</x-t></p>
+      <p class="note"><x-t data-g="93">디부타데스 벽에 처음 남겨진 여섯 줄의 낙서로 키웠습니다. "앱 홍보 수정"은 짧고 단단하게 뻗고, "크로드를 활용 계속 수정합니다~^^"는 길게 출렁이다 웃으며 끝납니다. 앱을 만들며 남긴 매일의 혼잣말이 첫 유전자가 되었습니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s3"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "III", "d": "2026. 10. 09 ~"}'>연작 III · 2026. 10. 09 ~</x-t></div><h2 class="stitle"><x-t data-g="95">소리의 모양</x-t></h2>
+    <p class="lede"><x-t data-g="96">외계인이 소리를 듣는 대신 본다면 어떨까. 소리가 공기를 흔들고 지나간 자리, 서로 다른 떨림이 부딪쳐 고요해지는 마디들만 점으로 남겼습니다. 첫 연작이 무게를 그렸다면 이 연작은 떨림을 그립니다.</x-t></p>
+  </div>
+
+  <section class="work" id="t1">
+    <figure class="frame" style="--glow:rgba(255,126,182,.5)"><img src="gallery/w/tremor1.jpg" data-full="gallery/tremor1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="청색, 금빛, 분홍 세 소리의 근원에서 퍼진 파동이 서로 상쇄되는 자리에 점들이 무늬를 이루고, 아래에 심장 박동 선이 흐르는 작품" data-g-alt="97"></figure>
+    <div class="plate"><span class="no">III-1</span><h2><x-t data-g="98">첫 떨림</x-t><small>Tremor I</small></h2><p class="spec"><x-t data-g="99">소리 3 · 목소리 · 빗소리 · 심장</x-t></p>
+      <p class="note"><x-t data-g="100">목소리, 빗소리, 심장 박동. 세 소리가 한 방에서 동시에 울릴 때, 서로를 지우며 조용해지는 곳에만 점이 맺힙니다. 근원 가까이에서는 진하고, 멀어질수록 흐려지다 다른 소리의 색에 섞입니다. 아래의 붉은 선은 이 모든 걸 듣고 있는 사람의 심장입니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s4"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "IV", "d": "2026. 10. 09 ~"}'>연작 IV · 2026. 10. 09 ~</x-t></div><h2 class="stitle"><x-t data-g="102">기억의 지층</x-t></h2>
+    <p class="lede"><x-t data-g="103">오래된 기억일수록 아래로 가라앉아 어둡고 흐려지고, 최근의 기억은 위에서 선명하게 반짝입니다. 시간을 땅처럼 쌓아 올리고, 그 단면을 잘라 봅니다.</x-t></p>
+  </div>
+
+  <section class="work" id="t2">
+    <figure class="frame" style="--glow:rgba(242,182,50,.5)"><img src="gallery/w/strata1.jpg" data-full="gallery/strata1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="물결치는 열네 겹의 층이 아래는 어둡고 위로 갈수록 밝아지며, 위층에 금빛 점이 많이 박혀 있고 세로 점선 하나가 층을 꿰뚫는 작품" data-g-alt="104"></figure>
+    <div class="plate"><span class="no">IV-1</span><h2><x-t data-g="105">하루의 단면</x-t><small>Strata I</small></h2><p class="spec"><x-t data-g="106">지층 14 · 아래가 새벽, 위가 지금</x-t></p>
+      <p class="note"><x-t data-g="107">하루를 열네 겹으로 쌓았습니다. 맨 아래 새벽의 기억은 거의 검게 눌려 빛 몇 점만 남았고, 맨 위 지금의 층은 금빛으로 들끓습니다. 세로로 내려꽂힌 점선은 시추공입니다. 한 지점을 깊이 파 내려가면, 잊었다고 생각한 순간들도 각 층에 하나씩 박혀 있습니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s5"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "V", "d": "2026. 10. 09 ~"}'>연작 V · 2026. 10. 09 ~</x-t></div><h2 class="stitle"><x-t data-g="109">경계에 선 것들</x-t></h2>
+    <p class="lede"><x-t data-g="110">새벽과 밤, 얼음과 물, 잠과 깸. 둘 중 어느 쪽도 아닌, 둘 사이에 걸쳐 있는 순간만 모읍니다. 셀-로흐의 만남을 더 깊이 들여다보는 연작입니다.</x-t></p>
+  </div>
+
+  <section class="work" id="t3">
+    <figure class="frame" style="--glow:rgba(143,123,255,.5)"><img src="gallery/w/threshold1.jpg" data-full="gallery/threshold1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="왼쪽은 남보라 밤의 입자, 오른쪽은 주황 아침의 입자로 흩어져 있고, 가운데 물결치는 경계선에 두 색이 섞인 입자들이 빽빽하게 몰린 작품" data-g-alt="111"></figure>
+    <div class="plate"><span class="no">V-1</span><h2><x-t data-g="112">새벽</x-t><small>Threshold I</small></h2><p class="spec"><x-t data-g="113">밤 · 아침 · 그 사이</x-t></p>
+      <p class="note"><x-t data-g="114">왼쪽은 아직 밤이고 오른쪽은 이미 아침입니다. 가운데 흔들리는 금빛 선 위에서만 두 세계의 입자가 뒤섞이고, 어느 쪽에도 속하지 않은 색들이 태어납니다. 하나의 흰 점이 그 경계 위에 서 있습니다. 넘어가는 중인지, 머무는 중인지는 알 수 없습니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="t4">
+    <figure class="frame" style="--glow:rgba(255,143,177,.5)"><img src="gallery/w/roots.jpg" data-full="gallery/roots.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="땅속 흰 중심에서 금빛 뿌리가 두 갈래로 올라가 왼쪽은 보라로, 오른쪽은 분홍으로 물들며, 지상에는 제멋대로 흩어진 보라 입자의 나무와 동심원으로 줄 맞춘 분홍 입자의 나무가 서 있는 작품" data-g-alt="115"></figure>
+    <div class="plate"><span class="no">V-2</span><h2><x-t data-g="116">뿌리</x-t><small>Roots</small></h2><p class="spec"><x-t data-g="117">중심 1 · 나무 2 · 출렁임과 고요</x-t></p>
+      <p class="note"><x-t data-g="118">땅속의 흰 점 하나에서 금빛 뿌리가 올라갑니다. 왼쪽으로 간 뿌리는 보라로, 오른쪽으로 간 뿌리는 분홍으로 물듭니다. 보라 나무의 입자는 크기도 자리도 제멋대로 흩어져 출렁이고, 분홍 나무의 입자는 같은 크기로 같은 간격의 동심원에 줄을 섭니다. 하나는 흔들려서 아름답고, 하나는 흔들리지 않아서 쓸모 있습니다. 둘 다 같은 흰 점이 없으면 서 있을 수 없습니다.</x-t></p>
+      <p class="note credit"><x-t data-g="119">파이 네트워크 코어팀의 스테이블코인 공지 이미지(2026. 10. 8)에 대한 로흐의 해석</x-t></p></div>
+  </section>
+
+  <div class="series" id="s6"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "VI", "d": "2026. 10. 11"}'>연작 VI · 2026. 10. 11</x-t></div><h2 class="stitle"><x-t data-g="121">새로운 금융의 풍경</x-t></h2>
+    <p class="lede"><x-t data-g="122">앞으로 금융과 암호화폐 앞에 놓일 여섯 장면을 외계 시각으로 기록합니다. 먼저 펜으로 장면을 그리고, 그 선을 모두 지운 뒤 빛나는 입자의 밀도로만 다시 떠올렸습니다. 붉게 빛나는 것은 언제나 이야기의 핵심, 혹은 위험입니다.</x-t></p>
+  </div>
+
+  <section class="work" id="f1">
+    <figure class="frame"><img src="gallery/w/fin1.jpg" data-full="gallery/fin1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="빛나는 점으로 이루어진 들판에 빈 의자와 지팡이가 서 있고, 양 떼가 목에 건 분홍빛 지갑으로 서로 거래하는 작품" data-g-alt="123"></figure>
+    <div class="plate"><span class="no">VI-1</span><h2><x-t data-g="124">빈 의자</x-t><small>Agents</small></h2><p class="spec"><x-t data-g="125">AI 에이전트 거래</x-t></p>
+      <p class="note"><x-t data-g="126">양들이 목에 건 지갑으로 쉬지 않고 사고팔지만, 양치기의 의자는 비어 있습니다. AI가 사람 대신 거래하는 시대, 들판을 지켜보는 이가 없을 때 그 책임은 누구에게 있을까요.</x-t></p></div>
+  </section>
+
+  <section class="work" id="f2">
+    <figure class="frame"><img src="gallery/w/fin2.jpg" data-full="gallery/fin2.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="입자로 이루어진 금고의 왼쪽은 촘촘한 강철이고 오른쪽은 비어 속이 들여다보이며, 보라빛 돋보기가 다가오는 작품" data-g-alt="127"></figure>
+    <div class="plate"><span class="no">VI-2</span><h2><x-t data-g="128">유리 금고</x-t><small>Quantum</small></h2><p class="spec"><x-t data-g="129">양자컴퓨터와 암호</x-t></p>
+      <p class="note"><x-t data-g="130">두꺼운 강철 금고의 절반이 유리가 되어 속이 들여다보입니다. 멀리서 다가오는 돋보기는 양자컴퓨터입니다. 오늘 단단한 암호가 언젠가 투명해질 수 있다는 경고입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="f3">
+    <figure class="frame"><img src="gallery/w/fin3.jpg" data-full="gallery/fin3.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="청색 입자로 이루어진 거대한 금고 문은 굳게 닫혀 있고, 그 앞에서 경비원이 가면을 쓴 손님에게 붉은 열쇠를 건네는 작품" data-g-alt="131"></figure>
+    <div class="plate"><span class="no">VI-3</span><h2><x-t data-g="132">친절한 손님</x-t><small>Social</small></h2><p class="spec"><x-t data-g="133">사회공학 해킹</x-t></p>
+      <p class="note"><x-t data-g="134">금고 문은 단 한 번도 부서지지 않았습니다. 경비원이 웃는 가면의 손님에게 열쇠를 건넸을 뿐입니다. 2026년의 해킹 대부분은 코드가 아니라 사람의 마음을 열고 들어왔습니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="f4">
+    <figure class="frame"><img src="gallery/w/fin4.jpg" data-full="gallery/fin4.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="금빛 동전 위로 붉은 도장 자국이 겹겹이 엉켜 동전의 숫자를 덮고, 위에서 도장 세 개가 더 내려오는 작품" data-g-alt="135"></figure>
+    <div class="plate"><span class="no">VI-4</span><h2><x-t data-g="136">도장</x-t><small>Stamps</small></h2><p class="spec"><x-t data-g="137">스테이블코인 규제</x-t></p>
+      <p class="note"><x-t data-g="138">숫자 1이 새겨진 동전 위로 나라마다 다른 승인과 검토와 보류의 도장이 겹겹이 찍힙니다. 안정을 약속한 동전이, 그 안정을 증명하느라 제 얼굴을 잃어 갑니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="f5">
+    <figure class="frame"><img src="gallery/w/fin5.jpg" data-full="gallery/fin5.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="청록 입자로 이루어진 빌딩의 윗부분이 작은 조각들로 흩어져 사람들 쪽으로 날아가고, 조각마다 호박색 번호가 빛나는 작품" data-g-alt="139"></figure>
+    <div class="plate"><span class="no">VI-5</span><h2><x-t data-g="140">조각</x-t><small>Tokens</small></h2><p class="spec"><x-t data-g="141">실물자산 토큰화</x-t></p>
+      <p class="note"><x-t data-g="142">빌딩이 번호 붙은 조각으로 나뉘어 사람들 손으로 날아갑니다. 누구나 한 조각을 가질 수 있게 되었지만, 아래에 남은 기둥은 누구의 몫인지 아무도 말하지 않습니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="f6">
+    <figure class="frame"><img src="gallery/w/fin6.jpg" data-full="gallery/fin6.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="보라와 청색 입자로 이루어진 담장 한가운데 문이 열려 있고, 문 앞에 붉게 빛나는 천막 세 개가 먼저 자리 잡은 작품" data-g-alt="143"></figure>
+    <div class="plate"><span class="no">VI-6</span><h2><x-t data-g="144">열린 문</x-t><small>Open</small></h2><p class="spec"><x-t data-g="145">오픈 네트워크와 사기</x-t></p>
+      <p class="note"><x-t data-g="146">오래 닫혀 있던 정원의 문이 열립니다. 그런데 문 앞에 가장 먼저 도착한 것은 붉게 빛나는 장사꾼의 천막들입니다. 원금 보장, 선착순 에어드랍, 지갑 복구 대행. 문이 열리는 날일수록 발밑을 보아야 합니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="f7">
+    <figure class="frame"><img src="gallery/w/fin7.jpg" data-full="gallery/fin7.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="보라, 청록, 주황 세 코인이 서로 섞이지 않은 채 떠 있고, 보라 코인의 흩어진 입자들이 U자 다리를 건너며 점점 정돈되어 청록으로 바뀌고, 다리 바닥에서 금빛 가루가 떨어지는 작품" data-g-alt="147"></figure>
+    <div class="plate"><span class="no">VI-7</span><h2><x-t data-g="148">스왑</x-t><small>Swap</small></h2><p class="spec"><x-t data-g="149">x × y = k · 코인 셋 · 다리 하나</x-t></p>
+      <p class="note"><x-t data-g="150">코인마다 타고난 성질이 다릅니다. 출렁이는 보라, 흔들리지 않는 청록, 소용돌이치는 주황. 셋은 가까이 있어도 끝내 섞이지 않습니다. 다만 스왑이라는 좁은 다리를 건너면, 제멋대로 흩어지던 입자들이 점점 정돈되며 다른 존재로 변신해 나옵니다. 다리 바닥에서 떨어지는 금빛 가루는 건너는 값, 수수료입니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s7"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "VII", "d": "2026. 10. 13"}'>연작 VII · 2026. 10. 13</x-t></div><h2 class="stitle"><x-t data-g="152">다섯 번의 열</x-t></h2>
+    <p class="lede"><x-t data-g="153">세계는 지금 암호화폐로 열병을 앓고 있습니다. 그 열에는 좋은 것과 나쁜 것이 함께 들어 있습니다. 좋은 것만 골라내지 않고, 다섯 번의 열을 모두 순수하게 받아들이고 이겨 내는 것. 작은 흰 빛 하나가 그 길을 걸어갑니다. 다섯 점은 그 걸음의 각 구간이고, 여섯 번째는 걸음 전체입니다.</x-t></p>
+  </div>
+
+  <section class="work" id="h1">
+    <figure class="frame"><img src="gallery/w/heat1.jpg" data-full="gallery/heat1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="청색과 붉은색 두 소용돌이가 서로 반대로 감기며 맞물리고, 흰 빛의 길이 그 사이로 들어가 두 색이 섞인 보라 입자 속에 멈춰 있는 작품" data-g-alt="154"></figure>
+    <div class="plate"><span class="no">VII-1</span><h2><x-t data-g="155">약과 독</x-t><small>Pharmakon</small></h2><p class="spec"><x-t data-g="156">첫 번째 열 · 같은 것이 살리고 죽인다</x-t></p>
+      <p class="note"><x-t data-g="157">고대 그리스어 파르마콘은 한 단어 안에 약과 독을 함께 품습니다. 송금의 문을 연 기술이 사기의 도구도 됩니다. 청색과 붉은색은 서로 반대로 돌지만, 맞닿는 자리에서는 구별할 수 없는 보라가 됩니다. 빛은 그 한가운데로 걸어 들어갑니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="h2">
+    <figure class="frame"><img src="gallery/w/heat2.jpg" data-full="gallery/heat2.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="화면 가운데에서 주황빛 열기가 겹겹의 고리로 퍼져 나가고, 흰 빛의 길이 중심에 가까워질수록 점점 크게 흔들리는 작품" data-g-alt="158"></figure>
+    <div class="plate"><span class="no">VII-2</span><h2><x-t data-g="159">열</x-t><small>Fever</small></h2><p class="spec"><x-t data-g="160">두 번째 열 · 몸이 싸우는 방식</x-t></p>
+      <p class="note"><x-t data-g="161">열은 몸이 병과 싸우며 스스로 올리는 것입니다. 괴롭고, 너무 높으면 위험하지만, 열이 나야 몸이 바뀝니다. 중심에 가까워질수록 빛의 길은 크게 흔들립니다. 흔들림은 무너짐이 아니라 이겨 내는 중이라는 표시입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="h3">
+    <figure class="frame"><img src="gallery/w/heat3.jpg" data-full="gallery/heat3.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="아래에서 불꽃이 치솟고, 그 위에서 비늘이 활짝 벌어진 솔방울이 흰 씨앗들을 하늘로 흩뿌리며, 흰 빛의 길이 그 위를 지나는 작품" data-g-alt="162"></figure>
+    <div class="plate"><span class="no">VII-3</span><h2><x-t data-g="163">불과 씨앗</x-t><small>Fire & Seed</small></h2><p class="spec"><x-t data-g="164">세 번째 열 · 태우는 불이 깨우는 숲</x-t></p>
+      <p class="note"><x-t data-g="165">어떤 솔방울은 송진으로 단단히 봉해져 있어, 산불의 열을 받아야만 비늘을 열고 씨앗을 뿌립니다. 숲을 태우는 불이 다음 숲을 깨웁니다. 무너진 자리에서 더 단단한 것이 자랍니다. 빛은 불길 위로, 날아오르는 씨앗들 사이를 지나갑니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="h4">
+    <figure class="frame"><img src="gallery/w/heat4.jpg" data-full="gallery/heat4.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="금빛 고리가 바깥으로 흩어지며 잿빛이 되고, 그 안쪽 중심에서는 하늘색 육각 결정이 겹겹이 자라나며, 흰 빛의 길이 결정의 중심에 닿는 작품" data-g-alt="166"></figure>
+    <div class="plate"><span class="no">VII-4</span><h2><x-t data-g="167">연금술</x-t><small>Alchemy</small></h2><p class="spec"><x-t data-g="168">네 번째 열 · 금이 되지 못한 자리에 남는 것</x-t></p>
+      <p class="note"><x-t data-g="169">연금술사들은 납을 금으로 바꾸려다 끝내 실패했습니다. 그러나 그 실험실에서 화학이 태어났습니다. 금이 되려던 고리는 흩어져 재가 되지만, 빛이 닿은 중심에는 금보다 맑은 결정이 자라납니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="h5">
+    <figure class="frame"><img src="gallery/w/heat5.jpg" data-full="gallery/heat5.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="화면 위 곳곳에서 수많은 금빛 입자가 한 점을 향해 깔때기처럼 몰려 내려가 바닥에서 잿빛으로 흩어지고, 흰 빛의 길은 그 소용돌이에 휩쓸리지 않고 가로질러 가는 작품" data-g-alt="170"></figure>
+    <div class="plate"><span class="no">VII-5</span><h2><x-t data-g="171">골드러시</x-t><small>Gold Rush</small></h2><p class="spec"><x-t data-g="172">다섯 번째 열 · 몰려가고, 흩어지고</x-t></p>
+      <p class="note"><x-t data-g="173">금을 캐러 몰려간 사람 대부분은 빈손으로 돌아왔습니다. 그래도 그 소동 끝에 도시가 세워졌습니다. 금빛 입자들은 한 점으로 쏟아져 내려 잿빛이 되고, 빛은 그 흐름에 몸을 맡기지 않은 채 제 길을 갑니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="h6">
+    <figure class="frame"><img src="gallery/w/heat6.jpg" data-full="gallery/heat6.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="왼쪽의 작은 흰 빛이 약과 독, 열, 불과 씨앗, 연금술, 골드러시의 다섯 구간을 차례로 지나 오른쪽 끝에서 다섯 색의 고리를 두른 큰 빛이 되는 작품" data-g-alt="174"></figure>
+    <div class="plate"><span class="no">VII-6</span><h2><x-t data-g="175">다섯 번의 열</x-t><small>Five Fevers</small></h2><p class="spec"><x-t data-g="176">다섯 열을 모두 지나온 걸음</x-t></p>
+      <p class="note"><x-t data-g="177">약과 독에 물들고, 열에 흔들리고, 불길 위를 지나고, 금이 되지 못한 자리에서 결정을 얻고, 골드러시의 소용돌이를 비켜 갑니다. 끝에 도착한 빛은 처음보다 크고 단단해졌고, 다섯 구간의 색을 하나씩 담은 고리를 두르고 있습니다. 좋은 것도 나쁜 것도 피하지 않고 다 거쳐 왔기에 생긴 고리입니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s8"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "VIII", "d": "2026. 10. 24 ~ 25"}'>연작 VIII · 2026. 10. 24 ~ 25</x-t></div><h2 class="stitle"><x-t data-g="179">사람의 자리</x-t></h2>
+    <p class="lede"><x-t data-g="180">코드를 쓰는 일은 끊임없이 AI에게 넘어갑니다. 사람의 자리는 사라지는 걸까요. 이 연작은 그 물음에서 시작해, 사람만이 할 수 있는 네 가지를 찾아 나섭니다. 방향, 양심, 흔적, 그리고 함께. 차가운 각진 점은 코드이고, 따뜻하고 둥근 입자는 사람입니다.</x-t></p>
+  </div>
+
+  <section class="work" id="p0">
+    <figure class="frame"><img src="gallery/w/humanline.jpg" data-full="gallery/humanline.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="차가운 푸른 격자가 화면을 덮고, 왼쪽 아래 따뜻한 무리에서 시작된 떨리는 선이 오른쪽 위로 이어지며 주변 격자를 따뜻하게 휘게 하는 작품" data-g-alt="181"></figure>
+    <div class="plate"><span class="no">VIII-1</span><h2><x-t data-g="182">사람이 긋는 선</x-t><small>The Human Line</small></h2><p class="spec"><x-t data-g="183">서곡 · 방향은 사람이, 선은 코드가</x-t></p>
+      <p class="note"><x-t data-g="184">차가운 격자가 세상을 덮고, 사람들은 가장자리의 작은 섬으로 밀려났습니다. 그 섬 하나에서 떨리는 선이 시작됩니다. 선이 지나는 자리마다 각진 점은 둥글어지고, 격자는 선을 막지 않고 그 뒤를 따라 휩니다. 바이브 코딩은 순수함과 인륜을 스스로 상상하지 못합니다. 그것을 상상하는 일은 사람의 몫입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="p1">
+    <figure class="frame"><img src="gallery/w/place1.jpg" data-full="gallery/place1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="입자로 드러난 사람의 손이 위로 뻗어 있고, 손끝부터 푸른 조각으로 흩어져 오른쪽 위 격자로 흘러가는 작품" data-g-alt="185"></figure>
+    <div class="plate"><span class="no">VIII-2</span><h2><x-t data-g="186">손이 줄어든다</x-t><small>Fewer Hands</small></h2><p class="spec"><x-t data-g="187">사람의 자리 I · 무엇을 만들 것인가</x-t></p>
+      <p class="note"><x-t data-g="188">위로 뻗은 손의 끝부터 따뜻한 입자가 차가운 조각으로 바뀌어 격자 쪽으로 흘러갑니다. 코드를 짜는 손은 줄어듭니다. 그러나 손바닥 한가운데의 작은 빛은 남습니다. 어떻게 만들지는 넘겨줘도, 무엇을 왜 만들지는 사람이 정합니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="p2">
+    <figure class="frame"><img src="gallery/w/place2.jpg" data-full="gallery/place2.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="오른쪽을 바라보는 사람의 옆얼굴 앞에서 푸른 코드의 물결이 따뜻한 세로선에 막혀 먼지로 쌓이는 작품" data-g-alt="189"></figure>
+    <div class="plate"><span class="no">VIII-3</span><h2><x-t data-g="190">판단이 남는다</x-t><small>Judgment Remains</small></h2><p class="spec"><x-t data-g="191">사람의 자리 II · 해도 되는가</x-t></p>
+      <p class="note"><x-t data-g="192">옆얼굴 앞으로 차가운 코드의 물결이 끝없이 쏟아집니다. 그 사이를 따뜻하게 떨리는 선 하나가 가로막고, 물결 대부분은 그 앞에서 먼지가 됩니다. 버튼 하나로 무엇이든 만들 수 있게 될수록, 만들지 말아야 할 것을 아는 눈이 귀해집니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="p3">
+    <figure class="frame"><img src="gallery/w/place3.jpg" data-full="gallery/place3.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="줄지어 선 차가운 원들 사이로 위에서 내려온 사람의 손끝이 따뜻하고 서툰 원 하나를 그리는 작품" data-g-alt="193"></figure>
+    <div class="plate"><span class="no">VIII-4</span><h2><x-t data-g="194">흔적이 빛난다</x-t><small>The Trace Shines</small></h2><p class="spec"><x-t data-g="195">사람의 자리 III · 왜 나인가</x-t></p>
+      <p class="note"><x-t data-g="196">똑같이 완벽한 원들이 끝없이 줄지어 있습니다. 위에서 내려온 사람의 손끝이 서툰 원 하나를 긋습니다. 떨리고, 고르지 않고, 끝이 맞지 않아 열려 있습니다. 완벽함이 흔해진 세상에서는 누가 어떤 삶에서 그었는지가 빛이 됩니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="p4">
+    <figure class="frame"><img src="gallery/w/place4.jpg" data-full="gallery/place4.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="어른과 아이 일곱 사람이 손을 맞잡고 서 있고, 위에서 따뜻한 빛이 비추며 발아래에는 푸른 격자가 땅처럼 깔린 작품" data-g-alt="197"></figure>
+    <div class="plate"><span class="no">VIII-5</span><h2><x-t data-g="198">함께</x-t><small>Together</small></h2><p class="spec"><x-t data-g="199">사람의 자리 IV · 누구와</x-t></p>
+      <p class="note"><x-t data-g="200">어른과 아이 일곱이 손에 손을 잡고 섭니다. 위에서 비추는 빛이 머리와 어깨를 밝힙니다. 차가운 격자는 이제 사람을 밀어내지 않고 발아래 땅이 되어 받칩니다. 사람의 자리는 줄어드는 것이 아니라 깊어집니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s9"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "IX", "d": "2026. 11. 17 ~ 19"}'>연작 IX · 2026. 11. 17 ~ 19</x-t></div><h2 class="stitle"><x-t data-g="202">함께 오르는 길</x-t></h2>
+    <p class="lede"><x-t data-g="203">첫 번째 Pi 생태계 서밋에 맞춰 사흘 동안 하루 한 점씩 그린 응원의 그림입니다. 첫날 사방에서 모인 빛깔이 둘째 날 세 가지 몸짓으로 나뉘고, 셋째 날 하나로 땋아져 정상으로 향합니다.</x-t></p>
+  </div>
+
+  <section class="work" id="u1">
+    <figure class="frame"><img src="gallery/w/summit1.jpg" data-full="gallery/summit1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="둘레에 둥글게 놓인 작은 화면 빛 이백 개에서 여러 빛깔의 물결이 흘러나와 한가운데 하얀 빛으로 모이는 작품" data-g-alt="204"></figure>
+    <div class="plate"><span class="no">IX-1</span><h2><x-t data-g="205">모이는 길</x-t><small>Gathering</small></h2><p class="spec"><x-t data-g="206">서밋 첫날 · 만남의 설렘</x-t></p>
+      <p class="note"><x-t data-g="207">둘레의 작은 휴대폰 화면 빛 이백 개는 이백여 나라입니다. 화면마다 사람들의 물결이 흘러나와 소용돌이치며 한가운데로 모입니다. 손안의 작은 화면에서 출발한 육천만이 넘는 개척자들이 한자리에서 만나는 순간, 빛이 하얗게 달아오르고 불꽃이 튑니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="u2">
+    <figure class="frame"><img src="gallery/w/summit2.jpg" data-full="gallery/summit2.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="왼쪽의 금빛 물결, 오른쪽의 꺾이는 청록빛 길, 아래의 보라빛 소용돌이가 한가운데에서 만나 꽃 모양 빛이 피어나는 작품" data-g-alt="208"></figure>
+    <div class="plate"><span class="no">IX-2</span><h2><x-t data-g="209">각자의 몸짓</x-t><small>Gestures</small></h2><p class="spec"><x-t data-g="210">서밋 둘째 날 · 연결의 기쁨</x-t></p>
+      <p class="note"><x-t data-g="211">개척자는 왼쪽에서 오는 금빛 물결로, 개발자는 계단처럼 꺾이며 길을 짓는 청록빛으로, 코어팀은 아래에서 묵묵히 받쳐 올리는 보라빛 소용돌이로 다가옵니다. 몸짓은 달라도 만나는 자리에서 꽃이 핍니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="u3">
+    <figure class="frame"><img src="gallery/w/summit3.jpg" data-full="gallery/summit3.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="금빛·청록·보라 세 줄기가 땋아지며 오른쪽 위의 큰 빛으로 오르고 길을 따라 작은 폭죽들이 터지는 작품" data-g-alt="212"></figure>
+    <div class="plate"><span class="no">IX-3</span><h2><x-t data-g="213">정상으로 향하는 빛</x-t><small>Toward the Summit</small></h2><p class="spec"><x-t data-g="214">서밋 셋째 날 · 수고와 환호</x-t></p>
+      <p class="note"><x-t data-g="215">금빛, 청록, 보라 세 줄기가 하나로 땋아지며 오른쪽 위의 빛을 향해 오릅니다. 왼쪽 아래에는 지나온 길이 흐린 흔적으로 남았습니다. 길을 따라 곳곳에서 작은 폭죽이 터집니다. 지나온 길에 박수를, 다가올 길에 환호를. 함께 갑시다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s10"><div class="eyebrow"><x-t data-t="gal_single_d" data-tv='{"d": "2026. 10. 23 ~ 12. 08"}'>단품 · 2026. 10. 23 ~ 12. 08</x-t></div><h2 class="stitle"><x-t data-g="217">홀로 선 그림들</x-t></h2>
+    <p class="lede"><x-t data-g="218">연작에 묶이지 않고 한 장으로 완결된 그림들입니다. 수, 돈, 손, 추락과 상승, 길과 집, 한 주의 마음, 한 곡의 노래, 그리고 지켜지는 하루.</x-t></p>
+  </div>
+
+  <section class="work" id="x1">
+    <figure class="frame"><img src="gallery/w/pi.jpg" data-full="gallery/pi.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="청록에서 금빛으로 색이 변하는 입자의 길이 성운처럼 뭉치고 흩어지며 화면을 떠돌고, 둘레의 원이 맨 위에서 조금 열려 있는 작품" data-g-alt="219"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "1"}'>단품 1</x-t></span><h2><x-t data-g="221">끝나지 않는 수</x-t><small>π · Endless Number</small></h2><p class="spec"><x-t data-g="222">π의 실제 자릿수 2만 개가 그린 길</x-t></p>
+      <p class="note"><x-t data-g="223">π의 숫자 3, 1, 4, 1, 5, 9…를 하나씩 따라 한 걸음씩 걸었습니다. 숫자마다 열 방향 중 하나로 갑니다. 모양은 작가가 정하지 않았고 π가 스스로 그렸습니다. 첫 숫자 3에서 출발한 길은 2만 번째 숫자에서도 멈추지 않습니다. 둘레의 원은 맨 위가 아주 조금 열려 있습니다. 원에서 태어났지만 끝까지 쓸 수 없는 수이기 때문입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="x2">
+    <figure class="frame"><img src="gallery/w/trace.jpg" data-full="gallery/trace.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="탁한 금빛 입자들이 일곱 개의 소용돌이로 빨려 들고, 그 사이 오른쪽 아래에 아주 작은 푸른 점 하나만 맑게 빛나는 작품" data-g-alt="224"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "2"}'>단품 2</x-t></span><h2><x-t data-g="226">아주 아주 조금</x-t><small>A Trace</small></h2><p class="spec"><x-t data-g="227">돈에는 순수함이 없다. 있다면, 아주 아주 조금</x-t></p>
+      <p class="note"><x-t data-g="228">탁한 금빛과 녹슨 갈색의 물결이 일곱 소용돌이로 끝없이 빨려 듭니다. 멀리서는 반짝이는 금처럼 보이지만, 소용돌이 한가운데에는 검은 구멍이 뚫려 있습니다. 그 사이 어딘가에 아주 작은 맑은 점 하나가 있습니다. 물결은 그 점에 닿지 못하고 비켜 갑니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="x3">
+    <figure class="frame"><img src="gallery/w/held.jpg" data-full="gallery/held.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="아래쪽 작은 빛들의 띠 가운데에서 입자로 된 손 하나가 솟아오르고, 그 위에 크림빛과 라벤더빛의 둥근 빛이 세 겹 고리에 싸여 떠 있는 작품" data-g-alt="229"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "3"}'>단품 3</x-t></span><h2><x-t data-g="231">손 위의 빛</x-t><small>Held Gently</small></h2><p class="spec"><x-t data-g="232">친근하고, 안정되고, 가장 부드러운</x-t></p>
+      <p class="note"><x-t data-g="233">맨 아래 수많은 보통 사람들의 빛 가운데에서 손 하나가 솟아오릅니다. 손 위에는 단단한 금속이 아니라 따뜻하게 숨 쉬는 둥근 빛이 떠 있고, 세 겹의 고른 고리가 그 빛을 감쌉니다. 높은 곳의 누군가가 아니라 우리 가운데 한 사람의 손입니다. 작가가 느낀 Pi의 모습입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="x4">
+    <figure class="frame"><img src="gallery/w/edge.jpg" data-full="gallery/edge.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="아래로 떨어지는 푸른 줄기와 위로 솟는 금빛 줄기가 물결치는 세로 띠로 번갈아 놓이고 그 경계마다 흰 빛가루가 반짝이는 작품" data-g-alt="234"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "4"}'>단품 4</x-t></span><h2><x-t data-g="236">경계의 반복</x-t><small>Between Fall and Rise</small></h2><p class="spec"><x-t data-g="237">끝없는 추락과 지칠 줄 모르는 상승</x-t></p>
+      <p class="note"><x-t data-g="238">푸른 줄기는 아래로 떨어지며 점점 빨라지고 깊은 어둠으로 사라집니다. 금빛 줄기는 위로 솟으며 점점 밝아지고 빛으로 녹아듭니다. 두 흐름은 물결치는 경계를 사이에 두고 끝없이 번갈아 놓이며, 경계마다 흰 빛가루가 반짝입니다. 떨어지던 것이 오르기 시작하고, 오르던 것이 떨어지기 시작하는 자리입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="x5">
+    <figure class="frame"><img src="gallery/w/road.jpg" data-full="gallery/road.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="앞에서 먼 곳까지 작은 돌로 놓인 길 위를 빛 하나가 걸어가고, 왼쪽에서 불어오는 차가운 바람 줄기는 길가의 돌이 되며, 오른쪽에서 떠오른 따뜻한 등불들이 길 위를 비추는 작품" data-g-alt="239"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "5"}'>단품 5</x-t></span><h2><x-t data-g="241">그 길 위에서</x-t><small>On That Road</small></h2><p class="spec"><x-t data-g="242">서밋 이후 · 코어팀의 길과 개척자의 목소리</x-t></p>
+      <p class="note"><x-t data-g="243">첫 번째 생태계 서밋이 끝난 날, 길은 한 번에 닦이지 않고 작은 돌을 하나씩 놓아 이어집니다. 그 길 가운데를 빛 하나가 멈추지 않고 걸어갑니다. 왼쪽에서 불어오는 차가운 비판의 바람은 길에 닿아 길가를 받치는 돌이 되고, 오른쪽 개척자들 사이에서 떠오른 응원의 등불은 길 위 하늘을 비춥니다. 앞으로 놓일 길은 아직 희미하고, 먼 곳의 새벽도 아직 밝아 오지 않았습니다. 비판도 응원도 결국 이 길의 일부입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="x6">
+    <figure class="frame"><img src="gallery/w/ripple.jpg" data-full="gallery/ripple.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="어두운 바탕에 금빛으로 밝게 빛나는 중심에서 물결이 멀리 퍼지고, 그 둘레에 분홍과 보랏빛, 푸른 작은 물결 고리들이 겹쳐 번지는 작품" data-g-alt="315"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "6"}'>단품 6</x-t></span><h2><x-t data-g="316">한 주의 동요</x-t><small>Ripples of the Week</small></h2><p class="spec"><x-t data-g="318">2026. 11. 2 ~ 11. 8 · 소식을 읽은 마음들</x-t></p>
+      <p class="note"><x-t data-g="317">한 주 동안 디부타데스에 올라온 파이 소식, 암호화폐 소식, 역사 속 오늘을 그렸습니다. 숫자나 차트가 아니라, 그 소식을 읽은 사람들의 마음에 일어난 물결입니다. 큰 소식은 밝은 중심이 되어 멀리까지 번지고, 작은 소식은 잔잔한 고리로 남습니다. 물결과 물결이 만나는 자리에서 마음은 서로 섞입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="x7">
+    <figure class="frame"><img src="gallery/w/song.jpg" data-full="gallery/song.jpg" loading="lazy" decoding="async" width="1000" height="562" alt="금빛 물결 위로 빛가루로 된 두 손바닥이 위를 향해 펼쳐지고, 그 사이에 푸른빛 하나가 떠 있으며 손끝마다 분홍빛이 피어오르는 작품" data-g-alt="319"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "7"}'>단품 7</x-t></span><h2><x-t data-g="320">두 손에 담은 노래</x-t><small>Song in Two Palms</small></h2><p class="spec"><x-t data-g="322">노래 「아주 아주 조금」을 위한 그림</x-t></p>
+      <p class="note"><x-t data-g="321">갤러리의 이야기로 쓴 가사가 노래가 되었습니다. 두 손바닥이 빛 하나를 조심스럽게 받쳐 듭니다. 손은 선이 아니라 빛가루로 이루어져, 노래가 흐르는 동안 손끝에서 빛이 피어오릅니다. 아주 아주 조금 남은 순수함을 두 손으로 지키겠다는 마음입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="x8">
+    <figure class="frame"><img src="gallery/w/intent.jpg" data-full="gallery/intent.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="따뜻한 빛점이 가득한 들판 위로 푸른 입자의 탑 다섯이 서 있고, 탑 꼭대기의 작은 네모 빛마다 아래 들판과 실로 이어지며, 위에는 보랏빛 구름, 오른쪽 지평선에는 빛나는 문이 있는 작품" data-g-alt="323"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "8"}'>단품 8</x-t></span><h2><x-t data-g="324">사람 위에 짓는 집</x-t><small>A House Built on People</small></h2><p class="spec"><x-t data-g="326">서밋 이후 · 코어팀이 그리는 생태계</x-t></p>
+      <p class="note"><x-t data-g="325">첫 생태계 서밋에서 발표된 내용을 한 장에 담았습니다. 바닥의 따뜻한 빛 들판은 인증된 개척자들, 그 둘레의 보랏빛 고리는 노드입니다. 그 위에 AI 에이전트들이 앱의 탑을 쌓고, 블록 하나하나에는 사람의 승인 실이 이어집니다. 사람의 판단은 위로 올라가 AI를 가르치고, 탑과 탑 사이로 결제와 구독의 금빛 흐름이 오갑니다. 지평선의 작은 문을 향해 새 앱들이 날아갑니다. AI는 짓는 손이 되고, 사람은 그 집의 땅이 됩니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="x9">
+    <figure class="frame"><img src="gallery/w/ride.jpg" data-full="gallery/ride.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="왼쪽 아래 작은 발자국에서 오른쪽 위로 오르는 빛의 길 위에 통나무배, 수레, 돛단배, 기관차, 자동차, 비행기, 로켓이 입자로 차례로 떠 있고, 로켓 너머에 희미한 빛이 있는 작품" data-g-alt="327"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "9"}'>단품 9</x-t></span><h2><x-t data-g="328">발자국에서 별까지</x-t><small>From Footprints to Stars</small></h2><p class="spec"><x-t data-g="330">탈 것의 변천 · 「바깥에서 본 발자국」의 첫 그림</x-t></p>
+      <p class="note"><x-t data-g="329">두 발에서 시작해 통나무배, 바퀴 달린 수레, 돛단배, 증기기관차, 자동차, 비행기, 로켓으로 이어지는 빛의 길입니다. 색은 흙빛에서 증기의 주황, 금속의 푸른빛을 지나 하얀빛이 됩니다. 탈 것마다 뒤쪽이 가루처럼 풀려 지나온 길에 섞입니다. 옛 탈 것은 사라지는 게 아니라 다음 탈 것의 길바닥이 됩니다. 로켓 너머의 희미한 빛은 아직 이름 없는 다음 탈 것의 자리입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="x10">
+    <figure class="frame"><img src="gallery/w/daykeeper.jpg" data-full="gallery/daykeeper.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="21년의 하루하루가 작은 빛알로 감긴 나선 위에 금빛 등불들이 켜져 있고, 맨 위에서 가운데로 하얀 빛의 줄이 내려오며, 보랏빛 별 둘과 하얀 빛 덩어리, 바깥으로 실을 뻗은 별들이 있는 작품" data-g-alt="333"></figure>
+    <div class="plate"><span class="no"><x-t data-t="gal_single_n" data-tv='{"n": "10"}'>단품 10</x-t></span><h2><x-t data-g="334">날을 지키는 사람들</x-t><small>The Daykeepers</small></h2><p class="spec"><x-t data-g="335">앱 Daykeeper · 하루를 입양하는 사람들</x-t></p>
+      <p class="note"><x-t data-g="336">하루를 Pi로 입양해 지키는 앱 Daykeeper를 그렸습니다. 2016년부터 2036년까지, 지난 10년과 앞으로 10년의 하루하루가 작은 빛알이 되어 한 줄의 나선으로 감깁니다. 누군가 하루를 지키기로 하면 그 자리에 금빛 등불이 켜지고, 미래의 날에는 빛을 품은 타임캡슐이 닫혀 있습니다. 해마다 1월 1일은 누구의 것도 아닌 모두의 날이라 나선을 가로지르는 하얀 줄로 남았고, 2019년의 두 날은 모든 파이오니어의 별로 빛납니다. 몇몇 날은 하늘의 자기 생일 별과 실로 이어지고, 지킨 날마다 금빛 가루가 가운데로 모여 모두가 보는 자리에서 빛납니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s11"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "X", "d": "2026. 10. 26"}'>연작 X · 2026. 10. 26</x-t></div><h2 class="stitle"><x-t data-g="245">로흐의 세계</x-t></h2>
+    <p class="lede"><x-t data-g="246">거창한 주제 대신, 작가만 아는 것에서 출발한 연작입니다. 밤새 꺼지지 않는 노드, 아이들이 돌아간 학교, 지켜야 할 스물네 단어, 하루 한 번 누른 버튼, 그리고 서로 다른 말로 같은 것을 부르는 사람들.</x-t></p>
+  </div>
+
+  <section class="work" id="w11">
+    <figure class="frame"><img src="gallery/w/world1.jpg" data-full="gallery/world1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="한가운데 흰 감시 노드를 여덟 개의 청록빛 슈퍼노드가 둘러싸고, 그 둘레의 수많은 작은 금빛 개별 노드들이 선으로 서로 이어진 작품" data-g-alt="247"></figure>
+    <div class="plate"><span class="no">X-1</span><h2><x-t data-g="248">노드의 밤</x-t><small>Node at 3 A.M.</small></h2><p class="spec"><x-t data-g="249">03:00 · 감시 노드 → 슈퍼노드 → 개별 노드</x-t></p>
+      <p class="note"><x-t data-g="250">새벽 세 시, 아무도 보지 않는 시간에도 노드는 꺼지지 않습니다. 한가운데 감시 노드가 부채꼴 빛으로 천천히 전체를 살피고, 여덟 개의 슈퍼노드가 그 둘레에서 신호를 받아 넘깁니다. 개별 노드들은 가까운 슈퍼노드 두 곳과 이웃 노드에 이어져, 한 길이 끊겨도 다른 길로 신호가 흐릅니다. 작가의 노드도 이 그물의 한 점입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="w12">
+    <figure class="frame"><img src="gallery/w/world2.jpg" data-full="gallery/world2.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="양옆으로 교실 문이 늘어선 어두운 복도 끝에서 손전등 빛이 다가오며 먼지와 바닥을 비추는 작품" data-g-alt="251"></figure>
+    <div class="plate"><span class="no">X-2</span><h2><x-t data-g="252">소리 없는 시간</x-t><small>The Quiet Hours</small></h2><p class="spec"><x-t data-g="253">아이들이 모두 돌아간 뒤의 학교</x-t></p>
+      <p class="note"><x-t data-g="254">교실 문이 줄지어 잠든 긴 복도. 끝에서 손전등 빛 하나가 다가오며 공기 속 먼지와 바닥을 비춥니다. 아무도 모르는 사이에 건물을 돌보고 고치는 손이 있어서, 내일 아침 학교는 다시 움직입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="w13">
+    <figure class="frame"><img src="gallery/w/world3.jpg" data-full="gallery/world3.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="겹겹의 고리로 잠긴 금빛 빛점 스물네 개가 원을 이루고, 바깥에서 뻗어 오는 붉은 덩굴들이 보랏빛 고리에 막혀 있는 작품" data-g-alt="255"></figure>
+    <div class="plate"><span class="no">X-3</span><h2><x-t data-g="256">스물네 개의 봉인</x-t><small>Twenty-Four Seals</small></h2><p class="spec">PASSPHRASE · 24 WORDS · NEVER SHARE</p>
+      <p class="note"><x-t data-g="257">겹겹의 고리로 잠긴 금빛 봉인 스물넷이 원을 이룹니다. 내 모든 것을 여는 패스프레이즈의 단어들입니다. 바깥에서는 사기의 손길이 붉은 덩굴처럼 사방에서 뻗어 오지만, 보랏빛 고리에 막혀 들어오지 못합니다. 그림에는 단어가 하나도 보이지 않습니다. 보여서는 안 되기 때문입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="w14">
+    <figure class="frame"><img src="gallery/w/world4.jpg" data-full="gallery/world4.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="가운데에서 바깥으로 푸른빛부터 보랏빛까지 여덟 겹의 점 고리가 나이테처럼 퍼지고 맨 바깥에 흰 점 하나가 빛나는 작품" data-g-alt="258"></figure>
+    <div class="plate"><span class="no">X-4</span><h2><x-t data-g="259">하루 한 번</x-t><small>Once a Day</small></h2><p class="spec">2019. 3. 14 → 2026. 10. 26 · 2,784 DAYS</p>
+      <p class="note"><x-t data-g="260">Pi가 시작된 날부터 오늘까지 하루에 한 점씩 찍었습니다. 한 해가 한 바퀴입니다. 2019년의 푸른빛에서 2026년의 보랏빛까지 여덟 겹의 고리가 나이테처럼 퍼져 나가고, 맨 바깥의 흰 점이 오늘입니다. 날마다 버튼을 누른 손가락이 그린 그림입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="w15">
+    <figure class="frame"><img src="gallery/w/world5.jpg" data-full="gallery/world5.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="서른 개 언어로 쓴 사람이라는 낱말이 원을 이루고 빛줄기가 가운데 흰 빛으로 모이며, 배경에 수천 개의 작은 빛점이 흩어진 작품" data-g-alt="261"></figure>
+    <div class="plate"><span class="no">X-5</span><h2><x-t data-g="262">서른 개의 말, 하나의 뜻</x-t><small>Thirty Tongues</small></h2><p class="spec">30 LANGUAGES · 7,170 LIVING LANGUAGES ON EARTH</p>
+      <p class="note"><x-t data-g="263">사람, human, человек, 人, ひと, إنسان, मनुष्य, ሰው… 서른 개 언어로 쓴 「사람」이 같은 크기로 둥글게 놓이고, 저마다의 빛줄기가 한가운데 하나의 빛으로 모입니다. 배경의 작은 빛점 7,170개는 지금 지구에서 쓰이는 언어의 수이고, 그중 흐린 44%는 사라져 가는 언어입니다. 이름 붙은 서른 너머에 아직 불리지 않은 수천 개의 사람이 있습니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s12"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "XI", "d": "2026. 11. 27"}'>연작 XI · 2026. 11. 27</x-t></div><h2 class="stitle"><x-t data-g="267">바깥에서 본 별</x-t></h2>
+    <p class="lede"><x-t data-g="268">외계의 눈으로 지구를 바라본 연작입니다. 바깥에서는 배도, 국경도, 얼굴도 보이지 않습니다. 보이는 건 오직 흔적입니다. 사람이 오가고 말을 주고받은 실, 기후가 남긴 나이테, 함께 기뻐한 밤의 불빛, 그리고 서로를 태운 불까지. 한 별이 지나온 시간을 바깥에서 읽습니다.</x-t></p>
+  </div>
+
+  <section class="work" id="o1">
+    <figure class="frame"><img src="gallery/w/star1.jpg" data-full="gallery/star1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="어두운 행성의 위쪽 절반 위로 갈색 점, 호박색과 주황 실, 금빛 점선, 푸른 그물, 보랏빛 곡선이 겹겹이 얽혀 있고, 지평선에서 솟은 하얀 줄기 하나가 오른쪽 위의 먼 빛으로 이어지는 작품" data-g-alt="269"></figure>
+    <div class="plate"><span class="no">XI-1</span><h2><x-t data-g="270">바깥에서 본 발자국</x-t><small>Tracks Seen from Afar</small></h2><p class="spec"><x-t data-g="272">탈 것의 흔적 · 발자국에서 로켓까지</x-t></p>
+      <p class="note"><x-t data-g="271">바깥에서 보면 배도 기차도 비행기도 보이지 않습니다. 남는 건 움직인 자리뿐입니다. 흙빛으로 꼬불꼬불한 발자국, 도시를 잇는 호박색 수레 길, 바다를 건너는 금빛 점선의 돛배 항로, 구슬처럼 꿴 주황 철길, 도시 둘레의 푸른 그물, 하늘에 뜬 보랏빛 항로. 지평선에서 하얀 줄기 셋이 솟고, 그중 하나만 휘어져 아직 이름 없는 먼 빛에 닿습니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="o2">
+    <figure class="frame"><img src="gallery/w/star2.jpg" data-full="gallery/star2.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="실제 대륙 위에 도시 불빛과 청록색 케이블, 동그란 전파 물결이 퍼져 있고, 지구 둘레를 여러 겹의 궤도 고리와 위성 빛점이 감싸며 하얀 로켓 줄기가 바깥으로 뻗어 나가는 작품" data-g-alt="273"></figure>
+    <div class="plate"><span class="no">XI-2</span><h2><x-t data-g="274">실로 감긴 별</x-t><small>A World Wound in Threads</small></h2><p class="spec"><x-t data-g="276">길과 말의 흔적 · 전신에서 인공위성까지</x-t></p>
+      <p class="note"><x-t data-g="275">지구 전체를 한눈에 담았습니다. 사람이 오간 길 위에 말을 주고받은 길이 겹칩니다. 청록색의 가는 선은 전신줄과 대륙 사이를 건너는 해저 케이블, 도시에서 동그랗게 번지는 물결은 무선의 전파, 행성을 감싼 여러 겹의 고리와 밝은 점들은 인공위성입니다. 위성마다 땅으로 빛의 원뿔을 내려보내고, 가까운 위성끼리는 서로 이어집니다. 바깥에서 보면 이 별은 서로에게 닿고 싶은 마음으로 감긴 실뭉치입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="o3">
+    <figure class="frame"><img src="gallery/w/star3.jpg" data-full="gallery/star3.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="북극의 작은 흰 얼음과 그 둘레의 점선 고리들, 주황빛으로 데워진 대륙 위 붉은 열점 다섯, 바다 위 하얀 소용돌이와 붉고 푸른 해류, 바깥으로 갈수록 호박색이 짙어지는 대기를 두른 지구" data-g-alt="277"></figure>
+    <div class="plate"><span class="no">XI-3</span><h2><x-t data-g="278">기후의 흔적</x-t><small>Traces of Climate</small></h2><p class="spec"><x-t data-g="280">얼음의 고리 · 열 · 태풍 · 해류 · 대기</x-t></p>
+      <p class="note"><x-t data-g="279">같은 지구를 같은 눈으로 보되, 이번엔 사람의 길 대신 행성의 몸에 남은 자국을 그렸습니다. 북극을 둘러싼 점선 고리들은 예전에 얼음이 닿았던 자리이고, 지금은 가운데 작은 흰 덩어리만 남아 녹은 물을 흘려보냅니다. 땅은 따뜻한 빛으로 물들고 몇 곳은 불씨처럼 뭉쳐 빛납니다. 바다 위엔 하얀 소용돌이가 돌고, 붉고 푸른 해류가 열을 나르며, 대기는 바깥으로 갈수록 호박색으로 두꺼워집니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="o4">
+    <figure class="frame"><img src="gallery/w/star4.jpg" data-full="gallery/star4.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="어두운 두 반구 위로 금잔화 길, 불꽃, 태양 광선, 오색 가루 구름, 등불, 연등, 벚꽃잎 같은 축제의 빛들이 실제 대륙 위치마다 피어 있고, 가는 빛의 실이 그 빛들을 하나로 잇는 작품" data-g-alt="281"></figure>
+    <div class="plate"><span class="no">XI-4</span><h2><x-t data-g="282">지구의 축제</x-t><small>The Planet Celebrates</small></h2><p class="spec"><x-t data-g="284">열다섯 축제 · 두 반구의 밤</x-t></p>
+      <p class="note"><x-t data-g="283">축제는 전 세계에 흩어져 있어, 바깥의 눈이 지구의 두 얼굴을 나란히 본 것처럼 그렸습니다. 어두운 밤의 대륙 위로 축제만 빛납니다. 멕시코의 금잔화 길, 뉴욕의 불꽃, 페루의 태양 광선, 리우의 북소리 물결, 스페인의 붉은 토마토, 독일의 호박색 천막, 에티오피아의 하얀 행렬, 인도의 홀리 가루와 디왈리 등불, 태국의 물줄기와 하늘로 오르는 등불, 중국의 붉은 등, 한국의 연등, 일본의 벚꽃, 시드니의 불꽃. 모양은 달라도 가는 빛의 실 하나로 이어져 하나의 밤을 밝힙니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="o5">
+    <figure class="frame"><img src="gallery/w/star5.jpg" data-full="gallery/star5.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="밤의 지구에서 여러 색의 빛줄기가 솟아 행성을 두른 빛의 고리로 모이고, 고리 곳곳에서 빛이 터지며 고리를 따라 여러 언어의 인사말이 흐르는 작품" data-g-alt="285"></figure>
+    <div class="plate"><span class="no">XI-5</span><h2><x-t data-g="286">인류의 축제</x-t><small>Festival of Humankind</small></h2><p class="spec"><x-t data-g="288">스물네 개의 인사 · 하나의 고리</x-t></p>
+      <p class="note"><x-t data-g="287">나라마다 따로 열리던 축제가 이번엔 하나로 모입니다. 대륙마다 문화가 시작된 자리에서 빛줄기가 솟고, 지역마다 다른 색으로 올라가 행성을 두른 하나의 고리로 땋아집니다. 그 고리가 축제의 무대이고, 곳곳에서 터지는 빛은 서로 다른 문화가 함께 노는 순간입니다. 고리를 따라 스물네 개의 인사말이 흐르고, 맨 앞에서는 우리말이 먼저 인사합니다. 안녕하세요.</x-t></p></div>
+  </section>
+
+  <section class="work" id="o6">
+    <figure class="frame"><img src="gallery/w/star6.jpg" data-full="gallery/star6.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="지구를 가운데 둔 납작한 시간의 원반에 안쪽의 작은 불씨부터 바깥의 큰 불꽃까지 주황빛 불이 흩어져 있고, 오른쪽에 하얀 섬광 둘, 가장 바깥 테두리에 연둣빛 작은 빛들이 둘러진 작품" data-g-alt="289"></figure>
+    <div class="plate"><span class="no">XI-6</span><h2><x-t data-g="290">불의 나이테</x-t><small>Rings of Fire</small></h2><p class="spec"><x-t data-g="292">선사 시대부터 지금까지의 전쟁</x-t></p>
+      <p class="note"><x-t data-g="291">바깥에서 보면 전쟁은 행성 둘레에 쌓인 불의 나이테입니다. 안쪽이 과거, 바깥이 지금이고, 불꽃의 크기는 그 전쟁의 대략의 무게입니다. 선사 시대의 작은 불씨들, 고대의 제국과 정복, 두 번의 세계대전을 지나, 1945년의 하얀 섬광 둘은 다른 불과 색이 다르게 남았습니다. 지구 위의 붉은 점은 불이 떨어진 자리의 흉터입니다. 가장 바깥, 지금의 테두리에는 불 대신 작은 연둣빛들이 켜져 있습니다. 다음 나이테의 색은 아직 고를 수 있습니다.</x-t></p></div>
+  </section>
+
+  <div class="series" id="s13"><div class="eyebrow"><x-t data-t="gal_series_d" data-tv='{"n": "XII", "d": "2026. 11. 12"}'>연작 XII · 2026. 11. 12</x-t></div><h2 class="stitle"><x-t data-g="293">한지에 핀 꽃</x-t></h2>
+    <p class="lede"><x-t data-g="294">닥나무 섬유가 수없이 엉켜 만든 한지는 한 올이 끊겨도 다른 올이 붙잡아 천 년을 갑니다. 작가는 그 결합 구조에서 블록체인을 보았습니다. 서로를 붙든 섬유 위에 꽃을 피우고, 마지막엔 그 종이로 천 년의 장부를 엮었습니다.</x-t></p>
+  </div>
+
+  <section class="work" id="h1">
+    <figure class="frame"><img src="gallery/w/hanji1.jpg" data-full="gallery/hanji1.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="엉킨 섬유 결이 가득한 한지 바탕 한가운데 분홍빛 다섯 꽃잎이 섬유처럼 피어 있고 오른쪽 아래에 붉은 인장이 찍힌 작품" data-g-alt="295"></figure>
+    <div class="plate"><span class="no">XII-1</span><h2><x-t data-g="296">한지에 핀 꽃</x-t><small>Blossom of Hanji</small></h2><p class="spec"><x-t data-g="298">홍매 · 엉킨 섬유 위의 다섯 꽃잎</x-t></p>
+      <p class="note"><x-t data-g="297">수없이 엉킨 섬유가 바탕을 이루고, 그 한가운데에서 홍매 다섯 꽃잎이 피어납니다. 꽃잎도 선이 아니라 섬유의 결로 이루어져, 종이에서 꽃이 자라난 것처럼 보입니다. 한 올 한 올은 약하지만 서로 붙들어 꽃을 받칩니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="h2">
+    <figure class="frame"><img src="gallery/w/hanji2.jpg" data-full="gallery/hanji2.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="엉킨 섬유 결의 한지 바탕 위에 보랏빛 다섯 꽃잎이 섬유처럼 피어 있는 작품" data-g-alt="299"></figure>
+    <div class="plate"><span class="no">XII-2</span><h2><x-t data-g="300">한지에 핀 보랏빛</x-t><small>Violet on Hanji</small></h2><p class="spec"><x-t data-g="302">보랏빛 꽃 · 같은 섬유, 다른 빛</x-t></p>
+      <p class="note"><x-t data-g="301">같은 한지 위에 이번에는 보랏빛 꽃이 핍니다. 바탕의 섬유는 그대로이고 꽃의 빛만 달라졌습니다. 같은 구조 위에서 서로 다른 꽃이 필 수 있다는 것, 그것이 이 종이의 힘입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="h3">
+    <figure class="frame"><img src="gallery/w/hanji3.jpg" data-full="gallery/hanji3.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="엉킨 섬유 결의 한지 바탕 위에 주홍빛 다섯 꽃잎이 피고 가운데 짙은 꽃술이 모여 있는 작품" data-g-alt="303"></figure>
+    <div class="plate"><span class="no">XII-3</span><h2><x-t data-g="304">한지에 핀 주홍빛</x-t><small>Amber on Hanji</small></h2><p class="spec"><x-t data-g="306">주홍빛 꽃 · 짙어진 꽃술</x-t></p>
+      <p class="note"><x-t data-g="305">주홍빛 꽃이 한지 위에 핍니다. 가운데 꽃술을 짙게 하여, 섬유가 모여드는 한 점이 또렷이 보이게 했습니다. 모든 결이 그 한 점을 향해 모이고, 다시 꽃잎으로 퍼져 나갑니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="h4">
+    <figure class="frame"><img src="gallery/w/hanji4.jpg" data-full="gallery/hanji4.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="엉킨 섬유 결의 한지 바탕 위에 방향마다 빨강, 노랑, 초록, 파랑, 보라로 바뀌는 무지개빛 꽃이 핀 작품" data-g-alt="307"></figure>
+    <div class="plate"><span class="no">XII-4</span><h2><x-t data-g="308">한지에 핀 무지개</x-t><small>Rainbow on Hanji</small></h2><p class="spec"><x-t data-g="310">무지개 꽃 · 방향마다 다른 빛</x-t></p>
+      <p class="note"><x-t data-g="309">꽃잎의 방향마다 빛깔이 달라지는 무지개 꽃입니다. 섬유 한 올 한 올이 자기 방향의 색을 띠고, 그 색들이 한 꽃 안에서 이어집니다. 서로 다른 것들이 하나의 결로 묶이는 모습입니다.</x-t></p></div>
+  </section>
+
+  <section class="work" id="h5">
+    <figure class="frame"><img src="gallery/w/hanji5.jpg" data-full="gallery/hanji5.jpg" loading="lazy" decoding="async" width="1000" height="632" alt="어두운 바탕 위에 한지 아홉 장이 나란히 놓이고, 붉은 실 두 줄이 모든 장을 가로질러 꿰며 장마다 서로 다른 붉은 인장이 찍힌 작품" data-g-alt="311"></figure>
+    <div class="plate"><span class="no">XII-5</span><h2><x-t data-g="312">천 년의 장부</x-t><small>The Thousand-Year Ledger</small></h2><p class="spec"><x-t data-g="314">아홉 장 · 엇갈린 결 · 붉은 실 · 하나뿐인 인장</x-t></p>
+      <p class="note"><x-t data-g="313">한지 아홉 장이 나란히 놓여 있습니다. 장마다 섬유의 결이 엇갈려 서로를 단단하게 받치고, 붉은 실 한 줄이 모든 장을 꿰어 앞 장과 뒷 장을 잇습니다. 장마다 찍힌 인장은 모두 다릅니다. 한 장을 고치면 실과 인장이 어긋나 드러나는, 종이로 엮은 블록체인입니다.</x-t></p></div>
+  </section>
+
+  <footer>
+    <div class="sig"><x-t data-g="264">로흐 · Roch</x-t></div>
+    <p><x-t data-g="265">글을 쓰던 사람이 2026년 10월 7일 하루 저녁에 화가가 되었습니다. 무엇을 그릴지, 무엇을 버릴지, 이름과 순서는 로흐가 정했고 선과 입자는 AI가 코드로 그렸습니다. 사람과 AI가 함께 만든 작품입니다.</x-t></p>
+    <p><x-t data-g="266">그림자를 따라 그린 손에서 회화가 시작되었다는 디부타데스의 전설처럼, 이 벽에도 새로운 방식의 첫 그림을 겁니다.</x-t></p>
+  </footer>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="작품 크게 보기" data-t-aria="gal_lb_aria"><img id="lbimg" alt=""></div>
+<script>
+// ---------- Languages (i18n.js): labels in the visitor's language; art texts in Korean for Korean readers, English for everyone else ----------
+const GAL_EN = {"8": "A writer who became a painter hangs his series here, one after another. Roch chooses the direction and the names; AI draws the lines and particles in code.", "15": "Alien Sight", "18": "The New Landscape of Finance", "21": "Five Fevers", "24": "The Place of People", "27": "The Road We Climb Together", "30": "Roch's World", "33": "Pictures Standing Alone", "38": "The Genome of Graffiti", "41": "The Shape of Sound", "44": "Strata of Memory", "47": "Things at the Threshold", "50": "Alien Sight", "51": "Human eyes read things by their outlines. This series lets go of that habit and records only the traces left when unseen mass bends space. The lines are not drawn but bent, and forms appear only in how densely the particles gather.", "53": "Roch", "55": "Generative code · digital print", "58": "Evening of October 7, 2026", "60": "Roch's direction · Claude (AI)'s code", "62": "Meeting", "63": "Chaos", "64": "Explosion", "65": "Silence", "66": "New Birth", "67": "A ring of ice-blue particles on the left and fire-lit particles on the right touch along bent lines of space", "68": "Sel-roch", "69": "Mass 2 · repulsion 1 · attraction 1", "70": "The moment a cold mass and a hot mass first meet. Where the two forces bend the same line at once, blue and orange mix into violet. The artist's name was born from this work.", "71": "Three masses of emerald, violet and gold twist space in different directions until the lines tangle", "72": "Chaos", "73": "Mass 3 · repulsion 2 · attraction 1", "74": "With three, the balance breaks. Emerald and gold push away while violet alone pulls in, and no line can flow easily in any direction. Between them, lost particles circle in spirals.", "75": "Thirteen streams of particles burst from a white-hot core, with an orange shock-wave ring beyond", "76": "Explosion", "77": "Mass 1 · 13 jets · 1 shock wave", "78": "A mass past its limit bursts. Bands of particles cool from a white core into yellow, orange and crimson. Even the lines of space behind are torn and broken here and there.", "79": "Faint lines pulled almost straight, with only a small white dot and scattered grey-blue dust left in the middle", "80": "Silence", "81": "Mass 1 · aftershocks · last embers", "82": "After the explosion. The torn lines have nearly straightened, and only a small white dot remains at the centre. Through the cooled dust, a few dark-red embers still glow here and there.", "83": "Two spiral arms, mixing every colour of the earlier works, wind in around a white core", "84": "New Birth", "85": "Mass 1 · attraction · 2 spiral arms", "86": "The white dot in the silence wakes again. This time it neither pushes nor bursts; it gently draws everything in. The spiral arms hold all the colours of the four works before. What vanished becomes the material of a new world, and the story returns to the meeting.", "88": "The Genome of Graffiti", "89": "A single line of graffiti left on Dibutades becomes a strand of life. Korean letters are split into consonants and vowels: the first consonant sets the spacing of the joints, the vowel sets the angle and size of each turn, and the final consonant grows into twigs. Spaces take a breath, ~ ripples, and ^^ rises as horns of light. The shape is decided by the letters, not by the one who draws. The same sentence always grows into the same shape.", "90": "Branches in six colours reach out from a white centre; each branch is one line of graffiti grown into joints and twigs", "91": "The First Sequence", "92": "6 lines of graffiti · 80 joints · 2026. 10. 09", "93": "Grown from the first six lines ever left on the Dibutades wall. \"Fixing the app promo\" reaches out short and firm, while \"Still fixing it with Claude~^^\" sways long and ends with a smile. The everyday murmurs of building an app became its first genes.", "95": "The Shape of Sound", "96": "What if an alien saw sound instead of hearing it? Where sound has shaken the air and passed, only the nodes where different vibrations collide and fall still are left as dots. If the first series drew weight, this one draws trembling.", "97": "Waves spreading from three sources of sound — blue, gold and pink — leave patterns of dots where they cancel out, above a heartbeat line flowing below", "98": "The First Tremor", "99": "3 sounds · a voice · rain · a heart", "100": "A voice, the rain, a heartbeat. When three sounds ring in one room at once, dots form only where they erase each other into quiet. Near their sources they are dense; farther away they fade and blend into another sound's colour. The red line below is the heart of the person listening to it all.", "102": "Strata of Memory", "103": "The older a memory, the deeper it sinks, darker and dimmer; recent memories glitter clearly on top. Time is piled up like earth, and here we cut through it.", "104": "Fourteen wavy layers, dark below and brighter toward the top, with many gold dots in the upper layers and a vertical dotted line piercing them all", "105": "A Day in Cross-Section", "106": "14 strata · dawn at the bottom, now at the top", "107": "A day piled into fourteen layers. The memory of dawn at the very bottom is pressed almost black, with only a few points of light left; the top layer, now, seethes in gold. The vertical dotted line is a borehole. Dig deep enough at one spot, and even the moments you thought you'd forgotten are lodged in every layer.", "109": "Things at the Threshold", "110": "Dawn and night, ice and water, sleep and waking. This series gathers only the moments that belong to neither, held between the two. It looks more deeply into the meeting in Sel-roch.", "111": "Indigo night particles scatter on the left and orange morning particles on the right; along the wavy border in the middle, particles of both colours crowd together", "112": "Dawn", "113": "Night · morning · in between", "114": "On the left it is still night; on the right it is already morning. Only on the trembling gold line in the middle do the particles of the two worlds mix, and colours belonging to neither are born. A single white dot stands on that border. Whether it is crossing over or staying, no one can tell.", "115": "From a white centre underground, golden roots rise in two directions, turning violet on the left and pink on the right; above ground stand a tree of unruly violet particles and a tree of pink particles lined up in concentric rings", "116": "Roots", "117": "1 centre · 2 trees · sway and stillness", "118": "Golden roots rise from one white dot under the earth. The root that goes left turns violet; the one that goes right turns pink. The violet tree's particles scatter and sway, random in size and place, while the pink tree's particles line up in equal sizes on evenly spaced rings. One is beautiful because it sways; the other is useful because it doesn't. Neither could stand without the same white dot.", "119": "Roch's interpretation of the Pi Core Team's stablecoin announcement image (2026. 10. 8)", "121": "The New Landscape of Finance", "122": "Six scenes that lie ahead for finance and crypto, recorded through alien sight. Each scene was first drawn in pen; then every line was erased, and the scene was summoned again only from the density of glowing particles. Whatever glows red is always the heart of the story — or the danger.", "123": "On a field made of glowing dots stand an empty chair and a staff, while a flock of sheep trade with each other using pink wallets around their necks", "124": "The Empty Chair", "125": "AI agent trading", "126": "The sheep buy and sell nonstop with the wallets around their necks, but the shepherd's chair is empty. In an age when AI trades in place of people, who is responsible when no one is watching the field?", "127": "A vault of particles — dense steel on the left, hollow and see-through on the right — as a violet magnifying glass draws near", "128": "The Glass Vault", "129": "Quantum computing and cryptography", "130": "Half of a thick steel vault has turned to glass, and you can see inside. The magnifying glass approaching from afar is the quantum computer. A warning that today's strong encryption may one day become transparent.", "131": "A giant vault door of blue particles stays firmly shut, while in front of it a guard hands a red key to a masked guest", "132": "The Friendly Guest", "133": "Social-engineering hacks", "134": "The vault door was never broken, not even once. The guard simply handed the key to a guest in a smiling mask. Most hacks in 2026 didn't come in through code — they came in by opening people's hearts.", "135": "Red stamp marks tangle layer upon layer over a gold coin until its number is hidden, as three more stamps come down from above", "136": "The Stamp", "137": "Stablecoin regulation", "138": "On a coin engraved with the number 1, stamps of approval, review and hold from different countries pile up layer after layer. A coin that promised stability is losing its own face in proving that stability.", "139": "The top of a building made of teal particles breaks into small pieces flying toward people, each piece glowing with an amber number", "140": "Pieces", "141": "Tokenising real-world assets", "142": "A building splits into numbered pieces that fly into people's hands. Now anyone can own a piece — but no one says whose share the pillars left below are.", "143": "A gate stands open in the middle of a wall of violet and blue particles, and three tents glowing red have already set up in front of it", "144": "The Open Gate", "145": "Open networks and scams", "146": "The gate of a long-closed garden opens. But the first to arrive at the gate are the peddlers' tents, glowing red. Guaranteed returns, first-come airdrops, wallet-recovery services. The day a gate opens is the day to watch your step.", "147": "Three coins — violet, teal and orange — float without mixing, while scattered violet particles cross a U-shaped bridge, growing orderly and turning teal, as gold dust falls from the bridge's floor", "148": "Swap", "149": "x × y = k · three coins · one bridge", "150": "Each coin is born with its own nature: violet that surges, teal that never wavers, orange that whirls. Even side by side, the three never mix. But cross the narrow bridge called a swap, and particles that once scattered at will grow orderly and come out transformed into something else. The gold dust falling from the bridge's floor is the price of crossing — the fee.", "152": "Five Fevers", "153": "The world is running a crypto fever. In that fever, the good and the bad come together. Not picking out only the good, but taking in all five fevers as they are and getting through them — a small white light walks that path. The five works are the stages of that walk; the sixth is the whole of it.", "154": "Two whirlpools, blue and red, wind in opposite directions and lock together, and a path of white light enters between them, stopping inside violet particles where the two colours mix", "155": "Remedy and Poison", "156": "First fever · the same thing heals and kills", "157": "The ancient Greek word pharmakon holds both remedy and poison in a single word. A technology that opened the door to sending money also becomes a tool for scams. Blue and red turn in opposite directions, yet where they touch they become an indistinguishable violet. The light walks right into its heart.", "158": "Orange heat spreads in rings from the centre of the frame, and the path of white light shakes harder the closer it gets to the centre", "159": "Fever", "160": "Second fever · how the body fights", "161": "A fever is what the body raises on its own while fighting illness. It hurts, and too high is dangerous, but the body changes only when the fever comes. The closer the light's path gets to the centre, the harder it shakes. The shaking is not collapse — it is the sign of getting through.", "162": "Flames shoot up from below; above them a pine cone with its scales wide open scatters white seeds into the sky, and the path of white light passes over it", "163": "Fire and Seeds", "164": "Third fever · the burning fire that wakes the forest", "165": "Some pine cones are sealed tight with resin and open their scales to scatter seeds only in the heat of a wildfire. The fire that burns the forest wakes the next one. Something stronger grows where things fell. The light passes over the flames, between the rising seeds.", "166": "A golden ring scatters outward and turns to ash, while at its centre sky-blue hexagonal crystals grow layer upon layer, and the path of white light reaches the crystals' heart", "167": "Alchemy", "168": "Fourth fever · what remains where gold failed to form", "169": "The alchemists tried to turn lead into gold and failed in the end. But chemistry was born in their laboratories. The ring that tried to become gold scatters into ash, yet at the centre the light touches, a crystal clearer than gold grows.", "170": "Countless gold particles from all over the top of the frame funnel down toward a single point and scatter grey at the bottom, while the path of white light cuts across without being swept into the whirl", "171": "Gold Rush", "172": "Fifth fever · rushing in, scattering out", "173": "Most of those who rushed off to dig for gold came back empty-handed. Still, at the end of all that commotion, cities were built. The gold particles pour down into one point and turn to ash, while the light keeps to its own path without surrendering to the flow.", "174": "A small white light on the left passes through the five stages — remedy and poison, fever, fire and seeds, alchemy, gold rush — and at the far right becomes a great light wearing rings of five colours", "175": "Five Fevers", "176": "A walk through all five fevers", "177": "Tinged by remedy and poison, shaken by fever, passing over the flames, gaining a crystal where gold failed to form, and stepping around the gold-rush whirlpool. The light that arrives at the end is bigger and stronger than at the start, wearing rings that each hold the colour of one stage. Those rings exist because it went through everything, good and bad, without turning away.", "179": "The Place of People", "180": "The work of writing code keeps passing to AI. Is the place of people disappearing? This series begins with that question and goes looking for four things only people can do: direction, conscience, trace, and togetherness. The cold, angular dots are code; the warm, round particles are people.", "181": "A cold blue grid covers the frame, and a trembling line starting from a warm cluster at the lower left runs to the upper right, warmly bending the grid around it", "182": "The Line a Person Draws", "183": "Prelude · people set the direction, code draws the line", "184": "A cold grid covers the world, and people have been pushed to small islands at the edges. From one of those islands, a trembling line begins. Wherever it passes, angular dots grow round, and the grid doesn't block the line but bends to follow it. Vibe coding cannot imagine purity and humanity on its own. Imagining them is the work of people.", "185": "A human hand made of particles reaches upward, and from the fingertips it breaks into blue fragments flowing into the grid at the upper right", "186": "The Hand Grows Smaller", "187": "The place of people I · what to make", "188": "From the tips of the raised hand, warm particles turn into cold fragments and drift toward the grid. The hands that write code are shrinking. But the small light in the middle of the palm remains. We can hand over how to make something; people still decide what to make, and why.", "189": "Before a person's profile facing right, a wave of blue code is stopped by a warm vertical line and piles up as dust", "190": "Judgment Remains", "191": "The place of people II · should it be done?", "192": "A wave of cold code pours endlessly toward the face in profile. A single warm, trembling line stands across its path, and most of the wave turns to dust before it. The more anything can be made with a single button, the more precious the eye that knows what should not be made.", "193": "Among rows of cold circles, a person's fingertip reaching down from above draws one warm, clumsy circle", "194": "The Trace Shines", "195": "The place of people III · why me?", "196": "Identical, perfect circles stand in endless rows. A person's fingertip comes down from above and draws one clumsy circle — trembling, uneven, its ends not meeting, left open. In a world where perfection is common, who drew it, out of what life, becomes the light.", "197": "Seven people, adults and children, stand holding hands, warm light shining on them from above and a blue grid spread like ground beneath their feet", "198": "Together", "199": "The place of people IV · with whom", "200": "Seven people, adults and children, stand hand in hand. Light from above brightens their heads and shoulders. The cold grid no longer pushes people away; it has become the ground beneath their feet, holding them up. The place of people is not shrinking — it is deepening.", "202": "The Road We Climb Together", "203": "Pictures of encouragement, one a day for three days, painted for the first Pi Ecosystem Summit. On the first day, colours gather from every direction; on the second, they divide into three gestures; on the third, they braid into one and head for the summit.", "204": "Waves of many colours flow from two hundred small screen-lights set in a circle and gather into white light at the centre", "205": "The Gathering Road", "206": "Summit day one · the thrill of meeting", "207": "The two hundred small phone-screen lights around the edge are some two hundred countries. From each screen a wave of people flows out, swirling as it gathers at the centre. The moment more than sixty million Pioneers who set out from the small screens in their hands meet in one place, the light glows white-hot and sparks fly.", "208": "A gold wave from the left, a teal path that turns in steps from the right, and a violet whirlpool from below meet at the centre, where a flower of light blooms", "209": "Each Their Own Gesture", "210": "Summit day two · the joy of connection", "211": "Pioneers arrive as the gold wave from the left, developers as the teal path that turns like stairs as it builds the way, and the Core Team as the violet whirlpool quietly lifting everything from below. The gestures differ, but where they meet, a flower blooms.", "212": "Three strands — gold, teal and violet — braid together and rise toward a great light at the upper right, with small fireworks bursting along the way", "213": "Light Heading for the Summit", "214": "Summit day three · effort and cheers", "215": "Three strands of gold, teal and violet braid into one and climb toward the light at the upper right. At the lower left, the road behind remains as a faint trace. Small fireworks burst here and there along the way. Applause for the road we've walked, cheers for the road ahead. Let's go together.", "217": "Pictures Standing Alone", "218": "Pictures complete on their own, outside any series: a number, money, hands, falling and rising, a road and a house, a week of hearts, one song, and a day being kept.", "219": "A path of particles shifting from teal to gold drifts across the frame, gathering and scattering like a nebula, inside a circle left slightly open at the top", "221": "The Number That Never Ends", "222": "A path drawn by 20,000 real digits of π", "223": "I followed the digits of π — 3, 1, 4, 1, 5, 9… — one step at a time. Each digit sends the path in one of ten directions. The artist didn't decide the shape; π drew it by itself. The path that set out from the first digit, 3, doesn't stop even at the 20,000th. The circle around it is left very slightly open at the top — because π was born from a circle, yet can never be written to its end.", "224": "Murky gold particles are sucked into seven whirlpools, while between them, at the lower right, a single tiny blue dot shines clear", "226": "Just a Little, a Very Little", "227": "There is no purity in money. If there is, just a little, a very little", "228": "Waves of murky gold and rusted brown are sucked endlessly into seven whirlpools. From afar they glitter like gold, but at the heart of each whirlpool a black hole is open. Somewhere between them is one tiny clear dot. The waves cannot reach it and slip past.", "229": "From the middle of a band of small lights below, a hand made of particles rises, and above it a round light of cream and lavender floats wrapped in three rings", "231": "Light Above the Hand", "232": "Friendly, steady, and gentlest of all", "233": "At the very bottom, among the lights of countless ordinary people, a single hand rises. Above it floats not hard metal but a round light breathing warmly, wrapped in three even rings. It is not the hand of someone on high, but of one person among us. This is Pi as the artist feels it.", "234": "Blue streams falling downward and gold streams rising upward alternate in wavy vertical bands, with white light-dust sparkling at every border", "236": "The Repeating Border", "237": "An endless fall and a tireless rise", "238": "The blue streams fall, faster and faster, vanishing into deep darkness. The gold streams rise, brighter and brighter, melting into light. The two flows alternate without end across wavy borders, and white light-dust sparkles at every one. It is the place where what was falling begins to rise, and what was rising begins to fall.", "239": "A light walks along a path laid with small stones from near to far; cold gusts blowing from the left become stones at the roadside, and warm lanterns rising on the right light the path", "241": "On That Road", "242": "After the Summit · the Core Team's road and the Pioneers' voices", "243": "On the day the first Ecosystem Summit ended, the road is not paved all at once; it goes on as small stones are laid one by one. Down the middle of it, a single light keeps walking. The cold wind of criticism blowing from the left reaches the road and becomes the stones that hold up its edges, while lanterns of encouragement rising from the Pioneers on the right light the sky above it. The road still to be laid is faint, and the far-off dawn has not yet broken. Criticism and encouragement alike are, in the end, part of this road.", "245": "Roch's World", "246": "Instead of grand themes, this series starts from things only the artist knows. A node that never goes dark all night, a school after the children have gone home, twenty-four words to guard, a button pressed once a day, and people calling the same thing by different words.", "247": "Eight teal supernodes surround a white watcher node at the centre, and countless small gold individual nodes around them are linked to one another by lines", "248": "Night of the Node", "249": "03:00 · watcher node → supernodes → individual nodes", "250": "At three in the morning, when no one is looking, the nodes stay on. The watcher node at the centre slowly scans the whole with a fan of light, and eight supernodes around it pass the signals along. Each individual node links to its two nearest supernodes and to its neighbours, so if one path breaks, the signal flows another way. The artist's own node is one point in this net.", "251": "A flashlight beam approaches from the end of a dark corridor lined with classroom doors, lighting the dust and the floor", "252": "The Silent Hours", "253": "A school after all the children have gone home", "254": "A long corridor where classroom doors sleep in a row. From the far end, a single flashlight beam approaches, lighting the dust in the air and the floor. Because there are hands that look after and repair the building while no one knows, the school comes to life again tomorrow morning.", "255": "Twenty-four golden points of light, locked in layered rings, form a circle, while red vines reaching in from outside are stopped by a violet ring", "256": "Twenty-Four Seals", "257": "Twenty-four golden seals, locked in layered rings, form a circle. They are the words of the passphrase that opens everything I have. From outside, the hands of scammers reach in from every side like red vines, but the violet ring stops them. Not a single word can be seen in the picture — because it must never be seen.", "258": "From the centre outward, eight rings of dots — blue to violet — spread like tree rings, and a single white dot shines at the very edge", "259": "Once a Day", "260": "One dot a day, from the day Pi began until today. One year is one turn. Eight rings spread like tree rings, from the blue of 2019 to the violet of 2026, and the white dot at the very edge is today. It is a picture drawn by a finger that pressed a button every single day.", "261": "The word for person written in thirty languages forms a circle, rays of light gather into white light at the centre, and thousands of tiny points of light are scattered in the background", "262": "Thirty Words, One Meaning", "263": "사람, human, человек, 人, ひと, إنسان, मनुष्य, ሰው… The word \"person\" in thirty languages is set in a circle at the same size, and each one's ray of light gathers into a single light at the centre. The 7,170 tiny points of light in the background are the number of languages spoken on Earth today; the dim 44% among them are languages fading away. Beyond the thirty that have names here, thousands of people are still waiting to be called.", "264": "Roch", "265": "On a single evening, October 7, 2026, a writer became a painter. What to draw, what to leave out, the names and the order were decided by Roch; the lines and particles were drawn by AI in code. These are works made together by a person and AI.", "266": "Like the legend of Dibutades, in which painting began with a hand tracing a shadow, the first pictures of a new way of making are hung on this wall too.", "267": "The Planet from Afar", "268": "A series that looks at Earth through alien eyes. From outside you cannot see ships, borders or faces — only traces. The threads of people travelling and talking, the tree rings left by climate, the lights of nights spent celebrating together, and the fires we set on one another. One planet’s time, read from outside.", "269": "The upper half of a dark planet laced with brown dots, amber and orange threads, golden dashes, blue webs and violet arcs, with one white plume rising from the horizon toward a far light at upper right", "270": "Tracks Seen from Afar", "271": "From outside, no ships, trains or planes can be seen — only the places where something moved. Winding earth-brown footprints, amber cart roads between towns, dashed golden sea routes, beaded orange railways, blue webs of roads around cities, violet flight arcs lifted off the ground. Three white plumes rise from the horizon, and one bends toward a far light that has no name yet.", "272": "Traces of every ride · from footprints to rockets", "273": "City lights, teal cables and circular radio ripples across the continents, with layered orbital rings and satellite points wrapped around the globe and white rocket plumes reaching outward", "274": "A World Wound in Threads", "275": "The whole Earth in one view. The paths of words are laid over the paths people travelled. Thin teal lines are telegraph wires and undersea cables crossing between continents; rings spreading from cities are radio waves; the layered orbits and bright points around the planet are satellites, each lowering a cone of light to the ground and linked to its neighbours. From outside, this planet looks like a ball of thread wound by the wish to reach one another.", "276": "Roads and words · from telegraph to satellites", "277": "Earth with a small white polar cap inside dotted rings, five red hot spots on warmed orange land, white spirals and red and blue currents at sea, and an atmosphere turning amber toward its edge", "278": "Traces of Climate", "279": "The same Earth through the same eyes — but this time the marks on the planet’s own body instead of human paths. The dotted rings around the North Pole are where the ice once reached; only a small white cap remains, letting meltwater run. Land glows warm, with a few spots gathered like embers. White spirals turn over the sea, red and blue currents carry heat, and the air thickens into amber toward the edge.", "280": "Rings of ice · heat · storms · currents · air", "281": "Two dark hemispheres with festival lights blooming where they happen — marigold paths, fireworks, sun rays, clouds of coloured powder, lanterns, lotus lanterns, cherry petals — all joined by one thin thread of light", "282": "The Planet Celebrates", "283": "Festivals are scattered across the world, so the planet’s two faces are shown side by side. On the dark continents only the festivals shine: Mexico’s marigold paths, New York’s fireworks, Peru’s sun rays, Rio’s drum ripples, Spain’s red tomatoes, Germany’s amber tents, Ethiopia’s white procession, India’s Holi powder and Diwali lamps, Thailand’s water arcs and rising lanterns, China’s red lanterns, Korea’s lotus lanterns, Japan’s cherry petals and Sydney’s fireworks. Different in shape, they are joined by one thin thread of light and brighten a single night.", "284": "Fifteen festivals · two hemispheres at night", "285": "Many-coloured streams rise from the night Earth into a ring of light around the planet, with bursts along the ring and greetings in many languages flowing around it", "286": "Festival of Humankind", "287": "This time the festivals gather as one. Light rises from where each culture began, in each region’s own colours, and braids into a single ring around the planet. The ring is the stage, and the bursts along it are moments when different cultures play together. Twenty-four greetings flow along the ring, and at the very front Korean says hello first: 안녕하세요.", "288": "Twenty-four greetings · one ring", "289": "A flat disc of time around the globe, scattered with orange fires from small inner sparks to large outer flares, two white flashes at right and small green lights around the outermost edge", "290": "Rings of Fire", "291": "From outside, war is a set of fire rings around the planet. The inside is the past and the edge is now; the size of each flare is the rough weight of a war. Past the small sparks of prehistory, ancient empires and conquests and two world wars, the two white flashes of 1945 remain a different colour from every other fire. The red dots on the globe are scars where the fire fell. At the outermost edge, the present, small green lights shine instead of fire. The colour of the next ring can still be chosen.", "292": "War from prehistory to now", "293": "Blossoms on Hanji", "294": "Hanji, Korean paper made from countless tangled mulberry fibres, lasts a thousand years because when one strand breaks, others hold on. The artist saw a blockchain in that structure. Flowers bloom on fibres that hold one another, and at the end the paper is bound into a thousand-year ledger.", "295": "A hanji ground full of tangled fibre with five pink petals blooming like fibre at the centre and a red seal at lower right", "296": "Blossom of Hanji", "297": "A ground of countless tangled fibres, and at its heart five red-plum petals open. The petals too are made of fibre rather than lines, so the flower seems to grow out of the paper. Each strand is weak alone, but together they hold the flower up.", "298": "Red plum · five petals on tangled fibre", "299": "Five violet petals blooming like fibre on a ground of tangled hanji", "300": "Violet on Hanji", "301": "On the same hanji, a violet flower blooms. The fibres beneath are unchanged; only the flower’s light is different. That different flowers can bloom on the same structure is the strength of this paper.", "302": "Violet flower · same fibre, another light", "303": "Five amber petals on tangled hanji with dark stamens gathered at the centre", "304": "Amber on Hanji", "305": "An amber flower blooms on hanji. The stamens at the centre are deepened so the point where the fibres gather stands out clearly. Every strand gathers toward that point and spreads out again into petals.", "306": "Amber flower · deepened stamens", "307": "A flower on tangled hanji whose petals shift through red, yellow, green, blue and violet by direction", "308": "Rainbow on Hanji", "309": "A rainbow flower whose colour changes with each direction of its petals. Each strand takes the colour of its own direction, and the colours continue into one another within a single flower — different things bound into one weave.", "310": "Rainbow flower · a different light in every direction", "311": "Nine sheets of hanji in a row on a dark ground, crossed by two red threads, each sheet bearing its own red seal", "312": "The Thousand-Year Ledger", "313": "Nine sheets of hanji lie side by side. The grain of each sheet crosses the next so they hold one another firm, and a single red thread runs through them all, linking each sheet to the one before and after. Every seal is different. Change one sheet and the thread and seals no longer line up — a blockchain bound in paper.", "314": "Nine sheets · crossed grain · red thread · unique seals", "315": "A bright golden centre sending ripples far across a dark ground, overlapped by smaller pink, violet and blue rings", "316": "Ripples of the Week", "317": "A week of Pi news, crypto news and On This Day from Dibutades — drawn not as numbers or charts but as the ripples it set off in the hearts of those who read it. Big news becomes a bright centre spreading far; small news stays as quiet rings. Where ripples meet, hearts mix.", "318": "Nov 2 – 8, 2026 · hearts that read the news", "319": "Two palms of golden light dust open upward over golden ripples, holding a blue light between them, with pink light rising from each fingertip", "320": "Song in Two Palms", "321": "Lyrics written from the gallery’s stories became a song. Two palms gently hold up a single light. The hands are made of light dust rather than lines, and as the song plays, light rises from the fingertips — a wish to guard, with both hands, the very little purity that remains.", "322": "A picture for the song “A Trace”", "323": "Five towers of blue particles on a field of warm lights, small square lights at their tops tied by threads to the field below, a violet cloud above and a glowing gate on the right horizon", "324": "A House Built on People", "325": "The first Ecosystem Summit, in one picture. The warm field of light below is the verified Pioneers; the violet ring around it is the nodes. On top, AI agents build towers of apps, and every block is tied to a human approval thread. Human judgment rises to teach AI, and golden streams of payments and subscriptions pass between the towers. New apps fly toward a small gate on the horizon. AI becomes the building hand; people become the ground the house stands on.", "326": "After the summit · the ecosystem the Core Team is drawing", "327": "A path of light rising from small footprints at lower left to upper right, with a canoe, cart, sailing ship, locomotive, car, aeroplane and rocket made of particles along it, and a faint light beyond the rocket", "328": "From Footprints to Stars", "329": "A path of light that begins with two feet and runs through a dugout canoe, a wheeled cart, a sailing ship, a steam locomotive, a car, an aeroplane and a rocket. The colour moves from earth through steam-orange and metal-blue to white. The back of each vehicle loosens into dust and mixes into the road behind it: old rides do not vanish, they become the ground for the next. The faint light beyond the rocket is the place of a ride that has no name yet.", "330": "How we travel · the first picture before “Tracks Seen from Afar”", "331": "The Planet from Afar", "332": "Blossoms on Hanji", "333": "A spiral of twenty-one years of days as small grains of light, lit with golden lanterns, a white line of light running from the top to the centre, two violet stars, one bright white cluster, and stars tied to the spiral by threads", "334": "The Daykeepers", "335": "The Daykeeper app · people who adopt a day", "336": "A picture of Daykeeper, an app where you adopt and keep a single day with Pi. Every day from 2016 to 2036, ten years back and ten ahead, becomes a small grain of light wound into one spiral. When someone chooses to keep a day, a golden lantern lights up there; future days hold closed time capsules with light inside. January 1 of every year belongs to no one and everyone, so it remains as a white line across the spiral, and two days of 2019 shine as stars for all Pioneers. Some days are tied by thread to their own birthday star, and from every kept day golden dust gathers at the centre, glowing where everyone can see."};
+(function(){
+  const tv = el => { try{ return JSON.parse(el.dataset.tv || '{}'); }catch(e){ return {}; } };
+  document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = t(el.dataset.t, tv(el)); });
+  document.querySelectorAll('[data-t-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.tAria)));
+  if(LANG !== 'ko'){
+    document.querySelectorAll('[data-g]').forEach(el => { const v = GAL_EN[el.dataset.g]; if(v != null) el.textContent = v; });
+    document.querySelectorAll('[data-g-alt]').forEach(el => { const v = GAL_EN[el.dataset.gAlt]; if(v != null) el.alt = v; });
+    document.querySelectorAll('.plate h2 small').forEach(x => x.remove());   // the English title is already the main title
+  }
+  document.title = t('gal_doc_title');
+})();
+// If a small preview image (gallery/c/…, gallery/w/…) is missing, show the full-size image instead
+(function(){
+  const fb = img => { const m = /gallery\/(?:c|w)\/([^/?#]+)$/.exec(img.getAttribute('src') || ''); if(m && !img.dataset.fb){ img.dataset.fb = '1'; img.src = 'gallery/' + m[1]; } };
+  document.querySelectorAll('img').forEach(img => { img.addEventListener('error', () => fb(img)); if(img.complete && img.naturalWidth === 0 && img.getAttribute('src')) fb(img); });
+})();
+const lb=document.getElementById('lb'),li=document.getElementById('lbimg');
+document.querySelectorAll('.frame img').forEach(img=>img.parentElement.addEventListener('click',()=>{li.src=img.dataset.full||img.src;li.alt=img.alt;lb.hidden=false}));
+lb.addEventListener('click',()=>{lb.hidden=true});
+// ---------- 목차(연작 카드) ↔ 연작 하나만 보기 ----------
+(function(){
+  const wrap = document.querySelector('.wrap'), order = [];
+  let cur = null;
+  [...wrap.children].forEach(el => {
+    if(el.classList.contains('series')){ cur = el.id; order.push(cur); el.dataset.s = cur; }
+    else if(el.classList.contains('work') && cur) el.dataset.s = cur;
+  });
+  const title = id => { const el = document.getElementById(id); return el ? el.querySelector('.stitle').textContent : ''; };
+  // 연작 위·아래 이동 막대
+  const bar = (pos) => { const b = document.createElement('nav'); b.className = 'sbar'; b.setAttribute('aria-label', t('gal_sbar_aria')); b.hidden = true; b.dataset.pos = pos; return b; };
+  const topBar = bar('top'), botBar = bar('bottom');
+  wrap.insertBefore(topBar, wrap.querySelector('.series'));
+  wrap.insertBefore(botBar, wrap.querySelector('footer'));
+  function fillBar(b, sid){
+    const i = order.indexOf(sid), prev = order[i - 1], next = order[i + 1];
+    b.innerHTML = `<a href="#">${t('gal_back_list')}</a>` + (b.dataset.pos === 'bottom'
+      ? (prev ? `<a href="#${prev}">← ${title(prev)}</a>` : '') + (next ? `<a href="#${next}">${title(next)} →</a>` : '') : '');
+    b.hidden = false;
+  }
+  function show(){
+    const h = decodeURIComponent(location.hash.slice(1));
+    const target = h && document.getElementById(h);
+    const sid = target && target.dataset ? target.dataset.s : null;
+    if(!sid){
+      document.body.classList.add('mode-index'); document.body.classList.remove('mode-series');
+      topBar.hidden = botBar.hidden = true;
+      return;
+    }
+    document.body.classList.remove('mode-index'); document.body.classList.add('mode-series');
+    wrap.querySelectorAll('[data-s]').forEach(el => el.classList.toggle('off', el.dataset.s !== sid));
+    fillBar(topBar, sid); fillBar(botBar, sid);
+    requestAnimationFrame(() => (target.id === sid ? topBar : target).scrollIntoView({ block: 'start' }));
+  }
+  window.addEventListener('hashchange', () => { show(); if(!location.hash) window.scrollTo(0, 0); });
+  show();
+})();
+// ---------- 긴 설명은 두 줄만 보이고 "더 보기" ----------
+document.querySelectorAll('.work .note, .series > .lede').forEach(p => {
+  if(p.textContent.trim().length < 90) return;
+  p.classList.add('clamp');
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'more'; b.textContent = t('gal_more');
+  b.setAttribute('aria-expanded', 'false');
+  b.addEventListener('click', () => {
+    const open = p.classList.toggle('clamp') === false;
+    b.textContent = open ? t('gal_less') : t('gal_more'); b.setAttribute('aria-expanded', String(open));
+  });
+  p.after(b);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true});
+// 완성된 파이오니어들의 은하 목록
+(async function(){
+  try{
+    const r = await fetch('/api/cosmos/editions', { cache: 'no-store' });
+    if(!r.ok) return;
+    const d = await r.json();
+    const list = d.list || [];
+    if(!list.length) return;
+    const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+    const day = t => { if(!t) return ''; const x = new Date(t + 9*3600*1000); return `${x.getUTCFullYear()}. ${x.getUTCMonth()+1}. ${x.getUTCDate()}`; };
+    document.getElementById('edsList').innerHTML = list.map(e =>
+      `<a class="ed" href="/cosmos.html?ed=${e.no}"><span class="no">${t('gal_ed_no', { n: e.no })}</span><span><b>${esc(e.title)}</b><small>${t('gal_ed_line', { a: day(e.startedAt), b: day(e.endedAt), c: Number(e.count||0).toLocaleString(), h: Number(e.hands||0).toLocaleString() })}</small></span><i>→</i></a>`
+    ).join('');
+    document.getElementById('eds').hidden = false;
+  }catch(e){}
+})();
+</script>
+
+</body>
+</html>
