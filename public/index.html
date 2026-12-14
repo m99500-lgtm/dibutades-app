@@ -1287,6 +1287,15 @@
   }
 
 
+
+  /* ---------- 접기 (오늘의 투표 · 007 퀴즈) ---------- */
+  .fold-head{ position:relative; padding-right:30px; cursor:pointer; -webkit-tap-highlight-color:transparent; border-radius:10px; }
+  .fold-head:focus-visible{ outline:2px solid var(--spray-y); outline-offset:3px; }
+  .fold-arrow{ position:absolute; right:2px; bottom:0; width:26px; height:26px; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; background:rgba(127,127,127,0.16); color:var(--spray-y); font-size:13px; }
+  .poll.folded .poll-invite, .poll.folded .poll-opts, .poll.folded .poll-foot, .poll.folded .poll-admin{ display:none !important; }
+  .quiz-box.folded .quiz-btns, .quiz-box.folded .quiz-res, .quiz-box.folded .quiz-hangle{ display:none !important; }
+
   /* ---------- 오늘의 007 퀴즈 ---------- */
   .quiz-box{ margin:14px 0; padding:14px 14px 12px; border-radius:14px; border:1px solid rgba(239,68,68,0.40); background:rgba(239,68,68,0.08); }
   .quiz-head{ display:flex; align-items:baseline; gap:8px; }
@@ -1612,9 +1621,12 @@
       <!-- Vote + write -->
       <section id="tab-write" class="active">
         <div class="write-card">
-          <div class="today-q poll" id="poll" aria-live="polite">
+          <div class="today-q poll folded" id="poll" aria-live="polite">
+            <div class="fold-head" id="pollHead" role="button" tabindex="0" aria-expanded="false">
             <div class="tag" id="todayQTag" data-i18n="poll_tag">Today's vote</div>
             <div class="qtext" id="todayQText" data-i18n="loading">Loading…</div>
+            <span class="fold-arrow" aria-hidden="true">▾</span>
+            </div>
             <div class="poll-invite" id="pollInvite" hidden></div>
             <div class="poll-opts" id="pollOpts"></div>
             <div class="poll-foot" id="pollFoot"></div>
@@ -1673,7 +1685,7 @@
         <div class="promo-strip" id="promoStripMain"></div>
 
         <!-- Today's 007 quiz (anyone, no login) -->
-        <div class="quiz-box" data-quiz="main" aria-live="polite"></div>
+        <div class="quiz-box folded" data-quiz="main" aria-live="polite"></div>
 
         <div class="news">
           <div class="news-head">
@@ -2200,6 +2212,27 @@ async function loadPastPoll(){
     pastPoll.idx = 0; renderPastPoll();
   }catch(e){ document.getElementById('pastPoll').hidden = true; }
 }
+
+// ---------- 접기: 오늘의 투표 · 007 퀴즈는 질문만 보이고, 누르면 펼쳐져요 ----------
+(function(){
+  function toggle(box){
+    const open = box.classList.contains('folded');
+    box.classList.toggle('folded', !open);
+    box.querySelectorAll(':scope > .fold-head, :scope > .fold-head').forEach(fh => {
+      fh.setAttribute('aria-expanded', open ? 'true' : 'false');
+      const a = fh.querySelector('.fold-arrow'); if(a) a.textContent = open ? '▴' : '▾';
+    });
+  }
+  function bind(box){
+    box.addEventListener('click', e => { const fh = e.target.closest('.fold-head'); if(fh && box.contains(fh)) toggle(box); });
+    box.addEventListener('keydown', e => {
+      const fh = e.target.closest('.fold-head'); if(!fh) return;
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle(box); }
+    });
+  }
+  const poll = document.getElementById('poll'); if(poll) bind(poll);
+  document.querySelectorAll('.quiz-box').forEach(bind);
+})();
 (function(){
   const box = document.getElementById('pastPoll'), btn = document.getElementById('ppToggle'), body = document.getElementById('ppBody');
   box.classList.add('closed');
@@ -3431,8 +3464,9 @@ function sensitiveKind(text){
     const d = st.data, r = st.result;
     document.querySelectorAll('.quiz-box').forEach(box => {
       if(!d){ box.innerHTML = `<div class="quiz-q" style="margin:0;color:var(--chalk-dim)">${t('quiz_loading')}</div>`; return; }
-      const head = `<div class="quiz-head"><div class="quiz-title">${t('quiz_title')}</div><span class="quiz-no">${d.no}/${d.count}</span></div>` +
-        `<p class="quiz-q">${escapeHtml(pickText(d.q, d.qEn))}</p>`;
+      const fo = box.classList.contains('folded');
+      const head = `<div class="fold-head" role="button" tabindex="0" aria-expanded="${fo ? 'false' : 'true'}"><div class="quiz-head"><div class="quiz-title">${t('quiz_title')}</div><span class="quiz-no">${d.no}/${d.count}</span></div>` +
+        `<p class="quiz-q">${escapeHtml(pickText(d.q, d.qEn))}</p><span class="fold-arrow" aria-hidden="true">${fo ? '▾' : '▴'}</span></div>`;
       const btn = (c, label) => `<button type="button" class="quiz-btn${r && r.choice === c ? ' picked' : ''}" data-c="${c}"${r ? ' disabled' : ''}>${label}</button>`;
       let html = head + `<div class="quiz-btns">${btn('scam', t('quiz_scam'))}${btn('safe', t('quiz_safe'))}</div>`;
       if(r){
