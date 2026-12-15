@@ -1543,6 +1543,9 @@
   body.light-theme .poll-opt .po-fill, body.light-theme .pp-bar .pp-fill{ opacity:.30; }
   body.light-theme .poll-opt.mine .po-fill, body.light-theme .pp-bar.top .pp-fill{ opacity:.48; }
   .poll-head{ display:block; }
+  .wall-more{ display:block; width:100%; min-height:48px; margin:6px 0 4px; border-radius:12px; border:1px solid var(--spray-y);
+    background:transparent; color:var(--spray-y); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; }
+  .wall-more:active{ background:rgba(var(--acc-rgb),0.10); }
 </style>
 </head>
 <body>
@@ -2809,6 +2812,8 @@ document.getElementById('submitGraffiti').addEventListener('click', async ()=>{
 
 // ---------- 2. 디부타데스 불러오기 ----------
 let wallItemsCache = [];
+const WALL_PAGE = 10;          // 낙서벽: 처음엔 최근 10개, '더보기'마다 10개씩
+let wallShown = WALL_PAGE;
 
 async function loadWall(){
   const listEl = document.getElementById('wallList');
@@ -2821,6 +2826,7 @@ async function loadWall(){
     const res = await fetch(API_BASE + '/api/wall');
     wallItemsCache = await res.json();
     loadingEl.style.display = 'none';
+    wallShown = WALL_PAGE;
     renderWallItems();
   }catch(e){
     loadingEl.textContent = t('wall_load_fail');
@@ -2852,11 +2858,15 @@ function renderWallItems(){
   }
   emptyEl.style.display = 'none';
 
+  const allCount = items.length;
+  items = items.slice(0, wallShown);
+  const firstNew = Math.max(0, wallShown - WALL_PAGE);   // 더보기로 새로 붙은 것만 살짝 나타나게
   items.forEach((item, i)=>{
     const card = document.createElement('div');
     card.className = 'card tag';
     card.style.cursor = 'pointer';
-    card.style.animationDelay = Math.min(i * 0.08, 1.2) + 's';
+    card.style.animationDelay = (i < firstNew ? 0 : Math.min((i - firstNew) * 0.08, 1.2)) + 's';
+    if(i < firstNew) card.style.animation = 'none';
     const reactions = item.reactions || { heart:0, thumbsup:0, pray:0, happy:0, sad:0 };
     const reactionButtonsHtml = REACTION_TYPES.map(r => `
       <button class="reaction-btn" data-type="${r.key}">${r.emoji} <span class="reaction-count">${reactions[r.key] || 0}</span></button>
@@ -2891,9 +2901,19 @@ function renderWallItems(){
     }
     listEl.appendChild(card);
   });
+
+  const left = allCount - items.length;
+  if(left > 0){
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'wall-more';
+    more.textContent = t('wall_more', { n: left });
+    more.addEventListener('click', ()=>{ wallShown += WALL_PAGE; renderWallItems(); });
+    listEl.appendChild(more);
+  }
 }
 
-document.getElementById('myPostsOnly').addEventListener('change', renderWallItems);
+document.getElementById('myPostsOnly').addEventListener('change', ()=>{ wallShown = WALL_PAGE; renderWallItems(); });
 
 // ---------- 추천 앱(홍보) 띠: 메인 + 게시글 화면 상단 ----------
 let promoItems = [];
