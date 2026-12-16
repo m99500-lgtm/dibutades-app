@@ -14,7 +14,7 @@
   /* Layout: stat bar / circular 25-square year ring with a 12-month recap album in the middle / two dice + pick-a-move buttons. Warm night film-roll theme. */
   :root{
     --night:#16151c; --board:#2a2129; --cell:#3a2e38; --line:#4a3c48;
-    --chalk:#f6eee6; --dim:#b6a5ae; --gold:#ffc93c; --coral:#ff7a6b; --teal:#4fd1c5; --violet:#a78bfa; --sky:#5fb8ff; --rose:#ff5f7a;
+    --chalk:#f6eee6; --dim:#b6a5ae; --gold:var(--acc); --coral:#ff7a6b; --teal:#4fd1c5; --violet:#a78bfa; --sky:#5fb8ff; --rose:#ff5f7a;
     --f-title:"Bungee","Inter",system-ui,sans-serif; --f-year:"Fraunces",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
     color-scheme:dark;
   }
@@ -37,7 +37,7 @@
   .c.month{background:#463543;border-color:var(--coral)}
   .c.month.done{background:#2d4a44;border-color:var(--teal)}
   .c.go{border-color:var(--sky)} .c.think{border-color:var(--violet)} .c.scam{border-color:var(--rose)} .c.light{border-color:var(--gold)}
-  .c.start{background:#3a3220;border-color:var(--gold)}
+  .c.start{background:var(--hl);border-color:var(--gold)}
   .c.here{box-shadow:0 0 0 3px var(--gold)}
   .c.aim{box-shadow:0 0 0 3px var(--chalk);animation:aim 1s ease-in-out infinite alternate}
   @keyframes aim{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.12)}}
@@ -68,17 +68,17 @@
   .die{width:54px;height:54px;border-radius:14px;background:var(--chalk);color:#1e1820;font-size:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums}
   .die.roll{animation:shake .5s}
   @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
-  .go-btn{min-height:54px;border:none;border-radius:16px;background:var(--gold);color:#2a1f02;font-family:var(--f-title);font-size:15px;cursor:pointer;padding:0 10px}
+  .go-btn{min-height:54px;border:none;border-radius:16px;background:var(--gold);color:#ffffff;font-family:var(--f-title);font-size:15px;cursor:pointer;padding:0 10px}
   .go-btn:disabled{opacity:.45;cursor:default}
   .choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .choices[hidden]{display:none}
-  .pick{min-height:56px;border-radius:14px;border:1px solid var(--line);background:#3a2e38;color:var(--chalk);font-family:var(--f-body);font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
+  .pick{min-height:56px;border-radius:14px;border:1px solid var(--line);background:var(--btn);color:var(--chalk);font-family:var(--f-body);font-size:12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px}
   .pick b{font-family:var(--f-title);font-weight:400;font-size:17px;color:var(--gold)}
   .pick.hit{border-color:var(--coral);background:#4a3340}
   .go-btn:focus-visible,.btn:focus-visible,.c:focus-visible,.pick:focus-visible{outline:2px solid var(--chalk);outline-offset:2px}
   .log{font-size:12.5px;color:var(--dim);min-height:1.4em;line-height:1.5}
   .note{font-size:11px;color:var(--dim);line-height:1.5;border-top:1px dashed var(--line);padding-top:10px;margin:0}
-  .sheet{position:fixed;inset:0;z-index:10;background:rgba(14,10,14,.74);display:flex;align-items:flex-end;justify-content:center;padding:0 max(12px, env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
+  .sheet{position:fixed;inset:0;z-index:10;background:var(--sheetbg);display:flex;align-items:flex-end;justify-content:center;padding:0 max(12px, env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
   .sheet[hidden]{display:none!important}
   .card{width:100%;max-width:460px;max-height:calc(100% - 24px);overflow-y:auto;border-radius:20px;background:#2f2530;border:1px solid var(--line);padding:18px 18px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;animation:up .25s ease-out}
   @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
@@ -87,12 +87,12 @@
   .card p{margin:0;font-size:14px;line-height:1.6;color:#e6dadf}
   .eff{font-size:13px;font-weight:700;color:var(--gold)}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:#3a2e38;color:var(--chalk);font-family:var(--f-body);font-size:15px;font-weight:700;cursor:pointer}
+  .btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--btn);color:var(--chalk);font-family:var(--f-body);font-size:15px;font-weight:700;cursor:pointer}
   .btn.scamb{border-color:rgba(255,95,122,.65)} .btn.safeb{border-color:rgba(79,209,197,.65)}
   .btn.share{background:transparent;border-style:dashed}
-  .btn.main{background:var(--gold);color:#2a1f02;border-color:var(--gold)}
+  .btn.main{background:var(--gold);color:#ffffff;border-color:var(--gold)}
   .big{font-family:var(--f-title);font-size:22px;line-height:1.25}
-  .meter{position:relative;height:46px;border-radius:12px;background:#1e1820;border:1px solid var(--line);overflow:hidden}
+  .meter{position:relative;height:46px;border-radius:12px;background:var(--well);border:1px solid var(--line);overflow:hidden}
   .meter .zone{position:absolute;top:0;bottom:0;background:rgba(79,209,197,.28);border-left:2px solid var(--teal);border-right:2px solid var(--teal)}
   .meter .needle{position:absolute;top:4px;bottom:4px;width:4px;margin-left:-2px;border-radius:2px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
   .frame{font-family:var(--f-year);font-size:26px;color:var(--gold);line-height:1.1}
@@ -103,9 +103,34 @@
   .badges-row svg.pop{animation:pop .5s ease-out both}
   @keyframes pop{0%{transform:scale(.3) rotate(-20deg);opacity:0}70%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:none}}
   @media (prefers-reduced-motion:reduce){.walker{transition:none}.walker.walking .legL,.walker.walking .legR,.walker.walking .body,.walker.cheer .body,.die.roll,.card,.badges-row svg.pop,.st.got,.c.aim{animation:none}}
+
+  /* ---------- 2026-12 색 정리: 메인과 같은 A 회벽(기본) · B 밤 — 주인공 색은 로고 보라, 노랑 없음 ---------- */
+  :root{ --acc:#8E6BD6; --acc-rgb:142,107,214; --hl:#2E2545; --sheetbg:rgba(10,9,14,.74);
+    --night:#17141F; --board:#231D30; --cell:#2C2540; --line:rgba(237,232,242,.14); --chalk:#EDE8F2; --dim:#B3AAC2; --btn:#2C2540; --well:#1D1828; }
+  body.light-theme{ color-scheme:light; --acc:#5B3A9A; --acc-rgb:91,58,154; --hl:#EEE7F8; --sheetbg:rgba(43,39,48,.45);
+    --night:#F4F1EC; --board:#FFFFFF; --cell:#F4F1EC; --line:rgba(43,39,48,.14); --chalk:#2B2730; --dim:#6E6876; --btn:#F4F1EC; --well:#ECE8E1; }
+  body{ background:var(--night) !important; color:var(--chalk); }
+  .appback{ border-color:var(--line) !important; }
+  body.light-theme .board, body.light-theme .ring, body.light-theme .panel, body.light-theme .card{ box-shadow:0 1px 3px rgba(43,39,48,.08); }
+
+  body.light-theme{ --pi:var(--acc); --gold:var(--acc); }
+  body.light-theme .die{ background:#FFFFFF; color:#2B2730; border:1px solid rgba(43,39,48,.18); }
+  body.light-theme .card{ background:#FFFFFF; }
+  body.light-theme .btn{ color:var(--chalk); }
+  body.light-theme .btn.main, body.light-theme .go, body.light-theme .go-btn{ color:#FFFFFF; }
+
+  body.light-theme .ring{ background:radial-gradient(circle at 50% 50%, #ECE8E1 0 54%, var(--board) 54.2% 100%); }
+  body.light-theme .c.month{ background:#FCE7E3; }
+  body.light-theme .c.month.done, body.light-theme .st.got{ background:#DDF3EF; }
+  body.light-theme .st{ border-color:rgba(43,39,48,.25); color:#8A8292; }
+  body.light-theme .card p{ color:#4A4552; }
+  body.light-theme .card h3, body.light-theme .card h2{ color:var(--chalk); }
 </style>
 </head>
 <body>
+<script>/* 메인 화면에서 고른 색(🌙)을 따라가요 — 기본은 A안(회벽) */
+(function(){ var v=null; try{ v=localStorage.getItem('dbtTheme'); }catch(e){}
+  if(v!=='dark'){ document.body.classList.add('light-theme'); document.documentElement.style.colorScheme='light'; } })();</script>
 
 <div class="wrap">
   <a class="appback" id="appBack" href="/#games">← Back to games</a>
