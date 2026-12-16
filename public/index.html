@@ -3277,7 +3277,12 @@ function formatTime(ts){
       const md = (() => { const p = String(d.today || '').split('-'); return p.length === 3 ? fmtMonthDay(+p[1], +p[2]) : ''; })();
       const dk = d.daykeeper || {}, hg = d.hangle;
       const dkLines = [];
-      if(dk.todayKept === true) dkLines.push(t('dk_today_kept', { date: md }));
+      if(dk.todayKept === true && dk.keeper){
+        dkLines.push(t('dk_today_keeper', { date: md, name: dk.keeper }));
+        if(dk.giftTo) dkLines.push(t('dk_today_gift', { name: dk.giftTo }));
+        if(dk.message) dkLines.push('“' + dk.message + '”');
+      }
+      else if(dk.todayKept === true) dkLines.push(t('dk_today_kept', { date: md }));
       else if(dk.todayCommon) dkLines.push(t('dk_today_common', { date: md }));
       else if(dk.todayKept === false) dkLines.push(t('dk_today_free', { date: md }));
       // 누적 숫자는 10 이상일 때만 (작은 숫자는 '비어 보이는' 느낌을 줘서 감춤)
