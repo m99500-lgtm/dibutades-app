@@ -1557,6 +1557,24 @@
     font-size:12px !important; line-height:1.25; text-align:right; }
   #userChip[hidden]{ display:none !important; }
   #themeToggle{ flex:0 0 auto; width:40px !important; }
+
+  /* 오늘의 소식: Hangle · Daykeeper 버튼과 카드 */
+  .news-tab .nt-logos{ display:flex; gap:4px; justify-content:center; }
+  .news-tab .nt-logos img{ width:22px; height:22px; border-radius:6px; display:block; }
+  .news-tab .nt-mini{ font-size:9.5px; color:var(--chalk-dim); white-space:nowrap; letter-spacing:-.2px; }
+  .news-tab[data-topic="apps"]{ background:var(--card-flat) !important; border-color:var(--line) !important; gap:3px; }
+  .news-tab.active[data-topic="apps"]{ background:rgba(var(--acc-rgb),0.12) !important; border-bottom-color:var(--spray-y) !important; }
+  .app-card{ border:1px solid var(--line); border-radius:14px; padding:12px; margin:8px 0 12px; background:var(--card-flat); }
+  .ac-head{ display:flex; gap:12px; align-items:flex-start; }
+  .ac-head img{ width:40px; height:40px; border-radius:10px; flex:none; }
+  .ac-head b{ font-size:15px; }
+  .ac-head p{ margin:2px 0 0; font-size:12.5px; line-height:1.5; color:var(--chalk-dim); }
+  .ac-today{ margin-top:10px; padding:8px 10px; border-radius:10px; background:rgba(var(--acc-rgb),0.07); font-size:13px; line-height:1.55; }
+  .ac-today span{ display:block; font-size:11px; font-weight:700; color:var(--spray-y); margin-bottom:2px; }
+  .ac-none{ color:var(--chalk-dim); }
+  .ac-go{ display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:10px; border-radius:12px;
+    border:1px solid var(--spray-y); color:var(--spray-y); text-decoration:none; font-size:13.5px; font-weight:700; }
+  .ac-go:active{ background:rgba(var(--acc-rgb),0.10); }
 </style>
 </head>
 <body>
@@ -1744,9 +1762,10 @@
           </div>
           <div class="news-tabs" role="tablist" data-i18n-aria="news_tabs_aria" id="newsTabs">
             <button type="button" class="news-tab" role="tab" aria-selected="false" data-topic="pi">
-              <span class="nt-name" data-i18n="nt_pi">Pi</span></button>
-            <button type="button" class="news-tab" role="tab" aria-selected="false" data-topic="crypto">
-              <span class="nt-name" data-i18n="nt_crypto">Crypto</span></button>
+              <span class="nt-name" data-i18n="nt_picrypto">Pi / Crypto</span></button>
+            <button type="button" class="news-tab" role="tab" aria-selected="false" data-topic="apps" aria-label="Hangle · Daykeeper">
+              <span class="nt-logos" aria-hidden="true"><img src="logo-hangle.png" alt="" width="22" height="22"><img src="logo-daykeeper.png" alt="" width="22" height="22"></span>
+              <span class="nt-mini">Hangle · Daykeeper</span></button>
             <button type="button" class="news-tab" role="tab" aria-selected="false" data-topic="history">
               <span class="nt-name" data-i18n="nt_history">On This Day</span></button>
             <button type="button" class="news-tab" role="tab" aria-selected="false" data-topic="meal">
@@ -3210,10 +3229,31 @@ function formatTime(ts){
     const d = store[topic];
     if(d === undefined){ body.innerHTML = `<div class="news-empty">${t('loading')}</div>`; return; }
     if(d === null){ body.innerHTML = `<div class="news-empty">${t('news_fail')}</div>`; return; }
+    const mix = x => !x ? [] : (LANG === 'ko' ? (x.news || []).concat(x.newsEn || []).sort((a, b) => (b.t || 0) - (a.t || 0)) : x.newsEn);
     if(topic === 'pi'){
-      // 가격은 화면 맨 아래 숫자 줄에서만 보여 줌
+      // 파이 / 암호화폐: 파이 소식 먼저, 그 아래 암호화폐 소식 (가격은 화면 맨 아래 숫자 줄에서)
       body.innerHTML =
-        `<div class="news-sub">${t('news_pi_sub')}</div>` + newsList(LANG === 'ko' ? (d.news || []).concat(d.newsEn || []).sort((a, b) => (b.t || 0) - (a.t || 0)) : d.newsEn, t('news_pi_empty'));
+        `<div class="news-sub">${t('news_pi_sub')}</div>` + (d.pi ? newsList(mix(d.pi), t('news_pi_empty')) : `<div class="news-empty">${t('news_fail')}</div>`) +
+        `<div class="news-sub">${t('news_crypto_sub')}</div>` + (d.crypto ? newsList(mix(d.crypto), t('news_crypto_empty')) : `<div class="news-empty">${t('news_fail')}</div>`);
+    }else if(topic === 'apps'){
+      // 같은 작가의 앱: 소개 · 링크 · 오늘의 한눈 요약
+      const num = n => Number(n || 0).toLocaleString(LANG);
+      const md = (() => { const p = String(d.today || '').split('-'); return p.length === 3 ? fmtMonthDay(+p[1], +p[2]) : ''; })();
+      const dk = d.daykeeper || {}, hg = d.hangle;
+      const dkLines = [];
+      if(dk.todayKept === true) dkLines.push(t('dk_today_kept', { date: md }));
+      else if(dk.todayCommon) dkLines.push(t('dk_today_common', { date: md }));
+      else if(dk.todayKept === false) dkLines.push(t('dk_today_free', { date: md }));
+      if(dk.daysKept != null) dkLines.push(t('dk_total', { days: num(dk.daysKept), keepers: num(dk.keepers) }));
+      const hgLines = hg ? [t('hg_total', { active: num(hg.activeProjects), workers: num(hg.workers), answers: num(hg.answers) })] : [];
+      const card = (cls, logo, name, intro, lines, url) =>
+        `<div class="app-card ${cls}"><div class="ac-head"><img src="${logo}" alt="" width="40" height="40"><div><b>${name}</b><p>${intro}</p></div></div>` +
+        `<div class="ac-today"><span>${t('apps_today', { date: md })}</span>${lines.length ? lines.map(l => `<div>${escapeHtml(l)}</div>`).join('') : `<div class="ac-none">${t('apps_nodata')}</div>`}</div>` +
+        `<a class="ac-go" href="${url}">${t('apps_open', { name })}</a></div>`;
+      body.innerHTML =
+        `<div class="news-sub">${t('apps_sub')}</div>` +
+        card('hg', 'logo-hangle.png', 'Hangle', t('hg_intro'), hgLines, 'https://app7186.pinet.com') +
+        card('dk', 'logo-daykeeper.png', 'Daykeeper', t('dk_intro'), dkLines, 'https://daykeeper0923.pinet.com');
     }else if(topic === 'crypto'){
       // 가격 순위는 빼고 소식만
       body.innerHTML =
@@ -3241,10 +3281,16 @@ function formatTime(ts){
   async function load(topic, force){
     if(store[topic] && !force){ render(topic); return; }
     if(!store[topic]) render(topic);
+    const get = async tp => { const r = await fetch(API_BASE + '/api/news?topic=' + tp); if(!r.ok) throw new Error(); return r.json(); };
     try{
-      const r = await fetch(API_BASE + '/api/news?topic=' + topic);
-      if(!r.ok) throw new Error();
-      store[topic] = await r.json();
+      if(topic === 'pi'){
+        // 파이 / 암호화폐: 두 소식을 함께 받아 한 화면에
+        const [pi, crypto] = await Promise.all([get('pi').catch(() => null), get('crypto').catch(() => null)]);
+        if(!pi && !crypto) throw new Error();
+        store.pi = { pi, crypto };
+      }else{
+        store[topic] = await get(topic);
+      }
     }catch(e){ if(!store[topic]) store[topic] = null; }
     if(current === topic && topic !== 'meal') render(topic);
   }
