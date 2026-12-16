@@ -7,6 +7,7 @@
  *  GET /api/news?topic=pi       → 파이 관련 최근 뉴스 (7일 안)
  *  GET /api/news?topic=crypto   → 암호화폐 최근 뉴스 (3일 안)
  *  GET /api/news?topic=history  → 역사 속 오늘 (한국시간 기준 날짜)
+ *  GET /api/news?topic=apps     → Daykeeper · Hangle 오늘의 한눈 요약 (두 앱의 공개 통계)
  *  GET/POST /api/meal           → 오늘 뭐 먹지? (오늘의 세계 밥상 + 세계 사람들의 한 끼)
  *
  * 오래된 소식이 새 소식처럼 섞이지 않도록, 뉴스는 기간(파이 7일, 암호화폐 3일)이
@@ -120,6 +121,43 @@ async function cryptoTopic(){
     googleNews('crypto OR bitcoin OR cryptocurrency', 3, 4, 'en').catch(() => [])
   ]);
   return { topic: 'crypto', news, newsEn };
+}
+
+// 같은 작가의 다른 앱: Daykeeper · Hangle — 그날의 한눈 요약 (공개 통계만 읽음)
+const DAYKEEPER_API = 'https://daykeeper-navy.vercel.app';
+const HANGLE_API = 'https://hangle-six.vercel.app';
+async function getJSON(url){
+  const ctrl = new AbortController(); const tm = setTimeout(() => ctrl.abort(), 8000);
+  try{
+    const r = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: ctrl.signal });
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  }finally{ clearTimeout(tm); }
+}
+async function appsTopic(){
+  const k = new Date(Date.now() + 9 * 3600 * 1000);
+  const today = k.toISOString().slice(0, 10);   // 한국시간 오늘
+  const [dkStats, dkDay, hg] = await Promise.all([
+    getJSON(DAYKEEPER_API + '/api/stats').catch(() => null),
+    getJSON(DAYKEEPER_API + '/api/day/' + today).catch(() => null),
+    getJSON(HANGLE_API + '/api/stats').catch(() => null)
+  ]);
+  if(!dkStats && !dkDay && !hg) throw new Error('apps unavailable');
+  return {
+    topic: 'apps', today,
+    daykeeper: {
+      daysKept: dkStats ? Number(dkStats.daysKept || 0) : null,
+      keepers: dkStats ? Number(dkStats.keepers || 0) : null,
+      todayKept: dkDay ? Boolean(dkDay.kept) : null,
+      todayCommon: dkDay && dkDay.common ? true : false
+    },
+    hangle: hg ? {
+      activeProjects: Number(hg.activeProjects || 0),
+      workers: Number(hg.workers || 0),
+      answers: Number(hg.answers || 0),
+      doneItems: Number(hg.doneItems || 0)
+    } : null
+  };
 }
 
 function kstMonthDay(){
@@ -1025,7 +1063,7 @@ module.exports = function mountNews(app){
   mountScam(app);
   app.get('/api/news', async (req, res) => {
     const topic = String(req.query.topic || 'pi');
-    const fn = { pi: piTopic, crypto: cryptoTopic, history: historyTopic }[topic];
+    const fn = { pi: piTopic, crypto: cryptoTopic, history: historyTopic, apps: appsTopic }[topic];
     if(!fn) return res.status(400).json({ error: 'unknown_topic' });
     try{
       const key = topic === 'history' ? 'history:' + JSON.stringify(kstMonthDay()) : topic;
