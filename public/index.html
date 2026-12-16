@@ -1546,6 +1546,17 @@
   .wall-more{ display:block; width:100%; min-height:48px; margin:6px 0 4px; border-radius:12px; border:1px solid var(--spray-y);
     background:transparent; color:var(--spray-y); font-family:inherit; font-size:14px; font-weight:700; cursor:pointer; }
   .wall-more:active{ background:rgba(var(--acc-rgb),0.10); }
+
+  /* 헤더 오른쪽 아이디: 화면 밖으로 나가지 않게 (글자를 키운 폰에서도) */
+  .hdr-row{ min-width:0; }
+  .hdr-title{ flex:1 1 auto !important; min-width:0 !important; }
+  .hdr-title p{ overflow-wrap:anywhere; }
+  #whoami{ flex:0 1 auto !important; min-width:0 !important; max-width:42vw; }
+  #userChip{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; max-width:100% !important;
+    white-space:normal !important; overflow-wrap:anywhere; word-break:break-all; text-overflow:clip;
+    font-size:12px !important; line-height:1.25; text-align:right; }
+  #userChip[hidden]{ display:none !important; }
+  #themeToggle{ flex:0 0 auto; width:40px !important; }
 </style>
 </head>
 <body>
@@ -2875,19 +2886,19 @@ function renderWallItems(){
       <div class="meta"><span>@${escapeHtml(item.author||t('anon'))}</span><span>${formatTime(item.createdAt)}<span class="vw">${item.views ? ' · ' + t('views', { n: item.views }) : ''}</span></span></div>
       <div class="msg">${escapeHtml(item.message)}</div>
       <div class="reaction-row">${reactionButtonsHtml}</div>
-      ${pollIsAdmin && item.id ? '<button type="button" class="g-del" aria-label="Delete">🗑 Delete</button>' : ''}
+      ${pollIsAdmin && item.id ? `<button type="button" class="g-del">🗑 ${t('g_del')}</button>` : ''}
     `;
     const delBtn = card.querySelector('.g-del');
     if(delBtn) delBtn.addEventListener('click', async (e)=>{
       e.stopPropagation();
-      if(delBtn.dataset.armed !== '1'){ delBtn.dataset.armed = '1'; delBtn.textContent = '🗑 Tap again to delete'; return; }
+      if(delBtn.dataset.armed !== '1'){ delBtn.dataset.armed = '1'; delBtn.textContent = '🗑 ' + t('g_del_confirm'); return; }
       delBtn.disabled = true;
       try{
         const r = await fetch(API_BASE + '/api/graffiti/' + encodeURIComponent(item.id) + '/delete', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ accessToken: currentUser && currentUser.accessToken }) });
         if(!r.ok) throw new Error(r.status);
         wallItemsCache = wallItemsCache.filter(x => x.id !== item.id);
         renderWallItems();
-      }catch(err){ delBtn.disabled = false; delBtn.textContent = '🗑 Failed · try again'; delBtn.dataset.armed = ''; }
+      }catch(err){ delBtn.disabled = false; delBtn.textContent = '🗑 ' + t('g_del_fail'); delBtn.dataset.armed = ''; }
     });
     if(item.id){
       card.addEventListener('click', ()=> bumpView(item.id, card), { once:true });
