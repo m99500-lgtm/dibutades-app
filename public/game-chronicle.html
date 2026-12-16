@@ -14,7 +14,7 @@
   /* Layout: badge bar / 7×7 board — a 40-square spiral path around a 3×3 Secret Room bingo in the centre / two dice. Single dark night-chalkboard theme. */
   :root{
     --night:#16151c; --board:#25232e; --cell:#2f2c3a; --line:#3d3a4a;
-    --chalk:#f1ece2; --dim:#a49db3; --pi:#ffc93c;
+    --chalk:#f1ece2; --dim:#a49db3; --pi:var(--acc);
     --hist:#8b7bff; --scam:#ff5f7a; --mine:#4fd1a5; --luck:#53b8ff; --bad:#9aa3b5; --trap:#ff9a3c; --exch:#e879f9; --home:#ff3b3b;
     --f-title:"Bungee","Inter",system-ui,sans-serif;
     --f-year:"Fraunces",Georgia,serif;
@@ -40,7 +40,7 @@
   .c.hist{border-top:3px solid var(--hist)} .c.scam{border-top:3px solid var(--scam)} .c.mine{border-top:3px solid var(--mine)}
   .c.luck{border-top:3px solid var(--luck)} .c.bad{border-top:3px solid var(--bad);background:#2a2a33} .c.trap{border-top:3px solid var(--trap)}
   .c.exch{border-top:3px solid var(--exch)} .c.home{border-top:3px solid var(--home);background:#3a2026}
-  .c.start,.c.goal{background:#3a3220;border-color:var(--pi)}
+  .c.start,.c.goal{background:var(--hl);border-color:var(--pi)}
   .c.here{box-shadow:0 0 0 2px var(--pi) inset}
   .bwrap{position:relative}
   .walker{position:absolute;left:0;top:0;width:30px;height:34px;pointer-events:none;z-index:5;transition:transform .28s ease-in-out,opacity .22s;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
@@ -59,9 +59,9 @@
   .tok{position:absolute;right:1px;bottom:0;font-size:13px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7))}
   /* centre secret room */
   .room{grid-column:3 / span 3;grid-row:3 / span 3;border-radius:12px;background:#171620;border:1px dashed #5a5470;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:4px;position:relative}
-  .room.open{border:1px solid var(--pi);box-shadow:0 0 18px rgba(255,201,60,.25)}
+  .room.open{border:1px solid var(--pi);box-shadow:0 0 18px rgba(var(--acc-rgb),.25)}
   .bc{border-radius:7px;border:1px solid var(--line);background:#24222d;color:var(--dim);font-family:var(--f-title);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:default;min-height:0;aspect-ratio:1}
-  .room.open .bc{background:#353142;color:var(--chalk);cursor:pointer}
+  .room.open .bc{background:var(--btn);color:var(--chalk);cursor:pointer}
   .room .bc.ok{background:#1f4a3c;border-color:var(--mine);color:var(--chalk)}
   .room .bc.no{background:#4a1f29;border-color:var(--scam);color:var(--chalk)}
   .room .bc.line{box-shadow:0 0 0 2px var(--pi) inset}
@@ -74,13 +74,13 @@
   .die{width:54px;height:54px;border-radius:14px;background:var(--chalk);color:#1b1a22;font-size:28px;display:flex;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums}
   .die.roll{animation:shake .5s}
   @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}50%{transform:rotate(12deg)}75%{transform:rotate(-6deg)}}
-  .go{min-height:54px;border:none;border-radius:16px;background:var(--pi);color:#2a1f02;font-family:var(--f-title);font-size:15px;cursor:pointer;padding:0 10px}
+  .go{min-height:54px;border:none;border-radius:16px;background:var(--pi);color:#ffffff;font-family:var(--f-title);font-size:15px;cursor:pointer;padding:0 10px}
   .go:disabled{opacity:.45;cursor:default}
   .go:focus-visible,.btn:focus-visible,.bc:focus-visible,.c:focus-visible{outline:2px solid var(--chalk);outline-offset:1px}
   .log{font-size:12.5px;color:var(--dim);min-height:1.4em;line-height:1.5}
   .note{font-size:11px;color:var(--dim);line-height:1.5;border-top:1px dashed var(--line);padding-top:10px;margin:0}
   /* cards */
-  .sheet{position:fixed;inset:0;z-index:10;background:rgba(10,9,14,.74);display:flex;align-items:flex-end;justify-content:center;padding:0 max(12px, env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
+  .sheet{position:fixed;inset:0;z-index:10;background:var(--sheetbg);display:flex;align-items:flex-end;justify-content:center;padding:0 max(12px, env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
   .sheet[hidden]{display:none!important}
   .card{width:100%;max-width:460px;max-height:calc(100% - 24px);overflow-y:auto;border-radius:20px;background:#2a2734;border:1px solid var(--line);padding:18px 18px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;animation:up .25s ease-out}
   @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
@@ -90,10 +90,10 @@
   .card p{margin:0;font-size:14px;line-height:1.6;color:#ddd6ea}
   .eff{font-size:13px;font-weight:700;color:var(--pi)}
   .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:#353142;color:var(--chalk);font-family:var(--f-body);font-size:15px;font-weight:700;cursor:pointer}
+  .btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--btn);color:var(--chalk);font-family:var(--f-body);font-size:15px;font-weight:700;cursor:pointer}
   .btn.scamb{border-color:rgba(255,95,122,.65)} .btn.safeb{border-color:rgba(79,209,165,.65)}
   .btn.share{background:transparent;border-style:dashed}
-  .btn.main{background:var(--pi);color:#2a1f02;border-color:var(--pi)}
+  .btn.main{background:var(--pi);color:#ffffff;border-color:var(--pi)}
   .big{font-family:var(--f-title);font-size:22px;line-height:1.25}
   .badge-ic{width:22px;height:22px;vertical-align:-5px;margin-right:4px}
   .badges-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 0}
@@ -103,9 +103,36 @@
   @keyframes pop{0%{transform:scale(.3) rotate(-20deg);opacity:0}70%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:none}}
   .files-left{font-size:12px;color:var(--pi);font-weight:700}
   @media (prefers-reduced-motion:reduce){ .die.roll,.card,.badges-row svg.pop{animation:none} }
+
+  /* ---------- 2026-12 색 정리: 메인과 같은 A 회벽(기본) · B 밤 — 주인공 색은 로고 보라, 노랑 없음 ---------- */
+  :root{ --acc:#8E6BD6; --acc-rgb:142,107,214; --hl:#2E2545; --sheetbg:rgba(10,9,14,.74);
+    --night:#17141F; --board:#231D30; --cell:#2C2540; --line:rgba(237,232,242,.14); --chalk:#EDE8F2; --dim:#B3AAC2; --btn:#2C2540; --well:#1D1828; }
+  body.light-theme{ color-scheme:light; --acc:#5B3A9A; --acc-rgb:91,58,154; --hl:#EEE7F8; --sheetbg:rgba(43,39,48,.45);
+    --night:#F4F1EC; --board:#FFFFFF; --cell:#F4F1EC; --line:rgba(43,39,48,.14); --chalk:#2B2730; --dim:#6E6876; --btn:#F4F1EC; --well:#ECE8E1; }
+  body{ background:var(--night) !important; color:var(--chalk); }
+  .appback{ border-color:var(--line) !important; }
+  body.light-theme .board, body.light-theme .ring, body.light-theme .panel, body.light-theme .card{ box-shadow:0 1px 3px rgba(43,39,48,.08); }
+
+  body.light-theme{ --pi:var(--acc); --gold:var(--acc); }
+  body.light-theme .die{ background:#FFFFFF; color:#2B2730; border:1px solid rgba(43,39,48,.18); }
+  body.light-theme .card{ background:#FFFFFF; }
+  body.light-theme .btn{ color:var(--chalk); }
+  body.light-theme .btn.main, body.light-theme .go, body.light-theme .go-btn{ color:#FFFFFF; }
+
+  body.light-theme .room{ background:#ECE8E1; border-color:rgba(43,39,48,.25); }
+  body.light-theme .bc{ background:#FFFFFF; }
+  body.light-theme .room.open .bc{ background:#FFFFFF; }
+  body.light-theme .room .bc.ok{ background:#DDF3E9; }
+  body.light-theme .c.bad{ background:#E7E4EC; }
+  body.light-theme .c.home{ background:#FBE3E3; }
+  body.light-theme .card p{ color:#4A4552; }
+  body.light-theme .card h3, body.light-theme .card h2{ color:var(--chalk); }
 </style>
 </head>
 <body>
+<script>/* 메인 화면에서 고른 색(🌙)을 따라가요 — 기본은 A안(회벽) */
+(function(){ var v=null; try{ v=localStorage.getItem('dbtTheme'); }catch(e){}
+  if(v!=='dark'){ document.body.classList.add('light-theme'); document.documentElement.style.colorScheme='light'; } })();</script>
 
 <div class="wrap">
   <a class="appback" id="appBack" href="/#games">← Back to games</a>
