@@ -149,7 +149,11 @@ async function appsTopic(){
       daysKept: dkStats ? Number(dkStats.daysKept || 0) : null,
       keepers: dkStats ? Number(dkStats.keepers || 0) : null,
       todayKept: dkDay ? Boolean(dkDay.kept) : null,
-      todayCommon: dkDay && dkDay.common ? true : false
+      todayCommon: dkDay && dkDay.common ? true : false,
+      // 오늘의 지킴이 (Daykeeper 공개 정보: 이름 · 선물받는 분 · 한마디, 타임캡슐은 열리기 전엔 빈칸)
+      keeper: dkDay && dkDay.day ? String(dkDay.day.username || '').slice(0, 40) : '',
+      giftTo: dkDay && dkDay.day ? String(dkDay.day.giftTo || '').slice(0, 40) : '',
+      message: dkDay && dkDay.day && !dkDay.day.locked ? String(dkDay.day.message || '').slice(0, 80) : ''
     },
     hangle: hg ? {
       activeProjects: Number(hg.activeProjects || 0),
