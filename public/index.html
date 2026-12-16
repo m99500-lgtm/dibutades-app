@@ -3272,7 +3272,7 @@ function formatTime(ts){
         `<div class="news-sub">${t('news_pi_sub')}</div>` + (d.pi ? newsList(mix(d.pi), t('news_pi_empty')) : `<div class="news-empty">${t('news_fail')}</div>`) +
         `<div class="news-sub">${t('news_crypto_sub')}</div>` + (d.crypto ? newsList(mix(d.crypto), t('news_crypto_empty')) : `<div class="news-empty">${t('news_fail')}</div>`);
     }else if(topic === 'apps'){
-      // 같은 작가의 앱: 소개 · 링크 · 오늘의 한눈 요약
+      // 한 가족 앱: 소개 · 링크 · 오늘의 한눈 요약
       const num = n => Number(n || 0).toLocaleString(LANG);
       const md = (() => { const p = String(d.today || '').split('-'); return p.length === 3 ? fmtMonthDay(+p[1], +p[2]) : ''; })();
       const dk = d.daykeeper || {}, hg = d.hangle;
