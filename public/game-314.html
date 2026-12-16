@@ -14,7 +14,7 @@
   /* Layout: header / 7×7 hourglass board — outline path (top row, both diagonals, bottom row) walked as a figure-8, 8 chance cards inside the two bulbs, SUM panel on the left of the glass and TO 314 on the right / circular 1–314 wheel + SPIN. Night desert theme. */
   :root{
     --night:#16151c; --board:#211f2a; --cell:#2d2a38; --line:#3e3a4c;
-    --chalk:#f3eee6; --dim:#a8a1b6; --sand:#e8b86a; --gold:#ffc93c; --plus:#4fd1a5; --minus:#ff6b7f; --cen:#5fe3ff;
+    --chalk:#f3eee6; --dim:#a8a1b6; --sand:#e8b86a; --gold:var(--acc); --plus:#4fd1a5; --minus:#ff6b7f; --cen:#5fe3ff;
     --f-title:"Bungee","Inter",system-ui,sans-serif; --f-year:"Fraunces",Georgia,serif; --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
     color-scheme:dark;
   }
@@ -33,24 +33,24 @@
   .sand{position:absolute;left:0;right:0;background:linear-gradient(180deg,#f0c77d,#c9934a);opacity:.4;transition:height .4s ease}
   .sand.t{bottom:53%} .sand.b{bottom:0}
   .board{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(7,auto);gap:4px}
-  .c{position:relative;aspect-ratio:1;border-radius:9px;background:rgba(45,42,56,.94);border:1px solid var(--line);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;color:var(--chalk);font-family:inherit;padding:0}
+  .c{position:relative;aspect-ratio:1;border-radius:9px;background:var(--cell);border:1px solid var(--line);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;color:var(--chalk);font-family:inherit;padding:0}
   .c .v{font-family:var(--f-title);font-size:14px;line-height:1}
   .c .s{font-size:6.5px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase;margin-top:2px}
-  .c.got{background:#3a3220;border-color:var(--gold)}
+  .c.got{background:var(--hl);border-color:var(--gold)}
   .c.got .v{color:var(--gold)}
-  .c.home{background:#3a3220;border-color:var(--gold)}
+  .c.home{background:var(--hl);border-color:var(--gold)}
   .c.mid{background:#1c3640;border-color:var(--cen)}
   .c.mid .v{font-size:16px}
   .c.here{box-shadow:0 0 0 2px var(--gold) inset}
-  .k{aspect-ratio:1;border-radius:9px;border:1px dashed #6a6280;background:rgba(33,31,42,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-title);font-size:13px;color:var(--dim);cursor:default;padding:0;min-width:0}
+  .k{aspect-ratio:1;border-radius:9px;border:1px dashed #6a6280;background:var(--board);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-title);font-size:13px;color:var(--dim);cursor:default;padding:0;min-width:0}
   .k .s{font-family:var(--f-body);font-size:6.5px;letter-spacing:.06em;margin-top:2px}
   .k.on{cursor:pointer;border-style:solid;background:#302c40}
   .k.on{color:var(--gold);border-color:var(--gold)} .k.used.p{color:var(--plus)} .k.used.m{color:var(--minus)}
   .btn.plus{border-color:var(--plus);color:var(--plus)} .btn.minus{border-color:var(--minus);color:var(--minus)}
   .k.on{animation:glow 1.4s ease-in-out infinite alternate}
-  @keyframes glow{from{box-shadow:0 0 0 rgba(255,201,60,0)}to{box-shadow:0 0 10px rgba(255,201,60,.35)}}
+  @keyframes glow{from{box-shadow:0 0 0 rgba(var(--acc-rgb),0)}to{box-shadow:0 0 10px rgba(var(--acc-rgb),.35)}}
   .k.used{opacity:.25;text-decoration:line-through}
-  .side{grid-row:3 / span 3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;border-radius:12px;background:rgba(22,21,28,.6);padding:4px}
+  .side{grid-row:3 / span 3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;border-radius:12px;background:var(--well);padding:4px}
   .side span{font-size:9.5px;letter-spacing:.08em;color:var(--dim);text-transform:uppercase}
   .side b{font-family:var(--f-title);font-weight:400;font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
   .side small{font-size:9.5px;color:var(--dim)}
@@ -78,13 +78,13 @@
   .wheel .hub b{font-family:var(--f-title);font-weight:400;font-size:18px;line-height:1;color:var(--chalk)}
   .wheel .hub small{font-size:9px;color:var(--gold);margin-top:2px}
   .act{display:flex;flex-direction:column;gap:8px}
-  .go-btn{min-height:54px;border:none;border-radius:16px;background:var(--gold);color:#2a1f02;font-family:var(--f-title);font-size:15px;cursor:pointer;padding:0 10px}
+  .go-btn{min-height:54px;border:none;border-radius:16px;background:var(--gold);color:#ffffff;font-family:var(--f-title);font-size:15px;cursor:pointer;padding:0 10px}
   .go-btn:disabled{opacity:.45;cursor:default}
   .go-btn.fin{background:var(--plus)}
   .go-btn:focus-visible,.btn:focus-visible,.k:focus-visible,.c:focus-visible{outline:2px solid var(--chalk);outline-offset:1px}
   .log{font-size:12.5px;color:var(--dim);line-height:1.5;min-height:3em}
   .note{font-size:11px;color:var(--dim);line-height:1.5;border-top:1px dashed var(--line);padding-top:10px;margin:0}
-  .sheet{position:fixed;inset:0;z-index:10;background:rgba(10,9,14,.74);display:flex;align-items:flex-end;justify-content:center;padding:0 max(12px, env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
+  .sheet{position:fixed;inset:0;z-index:10;background:var(--sheetbg);display:flex;align-items:flex-end;justify-content:center;padding:0 max(12px, env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
   .sheet[hidden]{display:none!important}
   .card{width:100%;max-width:460px;max-height:calc(100% - 24px);overflow-y:auto;border-radius:20px;background:#28253a;border:1px solid var(--line);padding:18px 18px 16px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;animation:up .25s ease-out}
   @keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
@@ -97,7 +97,7 @@
   .btn.num{font-family:var(--f-title);font-weight:400;font-size:22px;min-height:64px;border-color:var(--cen);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
   .btn.num small{font-family:var(--f-body);font-size:11px;color:var(--dim)}
   .btn.share{background:transparent;border-style:dashed}
-  .btn.main{background:var(--gold);color:#2a1f02;border-color:var(--gold)}
+  .btn.main{background:var(--gold);color:#ffffff;border-color:var(--gold)}
   .big{font-family:var(--f-title);font-size:22px;line-height:1.25}
   .badges-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:6px 0}
   .badges-row svg{width:90px;height:90px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
@@ -105,9 +105,33 @@
   .badges-row svg.pop{animation:pop .5s ease-out both}
   @keyframes pop{0%{transform:scale(.3) rotate(-20deg);opacity:0}70%{transform:scale(1.12) rotate(4deg);opacity:1}100%{transform:none}}
   @media (prefers-reduced-motion:reduce){.walker,.wheel .disc,.sand{transition:none}.walker.walking .legL,.walker.walking .legR,.walker.walking .body,.walker.cheer .body,.card,.badges-row svg.pop,.k.on{animation:none}}
+
+  /* ---------- 2026-12 색 정리: 메인과 같은 A 회벽(기본) · B 밤 — 주인공 색은 로고 보라, 노랑 없음 ---------- */
+  :root{ --acc:#8E6BD6; --acc-rgb:142,107,214; --hl:#2E2545; --sheetbg:rgba(10,9,14,.74);
+    --night:#17141F; --board:#231D30; --cell:#2C2540; --line:rgba(237,232,242,.14); --chalk:#EDE8F2; --dim:#B3AAC2; --btn:#2C2540; --well:#1D1828; }
+  body.light-theme{ color-scheme:light; --acc:#5B3A9A; --acc-rgb:91,58,154; --hl:#EEE7F8; --sheetbg:rgba(43,39,48,.45);
+    --night:#F4F1EC; --board:#FFFFFF; --cell:#F4F1EC; --line:rgba(43,39,48,.14); --chalk:#2B2730; --dim:#6E6876; --btn:#F4F1EC; --well:#ECE8E1; }
+  body{ background:var(--night) !important; color:var(--chalk); }
+  .appback{ border-color:var(--line) !important; }
+  body.light-theme .board, body.light-theme .ring, body.light-theme .panel, body.light-theme .card{ box-shadow:0 1px 3px rgba(43,39,48,.08); }
+
+  body.light-theme{ --pi:var(--acc); --gold:var(--acc); }
+  body.light-theme .die{ background:#FFFFFF; color:#2B2730; border:1px solid rgba(43,39,48,.18); }
+  body.light-theme .card{ background:#FFFFFF; }
+  body.light-theme .btn{ color:var(--chalk); }
+  body.light-theme .btn.main, body.light-theme .go, body.light-theme .go-btn{ color:#FFFFFF; }
+
+  body.light-theme .c.mid{ background:#E2F3F7; }
+  body.light-theme .k{ border-color:rgba(43,39,48,.3); }
+  body.light-theme .k.on{ background:#EEE7F8; }
+  body.light-theme .card p{ color:#4A4552; }
+  body.light-theme .card h3, body.light-theme .card h2{ color:var(--chalk); }
 </style>
 </head>
 <body>
+<script>/* 메인 화면에서 고른 색(🌙)을 따라가요 — 기본은 A안(회벽) */
+(function(){ var v=null; try{ v=localStorage.getItem('dbtTheme'); }catch(e){}
+  if(v!=='dark'){ document.body.classList.add('light-theme'); document.documentElement.style.colorScheme='light'; } })();</script>
 
 <div class="wrap">
   <a class="appback" id="appBack" href="/#games">← Back to games</a>
