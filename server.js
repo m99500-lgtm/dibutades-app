@@ -848,8 +848,11 @@ app.post('/api/graffiti/:id/view', async (req, res) => {
 app.get('/api/graffiti/top', async (req, res) => {
   try{
     const data = await loadData();
+    // 1인 1자리: 한 사람은 가장 많이 본 낙서 하나만 TOP5에 올라감
+    const seen = new Set();
     const top = [...data.graffiti]
       .sort((a, b) => (b.views || 0) - (a.views || 0))
+      .filter(g => { const who = g.author || ''; if(seen.has(who)) return false; seen.add(who); return true; })
       .slice(0, 5)
       .map(g => ({ id: g.id, author: g.author, views: g.views || 0 }));
     res.json(top);
