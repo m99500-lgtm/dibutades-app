@@ -1576,6 +1576,12 @@
   .ac-go{ display:flex; align-items:center; justify-content:center; min-height:44px; margin-top:10px; border-radius:12px;
     border:1px solid var(--spray-y); color:var(--spray-y); text-decoration:none; font-size:13.5px; font-weight:700; }
   .ac-go:active{ background:rgba(var(--acc-rgb),0.10); }
+
+  .poll-dk{ display:block; margin-top:10px; padding:10px 12px; border-radius:12px; border:1px dashed rgba(var(--acc-rgb),0.45);
+    background:rgba(var(--acc-rgb),0.06); color:var(--spray-y); font-size:13px; font-weight:700; line-height:1.45; text-decoration:none; }
+  .poll-dk[hidden]{ display:none; }
+  .poll-dk:active{ background:rgba(var(--acc-rgb),0.12); }
+  .nt-logos img[hidden]{ display:none !important; }
 </style>
 </head>
 <body>
@@ -1699,6 +1705,7 @@
             <div class="poll-invite" id="pollInvite" hidden></div>
             <div class="poll-opts" id="pollOpts"></div>
             <div class="poll-foot" id="pollFoot"></div>
+            <a class="poll-dk" id="pollDk" href="https://daykeeper0923.pinet.com" hidden></a>
             <!-- Admin only (checked again on the server) -->
             <div class="poll-admin" id="pollAdmin" hidden>
               <button type="button" class="poll-admin-toggle" id="pollAdminToggle" aria-expanded="false" data-i18n="poll_admin_toggle">🎤 Change today's vote</button>
@@ -2198,6 +2205,29 @@ function renderPoll(){
     : `${total ? soFar + ' · ' : ''}${t('poll_pre')}${loginTip}`;
   document.querySelectorAll('#pollOpts .poll-opt').forEach(b => b.addEventListener('click', () => votePoll(Number(b.dataset.i))));
   if(typeof syncPollAdmin === 'function') syncPollAdmin();
+  showPollDaykeeper(voted);
+}
+// 투표한 뒤 한 줄: 오늘 날짜의 지킴이 되기 → Daykeeper (오늘 날짜 상태에 맞춰 문장이 바뀜)
+let appsSummaryP = null;
+function getAppsSummary(){
+  if(!appsSummaryP) appsSummaryP = fetch(API_BASE + '/api/news?topic=apps').then(r => r.ok ? r.json() : null).catch(() => null);
+  return appsSummaryP;
+}
+function todayMdLabel(iso){
+  const p = String(iso || '').split('-');
+  if(p.length === 3) return fmtMonthDay(+p[1], +p[2]);
+  const k = new Date(Date.now() + 9 * 3600 * 1000);
+  return fmtMonthDay(k.getUTCMonth() + 1, k.getUTCDate());
+}
+async function showPollDaykeeper(voted){
+  const el = document.getElementById('pollDk'); if(!el) return;
+  if(!voted){ el.hidden = true; return; }
+  el.textContent = t('vote_dk_generic') + ' →'; el.hidden = false;
+  const d = await getAppsSummary();
+  const dk = d && d.daykeeper; if(!dk) return;
+  const md = todayMdLabel(d.today);
+  const key = dk.todayCommon ? 'vote_dk_common' : (dk.todayKept === false ? 'vote_dk_free' : (dk.todayKept === true ? 'vote_dk_kept' : 'vote_dk_generic'));
+  el.textContent = t(key, { date: md }) + ' →';
 }
 function openWriteArea(focus){
   const a = document.getElementById('writeArea'), b = document.getElementById('writeOpen');
@@ -3212,7 +3242,8 @@ function formatTime(ts){
 
   const body = document.getElementById('newsBody');
   if(!body) return;
-  { const a = document.getElementById('ntLogoHg'), b = document.getElementById('ntLogoDk'); if(a) a.src = LOGO_HANGLE; if(b) b.src = LOGO_DAYKEEPER; }
+  { const a = document.getElementById('ntLogoHg'), b = document.getElementById('ntLogoDk'); if(a){ a.src = LOGO_HANGLE; a.hidden = LANG !== 'ko'; } if(b) b.src = LOGO_DAYKEEPER;
+    const tb = document.querySelector('.news-tab[data-topic="apps"]'); if(tb) tb.setAttribute('aria-label', LANG === 'ko' ? 'Hangle · Daykeeper' : 'Daykeeper'); }
   const store = {};
   let current = 'pi';
   function ago(ts){ return fmtAgo(ts); }
@@ -3249,15 +3280,24 @@ function formatTime(ts){
       if(dk.todayKept === true) dkLines.push(t('dk_today_kept', { date: md }));
       else if(dk.todayCommon) dkLines.push(t('dk_today_common', { date: md }));
       else if(dk.todayKept === false) dkLines.push(t('dk_today_free', { date: md }));
-      if(dk.daysKept != null) dkLines.push(t('dk_total', { days: num(dk.daysKept), keepers: num(dk.keepers) }));
-      const hgLines = hg ? [t('hg_total', { active: num(hg.activeProjects), workers: num(hg.workers), answers: num(hg.answers) })] : [];
+      // 누적 숫자는 10 이상일 때만 (작은 숫자는 '비어 보이는' 느낌을 줘서 감춤)
+      const BIG = 10;
+      if(dk.daysKept != null && dk.daysKept >= BIG) dkLines.push(t('dk_total', { days: num(dk.daysKept), keepers: num(dk.keepers) }));
+      const hgParts = !hg ? [] : [
+        hg.activeProjects >= BIG ? t('hg_part_active', { n: num(hg.activeProjects) }) : '',
+        hg.workers >= BIG ? t('hg_part_workers', { n: num(hg.workers) }) : '',
+        hg.answers >= BIG ? t('hg_part_answers', { n: num(hg.answers) }) : ''
+      ].filter(Boolean);
+      const hgLines = hg ? (hgParts.length ? [hgParts.join(' · ')] : [t('hg_invite')]) : [];
       const card = (cls, logo, name, intro, lines, url) =>
         `<div class="app-card ${cls}"><div class="ac-head"><img src="${logo}" alt="" width="40" height="40"><div><b>${name}</b><p>${intro}</p></div></div>` +
         `<div class="ac-today"><span>${t('apps_today', { date: md })}</span>${lines.length ? lines.map(l => `<div>${escapeHtml(l)}</div>`).join('') : `<div class="ac-none">${t('apps_nodata')}</div>`}</div>` +
         `<a class="ac-go" href="${url}">${t('apps_open', { name })}</a></div>`;
+      // Hangle은 한국어 앱이라 한국어 화면에서만 보여 줌
+      const showHg = LANG === 'ko';
       body.innerHTML =
-        `<div class="news-sub">${t('apps_sub')}</div>` +
-        card('hg', LOGO_HANGLE, 'Hangle', t('hg_intro'), hgLines, 'https://app7186.pinet.com') +
+        `<div class="news-sub">${t(showHg ? 'apps_sub' : 'apps_sub_one')}</div>` +
+        (showHg ? card('hg', LOGO_HANGLE, 'Hangle', t('hg_intro'), hgLines, 'https://app7186.pinet.com') : '') +
         card('dk', LOGO_DAYKEEPER, 'Daykeeper', t('dk_intro'), dkLines, 'https://daykeeper0923.pinet.com');
     }else if(topic === 'crypto'){
       // 가격 순위는 빼고 소식만
@@ -3595,7 +3635,7 @@ function sensitiveKind(text){
           `<div class="quiz-stat">${t('quiz_tomorrow')}</div>` +
           `</div>`;
       }
-      html += `<a class="quiz-hangle" href="https://app7186.pinet.com">${t('quiz_hangle')} →</a>`;
+      if(LANG === 'ko') html += `<a class="quiz-hangle" href="https://app7186.pinet.com">${t('quiz_hangle')} →</a>`;
       box.innerHTML = html;
       box.querySelectorAll('.quiz-btn').forEach(b => b.addEventListener('click', () => answer(b.dataset.c)));
       const more = box.querySelector('.quiz-more'); if(more) more.addEventListener('click', () => { if(typeof showScamPage === 'function') showScamPage(); });
