@@ -128,6 +128,69 @@
   body.light-theme .card p{ color:#4A4552; }
   body.light-theme .card h3, body.light-theme .card h2{ color:var(--chalk); }
 </style>
+<script>
+/* ---------- 효과음 (모두 화면 안에서 직접 만든 소리 · 저작권 없음 · 🔊 버튼으로 끄고 켜기) ---------- */
+window.SFX = (function(){
+  let ctx = null, on = true;
+  try{ on = localStorage.getItem('dbtSound') !== '0'; }catch(e){}
+  function ac(){
+    if(!on) return null;
+    try{
+      if(!ctx){ const A = window.AudioContext || window.webkitAudioContext; if(!A) return null; ctx = new A(); }
+      if(ctx.state === 'suspended') ctx.resume();
+      return ctx;
+    }catch(e){ return null; }
+  }
+  function tone(f, t0, dur, type, vol, f2){
+    const c = ac(); if(!c) return;
+    const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + (t0 || 0);
+    o.type = type || 'sine'; o.frequency.setValueAtTime(f, t);
+    if(f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+  }
+  function noise(t0, dur, vol, freq, q){
+    const c = ac(); if(!c) return;
+    const n = Math.max(1, Math.floor(c.sampleRate * dur)), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + (t0 || 0);
+    s.buffer = b; f.type = 'bandpass'; f.frequency.value = freq || 1800; f.Q.value = q || 0.8; g.gain.value = vol || 0.2;
+    s.connect(f).connect(g).connect(c.destination); s.start(t);
+  }
+  const api = {
+    get on(){ return on; },
+    set(v){ on = !!v; try{ localStorage.setItem('dbtSound', on ? '1' : '0'); }catch(e){} if(on) api.tap(); },
+    tap(){ tone(880, 0, 0.05, 'triangle', 0.07); },
+    pick(){ tone(660, 0, 0.07, 'triangle', 0.12); tone(990, 0.05, 0.08, 'triangle', 0.1); },
+    roll(){ for(let i = 0; i < 6; i++) noise(i * 0.07, 0.05, 0.22, 900 + Math.random() * 1400, 1.2); tone(220, 0.42, 0.06, 'square', 0.05); },
+    step(dir){ tone(dir < 0 ? 330 : 520, 0, 0.06, 'sine', 0.12, dir < 0 ? 280 : 600); },
+    card(){ noise(0, 0.16, 0.12, 2600, 0.6); tone(740, 0.04, 0.1, 'sine', 0.06); },
+    good(){ [523, 659, 784].forEach((f, i) => tone(f, i * 0.08, 0.22, 'triangle', 0.14)); },
+    bad(){ tone(392, 0, 0.18, 'sine', 0.14, 330); tone(311, 0.16, 0.28, 'sine', 0.12, 247); },
+    coin(){ tone(988, 0, 0.08, 'square', 0.06); tone(1319, 0.07, 0.25, 'square', 0.06); },
+    shutter(){ noise(0, 0.05, 0.35, 3200, 0.7); tone(1200, 0, 0.03, 'square', 0.05); noise(0.07, 0.04, 0.2, 2200, 0.7); },
+    warp(){ tone(220, 0, 0.7, 'sine', 0.12, 880); tone(330, 0.1, 0.7, 'triangle', 0.06, 1320); },
+    spin(ms){ const c = ac(); if(!c) return; let t = 0, gap = 0.04; const end = (ms || 1600) / 1000; while(t < end){ tone(1400, t, 0.02, 'square', 0.04); t += gap; gap *= 1.09; } },
+    win(){ [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.3, 'triangle', 0.15)); tone(1568, 0.48, 0.5, 'sine', 0.08); },
+    lose(){ [440, 392, 330].forEach((f, i) => tone(f, i * 0.16, 0.3, 'sine', 0.12)); }
+  };
+  function paint(b){ b.textContent = on ? '🔊' : '🔇'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Sound on' : 'Sound off'); }
+  document.addEventListener('DOMContentLoaded', () => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sfx-btn'; paint(b);
+    b.addEventListener('click', () => { api.set(!on); paint(b); });
+    document.body.appendChild(b);
+  });
+  return api;
+})();
+</script>
+<style>
+  .sfx-btn{ position:fixed; top:calc(10px + env(safe-area-inset-top, 0px)); right:12px; z-index:60; width:44px; height:44px; border-radius:50%;
+    border:1px solid var(--line, rgba(127,127,127,.3)); background:var(--board, #fff); font-size:19px; line-height:1; cursor:pointer;
+    box-shadow:0 2px 8px rgba(0,0,0,.12); display:flex; align-items:center; justify-content:center; }
+  .sfx-btn:active{ transform:scale(.94); }
+</style>
+
 </head>
 <body>
 <script>/* 메인 화면에서 고른 색(🌙)을 따라가요 — 기본은 A안(회벽) */
@@ -283,9 +346,9 @@
   }
   addEventListener('resize', () => placeWalker(true));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  function sheet(html){ return new Promise(res => { $('card').innerHTML = html; $('sheet').hidden = false; $('card').querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { $('sheet').hidden = true; res(b.dataset.v); })); const f = $('card').querySelector('[data-v]'); if(f) f.focus(); }); }
+  function sheet(html){ return new Promise(res => { $('card').innerHTML = html; $('sheet').hidden = false; $('card').querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => { SFX.tap(); $('sheet').hidden = true; res(b.dataset.v); })); const f = $('card').querySelector('[data-v]'); if(f) f.focus(); }); }
   function pick(){ if(st.used.size >= QUIZ.length) st.used.clear(); let i; do{ i = Math.floor(Math.random() * QUIZ.length); }while(st.used.has(i)); st.used.add(i); return QUIZ[i]; }
-  async function move(n){ const w = $('walker'), d = n > 0 ? 1 : -1; w.classList.add('walking'); for(let k = 0; k < Math.abs(n); k++){ const nx = Math.min(LAST, Math.max(0, st.at + d)); if(nx === st.at) break; st.at = nx; draw(); await sleep(300); if(st.at === LAST) break; } w.classList.remove('walking'); w.classList.remove('cheer'); void w.offsetWidth; if(n > 0) w.classList.add('cheer'); await sleep(120); }
+  async function move(n){ const w = $('walker'), d = n > 0 ? 1 : -1; w.classList.add('walking'); for(let k = 0; k < Math.abs(n); k++){ const nx = Math.min(LAST, Math.max(0, st.at + d)); if(nx === st.at) break; st.at = nx; draw(); SFX.step(d); await sleep(300); if(st.at === LAST) break; } w.classList.remove('walking'); w.classList.remove('cheer'); void w.offsetWidth; if(n > 0) w.classList.add('cheer'); await sleep(120); }
   const story = (s, k, eff, btn) => `<div class="kind" style="color:${k[1]}">${k[0]}</div>${s[3] ? `<div class="year">${s[3]}</div>` : ''}<h2>${s[1]} ${s[4]}</h2><p>${s[5]}</p>${eff ? `<div class="eff">${eff}</div>` : ''}<button class="btn main" data-v="ok" type="button">${btn}</button>`;
   function simple(s){
     const k = KIND[s[0]];
@@ -298,16 +361,16 @@
   async function land(){
     const s = SQ[st.at], k = KIND[s[0]];
     if(s[0] === 'goal' || s[0] === 'start') return;
-    if(s[0] === 'hist' || s[0] === 'exch'){ await sheet(story(s, k, 'You read a page of the chronicle · Trust +1', 'Continue')); st.trust += 1; }
-    else if(s[0] === 'mine'){ await sheet(`<div class="kind" style="color:${k[1]}">⛏️ Mining</div><h2>You tapped the mining button today</h2><p>One tap a day. Steady habits add up, and mining is always free.</p><div class="eff">Trust +1</div><button class="btn main" data-v="ok" type="button">Continue</button>`); st.trust += 1; }
-    else if(s[0] === 'luck'){ await sheet(`<div class="kind" style="color:${k[1]}">${k[0]}</div><h2>A Security Circle friend helped you</h2><p>With people you trust beside you, the road gets shorter.</p><div class="eff">Move 2 squares forward</div><button class="btn main" data-v="ok" type="button">Go!</button>`); await move(2); await land(); }
-    else if(s[0] === 'bad'){ await sheet(`<div class="kind" style="color:${k[1]}">${k[0]}</div><h2>A rainy day</h2><p>Your phone died before you could tap, and the day slipped away. Some days are like that.</p><div class="eff">Move 3 squares back</div><button class="btn main" data-v="ok" type="button">Tomorrow is another day</button>`); await move(-3); }
-    else if(s[0] === 'trap'){ await sheet(story(s, k, 'Move 2 squares back', 'I\'ll be careful')); await move(-2); }
-    else if(s[0] === 'home'){ await sheet(story(s, k, 'Return to START', 'Lesson learned')); st.at = 0; draw(); }
+    if(s[0] === 'hist' || s[0] === 'exch'){ SFX.card(); await sheet(story(s, k, 'You read a page of the chronicle · Trust +1', 'Continue')); st.trust += 1; }
+    else if(s[0] === 'mine'){ SFX.coin(); await sheet(`<div class="kind" style="color:${k[1]}">⛏️ Mining</div><h2>You tapped the mining button today</h2><p>One tap a day. Steady habits add up, and mining is always free.</p><div class="eff">Trust +1</div><button class="btn main" data-v="ok" type="button">Continue</button>`); st.trust += 1; }
+    else if(s[0] === 'luck'){ SFX.good(); await sheet(`<div class="kind" style="color:${k[1]}">${k[0]}</div><h2>A Security Circle friend helped you</h2><p>With people you trust beside you, the road gets shorter.</p><div class="eff">Move 2 squares forward</div><button class="btn main" data-v="ok" type="button">Go!</button>`); await move(2); await land(); }
+    else if(s[0] === 'bad'){ SFX.bad(); await sheet(`<div class="kind" style="color:${k[1]}">${k[0]}</div><h2>A rainy day</h2><p>Your phone died before you could tap, and the day slipped away. Some days are like that.</p><div class="eff">Move 3 squares back</div><button class="btn main" data-v="ok" type="button">Tomorrow is another day</button>`); await move(-3); }
+    else if(s[0] === 'trap'){ SFX.bad(); await sheet(story(s, k, 'Move 2 squares back', 'I\'ll be careful')); await move(-2); }
+    else if(s[0] === 'home'){ SFX.bad(); await sheet(story(s, k, 'Return to START', 'Lesson learned')); st.at = 0; draw(); }
     else if(s[0] === 'scam'){
       const q = pick();
       const a = await sheet(`<div class="kind" style="color:${k[1]}">${k[0]}</div><h2>Scam or safe?</h2><p>${q.q}</p><div class="two"><button class="btn scamb" data-v="scam" type="button">🚨 Scam</button><button class="btn safeb" data-v="safe" type="button">✅ Safe</button></div>`);
-      const ok = a === q.a;
+      const ok = a === q.a; ok ? SFX.good() : SFX.bad();
       await sheet(`<div class="kind" style="color:${ok ? 'var(--mine)' : 'var(--scam)'}">${ok ? 'Correct! 🍀' : 'Not quite'}</div><h2>Answer: ${q.a === 'scam' ? '🚨 Scam' : '✅ Safe'}</h2><p>${q.x}</p><div class="eff">${ok ? 'Trust +2 · 1 square forward' : '2 squares back'}</div><button class="btn main" data-v="ok" type="button">Continue</button>`);
       if(ok){ st.trust += 2; await move(1); } else await move(-2);
     }
@@ -316,6 +379,7 @@
 
   // ---------- Secret Room (centre bingo) ----------
   async function openRoom(){
+    SFX.warp();
     await sheet(`<div class="kind" style="color:var(--pi)">🚪 Secret Room</div><div class="big">The centre unseals</div><p>Nine sealed files glow in the middle of the board, but you may open only <b>${MAX_OPEN}</b>. Choose them wisely, judge each message, and light up lines.</p><div class="badges-row">${badgeSvg('pop')}</div><p style="text-align:center"><b>Every full line of ✓ earns one 007 Badge</b></p><button class="btn main" data-v="ok" type="button">Enter the room</button>`);
     st.room = { cells: Array(9).fill(null), qs: Array.from({ length: 9 }, () => pick()), opened: 0 };
     $('log').innerHTML = `Secret Room open. Tap a sealed file in the centre. <span class="files-left">Files left: ${MAX_OPEN}</span>`;
@@ -325,7 +389,7 @@
     const room = st.room; if(!room || room.cells[i] !== null || st.busy || room.opened >= MAX_OPEN) return;
     st.busy = true; const q = room.qs[i]; room.opened++;
     const a = await sheet(`<div class="kind" style="color:var(--scam)">Sealed file ${i + 1}</div><h2>Scam or safe?</h2><p>${q.q}</p><div class="two"><button class="btn scamb" data-v="scam" type="button">🚨 Scam</button><button class="btn safeb" data-v="safe" type="button">✅ Safe</button></div>`);
-    room.cells[i] = a === q.a;
+    room.cells[i] = a === q.a; room.cells[i] ? SFX.good() : SFX.bad();
     if(!room.cells[i]) await sheet(`<div class="kind" style="color:var(--scam)">Not quite</div><h2>Answer: ${q.a === 'scam' ? '🚨 Scam' : '✅ Safe'}</h2><p>${q.x}</p><button class="btn main" data-v="ok" type="button">Back to the room</button>`);
     draw(); const left = MAX_OPEN - room.opened;
     $('log').innerHTML = `Lines lit: ${roomLines().length}. <span class="files-left">Files left: ${left}</span>`;
@@ -336,13 +400,13 @@
     const n = roomLines().length, got = n ? addBadges(n) : 0;
     report(n > 0);
     const shareTxt = `📜 Pi Chronicle Board\n비밀의 방 빙고 ${n}줄${n ? ` · 007 배지 ${n}개 🍀` : ''}\nSecret Room bingo: ${n} line${n === 1 ? '' : 's'}${n ? ' 🏅' : ''}\nhttps://dibutades8708.pinet.com/game-chronicle.html`;
-    await sleep(500);
+    await sleep(500); n ? SFX.win() : SFX.lose();
     const row = got ? Array.from({ length: got }, () => badgeSvg('pop')).join('') : badgeSvg('dim');
     await sheet(`<div class="kind" style="color:var(--pi)">🏅 Secret Room cleared</div><div class="badges-row">${row}</div><div class="big" style="text-align:center">${n} line${n === 1 ? '' : 's'} · +${got} 007 Badge${got === 1 ? '' : 's'}</div><p>${n > got ? `You reached today's limit of ${DAILY_CAP} badges. Come back tomorrow.` : n ? 'Well done, agent. Your badges are saved on this device.' : 'No full line this time. The files will be different next time.'}</p><p>Trust earned on the board: <b style="color:var(--pi)">${st.trust}</b></p>${shareBtn(shareTxt)}<button class="btn main" data-v="again" type="button">Play again</button>`);
     reset();
   }
   async function outOfRolls(){
-    report(false);
+    report(false); SFX.lose();
     const shareTxt = `📜 Pi Chronicle Board\n비밀의 방까지 ${LAST - st.at}칸 남기고 멈췄어요\nStopped ${LAST - st.at} square${LAST - st.at === 1 ? '' : 's'} from the Secret Room. Can you open it?\nhttps://dibutades8708.pinet.com/game-chronicle.html`;
     await sheet(`<div class="kind" style="color:var(--trap)">Out of rolls</div><div class="big">You reached square ${st.at}</div><p>The Secret Room is ${LAST - st.at} square${LAST - st.at === 1 ? '' : 's'} away. Its seal holds this time.</p><p>Trust earned: <b style="color:var(--pi)">${st.trust}</b></p>${shareBtn(shareTxt)}<button class="btn main" data-v="again" type="button">Try again</button>`);
     reset();
@@ -354,7 +418,7 @@
     const c = e.target.closest('.c'); if(c && !st.busy && !st.room) sheet(simple(SQ[Number(c.dataset.sq)]));
   });
   $('roll').addEventListener('click', async () => {
-    if(st.busy || st.rolls <= 0 || st.room) return; st.busy = true; $('roll').disabled = true;
+    if(st.busy || st.rolls <= 0 || st.room) return; st.busy = true; $('roll').disabled = true; SFX.roll();
     const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6);
     [$('d1'), $('d2')].forEach(d => { d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll'); d.textContent = '🎲'; });
     await sleep(480); $('d1').textContent = a; $('d2').textContent = b;
